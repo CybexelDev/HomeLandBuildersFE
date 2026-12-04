@@ -1,0 +1,43 @@
+{% load static %}
+
+<!doctype html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8" />
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1" />
+
+    <title>
+        {% block title %}Homeland Builders{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{% static 'css/output.css' %}" />
+
+    <link rel="stylesheet"
+          href="{% static 'css/custom.css' %}" />
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#062c50] text-white antialiased">
+
+    <!-- HEADER -->
+    {% include 'includes/header.html' %}
+
+
+    <!-- MAIN PAGE CONTENT -->
+    <main class="flex-1 min-h-screen">
+
+        {% block content %}
+        {% endblock %}
+
+    </main>
+
+
+    <!-- FOOTER -->
+    {% include 'includes/footer.html' %}
+
+</body>
+
+</html>

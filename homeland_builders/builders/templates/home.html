@@ -1,0 +1,231 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Home | Homeland Builders{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+     HERO SECTION
+========================================== -->
+
+<section
+    id="overview"
+    class="home-hero relative isolate w-full overflow-hidden
+           min-h-[759px] rounded-b-[24px]"
+>
+
+    <!-- BLUEPRINT BACKGROUND -->
+
+    <div class="hero-blueprint absolute inset-0 -z-30"
+         aria-hidden="true">
+    </div>
+
+
+    <!-- ARCHITECTURAL SHOWCASE IMAGE -->
+
+    <div class="hero-showcase absolute -z-20"
+         aria-hidden="true">
+
+        <img
+            src="{% static 'images/home/hero-architecture.webp' %}"
+            alt=""
+            class="block h-full w-full object-contain"
+            fetchpriority="high"
+        />
+
+    </div>
+
+
+    <!-- DARK GRADIENT OVERLAY -->
+
+    <div class="hero-overlay absolute inset-0 -z-10"
+         aria-hidden="true">
+    </div>
+
+
+    <!-- HERO CONTENT CONTAINER -->
+
+    <div class="relative mx-auto max-w-[1440px]
+                min-h-[759px] flex items-center
+                px-5 sm:px-8 lg:px-[60px]
+                pt-[160px] pb-[70px]">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="w-full max-w-[580px]">
+
+            <!-- SMALL LABEL -->
+
+            <div class="hero-label inline-flex items-center
+                        gap-2 rounded-full px-4 py-1.5">
+
+                <span class="h-[14px] w-[2px]
+                             rounded-full bg-[#FF7A00]">
+                </span>
+
+                <span class="text-[11px] sm:text-[12px]
+                             font-medium tracking-[0.06em]">
+
+                    BESPOKE ARCHITECTURAL INFRASTRUCTURE
+
+                </span>
+
+            </div>
+
+
+            <!-- MAIN HEADING -->
+
+            <h1 class="mt-5 text-[40px] sm:text-[48px]
+                       lg:text-[58px] font-bold
+                       leading-[1.04] tracking-[-0.035em]
+                       text-white">
+
+                Building Spaces That
+                <br class="hidden sm:block">
+                Last.
+
+            </h1>
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="mt-6 max-w-[530px]
+                      text-[16px] lg:text-[18px]
+                      leading-[1.55] text-[#F3F4F6]">
+
+                Precision engineering for enduring architecture.
+                Groundworks, structural monoliths, and bespoke
+                estates executed with millimeter discipline.
+
+            </p>
+
+
+            <!-- STRUCTURAL DETAILS -->
+
+            <div class="mt-8 grid grid-cols-1
+                        sm:grid-cols-2 gap-5
+                        max-w-[460px]">
+
+                <div class="border-l-2 border-[#FF7A00] pl-3">
+
+                    <h3 class="text-[12px] font-medium text-white">
+                        Structural tolerance
+                    </h3>
+
+                    <p class="mt-0.5 text-[11px] text-[#9CB3C9]">
+                        ±0.5mm precision frame
+                    </p>
+
+                </div>
+
+
+                <div class="border-l-2 border-[#FF7A00] pl-3">
+
+                    <h3 class="text-[12px] font-medium text-white">
+                        100+ Bespoke Handled
+                    </h3>
+
+                    <p class="mt-0.5 text-[11px] text-[#9CB3C9]">
+                        Commercial &amp; Residential
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="mt-8 flex flex-wrap
+                        items-center gap-4">
+
+                <a href="/projects/"
+                   class="hero-primary-btn inline-flex
+                          items-center justify-center
+                          gap-3 rounded-full px-5 py-2
+                          min-h-[40px] text-[13px]">
+
+                    Explore Projects
+
+                    <span class="flex h-6 w-6 items-center
+                                 justify-center rounded-full
+                                 bg-white/30">
+
+                        <svg width="15" height="15"
+                             viewBox="0 0 24 24"
+                             fill="none"
+                             stroke="currentColor"
+                             stroke-width="2"
+                             stroke-linecap="round"
+                             stroke-linejoin="round">
+
+                            <path d="M5 12h14"/>
+                            <path d="m12 5 7 7-7 7"/>
+
+                        </svg>
+
+                    </span>
+
+                </a>
+
+
+                <a href="#enquiry"
+                   class="hero-secondary-btn inline-flex
+                          items-center justify-center
+                          rounded-full px-6 py-2
+                          min-h-[40px] text-[12px]
+                          tracking-[0.14em]">
+
+                    REQUEST CONSULT
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SECTION NAVIGATION -->
+
+        <nav class="hero-section-nav absolute
+                    right-[60px] top-1/2
+                    -translate-y-1/2
+                    hidden xl:flex flex-col
+                    items-end gap-4"
+             aria-label="Homepage sections">
+
+            <a href="#overview" class="hero-section-link active">
+                01 OVERVIEW
+                <span></span>
+            </a>
+
+            <a href="#developments" class="hero-section-link">
+                02 DEVELOPMENTS
+                <span></span>
+            </a>
+
+            <a href="#engineering" class="hero-section-link">
+                03 ENGINEERING
+                <span></span>
+            </a>
+
+            <a href="#craft" class="hero-section-link">
+                04 CRAFT
+                <span></span>
+            </a>
+
+            <a href="#enquiry" class="hero-section-link">
+                05 CONTACTS
+                <span></span>
+            </a>
+
+        </nav>
+
+    </div>
+
+</section>
+
+<!-- HERO SECTION END -->
+
+{% endblock %}

@@ -1,0 +1,123 @@
+{% load static %}
+
+<header class="site-header">
+
+    <nav class="header-container"
+         aria-label="Main navigation">
+
+        <!-- LEFT NAVIGATION -->
+
+        <div class="header-nav header-nav-left">
+
+            <a href="/"
+               class="header-nav-link {% if request.path == '/' %}active{% endif %}">
+                Home
+            </a>
+
+            <a href="/about/"
+               class="header-nav-link {% if request.path == '/about/' %}active{% endif %}">
+                About
+            </a>
+
+            <a href="/projects/"
+               class="header-nav-link {% if request.path|slice:':10' == '/projects/' %}active{% endif %}">
+                Projects
+            </a>
+
+            <a href="/why-homeland/"
+               class="header-nav-link {% if request.path == '/why-homeland/' %}active{% endif %}">
+                Why Homeland
+            </a>
+
+        </div>
+
+
+        <!-- CENTER LOGO -->
+
+        <a href="/" class="header-logo">
+
+            <img
+                src="{% static 'images/homeland-logo.png' %}"
+                alt="Homeland Builders"
+            />
+
+        </a>
+
+
+        <!-- RIGHT NAVIGATION -->
+
+        <div class="header-nav header-nav-right">
+
+            <a href="/contact/"
+               class="header-contact {% if request.path == '/contact/' %}active{% endif %}">
+                Contact
+            </a>
+
+            <a href="/#enquiry"
+               class="header-project-btn">
+                Start a Project
+            </a>
+
+        </div>
+
+
+        <!-- MOBILE NAVIGATION -->
+
+        <details class="header-mobile-menu">
+
+            <summary aria-label="Open navigation menu">
+
+                <svg width="24" height="24"
+                     viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="1.8"
+                     stroke-linecap="round">
+
+                    <path d="M4 6h16"/>
+                    <path d="M4 12h16"/>
+                    <path d="M4 18h16"/>
+
+                </svg>
+
+            </summary>
+
+            <div class="header-mobile-dropdown">
+
+                <a href="/"
+                   class="{% if request.path == '/' %}active{% endif %}">
+                    Home
+                </a>
+
+                <a href="/about/"
+                   class="{% if request.path == '/about/' %}active{% endif %}">
+                    About
+                </a>
+
+                <a href="/projects/"
+                   class="{% if request.path|slice:':10' == '/projects/' %}active{% endif %}">
+                    Projects
+                </a>
+
+                <a href="/why-homeland/"
+                   class="{% if request.path == '/why-homeland/' %}active{% endif %}">
+                    Why Homeland
+                </a>
+
+                <a href="/contact/"
+                   class="{% if request.path == '/contact/' %}active{% endif %}">
+                    Contact
+                </a>
+
+                <a href="/#enquiry"
+                   class="header-project-btn">
+                    Start a Project
+                </a>
+
+            </div>
+
+        </details>
+
+    </nav>
+
+</header>

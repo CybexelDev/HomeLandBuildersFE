@@ -3041,3 +3041,638 @@ button {
         line-height: 28px;
     }
 }
+/* =========================================
+   HOME PORTFOLIO SECTION
+========================================= */
+
+.home-portfolio-section {
+    position: relative;
+
+    width: 100%;
+    padding: 110px 0 86px;
+
+    background: #013064;
+
+    box-sizing: border-box;
+}
+
+.portfolio-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 62.5px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================
+   PORTFOLIO HEADER
+========================================= */
+
+.portfolio-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 24px;
+    margin-bottom: 48px;
+}
+
+
+/* SECTION LABEL */
+
+.portfolio-label {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+.portfolio-label::before {
+    content: "";
+
+    width: 5px;
+    height: 14px;
+
+    flex-shrink: 0;
+
+    border-radius: 1px;
+    background: #E66000;
+
+    box-shadow: 0 0 10px #E660004D;
+}
+
+
+/* SECTION HEADING */
+
+.portfolio-heading {
+    margin: 12px 0 0;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: 0px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   VIEW PROJECT BUTTON
+========================================= */
+
+.portfolio-view-btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    flex-shrink: 0;
+    gap: 8px;
+
+    min-height: 36px;
+    padding: 7px 16px;
+
+    border: 1px solid #FFFFFF26;
+    border-radius: 100px;
+
+    background: linear-gradient(
+        180deg,
+        #FFFFFF26 0%,
+        #FFFFFF0D 100%
+    );
+
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+
+    box-shadow:
+        inset 0 1px 6px #FFFFFF26,
+        0 4px 12px #0000001A;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #FFFFFF;
+    white-space: nowrap;
+
+    transition: all 0.25s ease;
+}
+
+.portfolio-view-btn svg {
+    display: block;
+
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+     transform: rotate(45deg);
+    transform-origin: center;
+}
+
+.portfolio-view-btn:hover {
+    background: #E66000;
+    border-color: #FFFFFF33;
+}
+
+
+/* =========================================
+   PROJECT GRID
+========================================= */
+
+.portfolio-grid {
+    display: grid;
+
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    gap: 24px;
+}
+
+
+/* =========================================
+   PROJECT CARD
+========================================= */
+
+.portfolio-card {
+    position: relative;
+    isolation: isolate;
+
+    display: flex;
+    align-items: flex-end;
+
+    min-width: 0;
+    min-height: 460px;
+
+    padding: 16px;
+
+    border: 1px solid #FFFFFF1A;
+    border-radius: 16px;
+
+    background: #0A2239;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+
+    box-shadow: 0 12px 30px #00000026;
+}
+
+
+/* FIRST CARD - 7 COLUMNS */
+
+.portfolio-card-first {
+    grid-column: span 7;
+}
+
+
+/* SECOND CARD - 5 COLUMNS */
+
+.portfolio-card-second {
+    grid-column: span 5;
+}
+
+
+/* THIRD CARD - FULL WIDTH */
+
+.portfolio-card-wide {
+    grid-column: 1 / -1;
+
+    min-height: 380px;
+}
+
+
+/* =========================================
+   PROJECT IMAGE
+========================================= */
+
+.portfolio-card-image {
+    position: absolute;
+    inset: 0;
+
+    z-index: -3;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    transition: transform 0.5s ease;
+}
+
+.portfolio-card:hover .portfolio-card-image {
+    transform: scale(1.035);
+}
+
+
+/* =========================================
+   PROJECT GRADIENT OVERLAY
+========================================= */
+
+.portfolio-card-overlay {
+    position: absolute;
+    inset: 0;
+
+    z-index: -2;
+
+    background: linear-gradient(
+        0deg,
+        #071626 0%,
+        rgba(7, 22, 38, 0.3) 50%,
+        rgba(7, 22, 38, 0) 100%
+    );
+
+    pointer-events: none;
+}
+
+
+/* =========================================
+   PROJECT INFORMATION PANEL
+========================================= */
+
+.portfolio-card-info {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 106px;
+
+    gap: 16px;
+    padding: 24px;
+
+    border: 1px solid #FFFFFF1A;
+    border-radius: 12px;
+
+    background: #0A2239E5;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        inset 0 1px 6px #FFFFFF0D,
+        0 8px 20px #00000026;
+
+    box-sizing: border-box;
+}
+
+.portfolio-card-content {
+    min-width: 0;
+}
+
+
+/* WIDE CARD INFORMATION PANEL */
+
+.portfolio-card-wide .portfolio-card-info {
+    width: 54%;
+}
+
+
+/* =========================================
+   PROJECT CATEGORY AND LOCATION
+========================================= */
+
+.portfolio-card-meta {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+
+    gap: 8px;
+}
+
+.portfolio-category {
+    display: inline-flex;
+    align-items: center;
+
+    gap: 6px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+.portfolio-category::before {
+    content: "";
+
+    width: 4px;
+    height: 11px;
+
+    flex-shrink: 0;
+
+    border-radius: 1px;
+    background: #E66000;
+}
+
+.portfolio-meta-dot {
+    display: inline-block;
+
+    width: 4px;
+    height: 4px;
+
+    flex-shrink: 0;
+    border-radius: 50%;
+
+    background: #9CB3C9;
+    opacity: 0.6;
+}
+.portfolio-location {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #9CB3C9;
+}
+
+
+/* =========================================
+   PROJECT TITLE
+========================================= */
+
+.portfolio-card-title {
+    margin: 8px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.44px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================
+   PROJECT ARROW BUTTON
+========================================= */
+
+.portfolio-card-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 48px;
+    height: 48px;
+
+    flex-shrink: 0;
+
+    border-radius: 42%;
+    border: 1px solid #FFFFFF33;
+
+    background: linear-gradient(
+        145deg,
+        #FFFFFF26 0%,
+        #FFFFFF12 100%
+    );
+
+    box-shadow:
+        inset 0 0 8px #FFFFFF26,
+        inset 0 1px 4px #FFFFFF1A,
+        0 4px 12px #00000026;
+
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+
+    color: #FFFFFF;
+
+    transition: background 0.25s ease;
+}
+
+.portfolio-card-arrow svg {
+    display: block;
+
+    width: 18px;
+    height: 18px;
+
+    transform: rotate(45deg);
+    transform-origin: center;
+}
+
+.portfolio-card:hover .portfolio-card-arrow,
+.portfolio-card:hover .portfolio-view-btn {
+    background: #E66000;
+}
+
+
+/* =========================================
+   RESPONSIVE - LAPTOP
+========================================= */
+
+@media (max-width: 1200px) {
+
+    .portfolio-container {
+        padding: 0 40px;
+    }
+
+    .portfolio-card-info {
+        padding: 20px;
+    }
+
+    .portfolio-card-title {
+        font-size: 19px;
+        line-height: 25px;
+    }
+
+    .portfolio-card-wide .portfolio-card-info {
+        width: 65%;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+
+    .home-portfolio-section {
+        padding: 80px 0;
+    }
+
+    .portfolio-container {
+        padding: 0 32px;
+    }
+
+    .portfolio-heading {
+        font-size: 38px;
+        line-height: 44px;
+    }
+
+    .portfolio-header {
+        margin-bottom: 32px;
+    }
+
+    .portfolio-grid {
+        gap: 16px;
+    }
+
+    .portfolio-card-first,
+    .portfolio-card-second {
+        grid-column: span 6;
+    }
+
+    .portfolio-card {
+        min-height: 380px;
+        padding: 12px;
+    }
+
+    .portfolio-card-wide {
+        min-height: 340px;
+    }
+
+    .portfolio-card-info {
+        min-height: 100px;
+        padding: 16px;
+    }
+
+    .portfolio-card-title {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    .portfolio-card-arrow {
+        width: 40px;
+        height: 40px;
+    }
+
+    .portfolio-category,
+    .portfolio-location {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 767px) {
+
+    .home-portfolio-section {
+        padding: 56px 0;
+    }
+
+    .portfolio-container {
+        padding: 0 20px;
+    }
+
+    .portfolio-header {
+        flex-wrap: wrap;
+
+        align-items: flex-start;
+
+        gap: 16px;
+        margin-bottom: 24px;
+    }
+
+    .portfolio-heading {
+        font-size: 32px;
+        line-height: 38px;
+    }
+
+    .portfolio-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .portfolio-card-first,
+    .portfolio-card-second,
+    .portfolio-card-wide {
+        grid-column: 1 / -1;
+
+        min-height: 340px;
+    }
+
+    .portfolio-card-wide .portfolio-card-info {
+        width: 100%;
+    }
+
+    .portfolio-card-info {
+        gap: 12px;
+        padding: 16px;
+    }
+
+    .portfolio-card-title {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    .portfolio-view-btn {
+        font-size: 12px;
+        padding: 6px 12px;
+    }
+}
+
+
+/* =========================================
+   RESPONSIVE - SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .portfolio-container {
+        padding: 0 16px;
+    }
+
+    .portfolio-heading {
+        font-size: 28px;
+        line-height: 34px;
+    }
+
+    .portfolio-card {
+        min-height: 300px;
+    }
+
+    .portfolio-card-info {
+        padding: 14px;
+    }
+
+    .portfolio-card-title {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    .portfolio-card-wide .portfolio-card-info {
+        flex-wrap: wrap;
+    }
+
+    .portfolio-card-arrow {
+        width: 36px;
+        height: 36px;
+    }
+
+    .portfolio-card-arrow svg {
+        width: 15px;
+        height: 15px;
+    }
+}

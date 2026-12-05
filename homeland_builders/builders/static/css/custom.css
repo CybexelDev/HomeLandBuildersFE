@@ -9426,3 +9426,404 @@ a.contact-info-row:hover {
         line-height: 32px;
     }
 }
+/* =========================================================
+   WHY HOMELAND PAGE
+   03. INTEGRATED DELIVERY PROCESS
+========================================================= */
+
+.why-delivery-section {
+    width: 100%;
+
+    padding: 107px 0 112px;
+
+    background: #013064;
+
+    box-sizing: border-box;
+
+    scroll-margin-top: 32px;
+}
+
+
+/* =========================================================
+   DELIVERY CONTAINER
+========================================================= */
+
+.why-delivery-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.why-delivery-header {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+
+    margin-bottom: 62px;
+}
+
+
+/* METHODOLOGY LABEL */
+
+.why-delivery-eyebrow {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* INTEGRATED DELIVERY PROCESS TITLE */
+
+.why-delivery-title {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: -1.44px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   DELIVERY PROCESS GRID
+========================================================= */
+
+.why-delivery-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 24px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   INDIVIDUAL DELIVERY CARD
+========================================================= */
+
+.why-delivery-card {
+    display: flex;
+    flex-direction: column;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 282px;
+
+    padding: 24px;
+background: #0A223999;
+
+backdrop-filter: blur(48px);
+-webkit-backdrop-filter: blur(48px);
+    
+
+    border-radius: 16px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CARD HEADER - NUMBER AND ICON
+========================================================= */
+
+.why-delivery-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+
+    margin-bottom: 24px;
+}
+
+
+/* CARD NUMBER */
+
+.why-delivery-number {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.64px;
+
+    color: #E66000;
+}
+
+
+/* CARD ICON */
+
+.why-delivery-icon {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   CARD CONTENT
+========================================================= */
+
+.why-delivery-card-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+}
+
+
+/* CARD TITLE */
+
+.why-delivery-card-title {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #FFFFFF;
+}
+
+
+/* CARD DESCRIPTION */
+
+.why-delivery-card-description {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+
+
+/* =========================================================
+   CARD FOOTER - DELIVERY DURATION
+========================================================= */
+
+.why-delivery-duration {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-top: auto;
+    padding-top: 24px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* DURATION ARROW */
+
+.why-delivery-arrow {
+    display: block;
+
+    width: 10.6667px;
+    height: 10.6667px;
+
+    color: #E66000;
+
+    flex-shrink: 0;
+}
+
+
+/* LIFETIME ICON */
+
+.why-delivery-lifetime-icon {
+    display: block;
+
+    width: 14.6667px;
+    height: 14px;
+
+    object-fit: contain;
+
+    flex-shrink: 0;
+
+    opacity: 1;
+}
+
+/* =========================================================
+   WHY HOMELAND - DELIVERY PROCESS RESPONSIVE
+========================================================= */
+
+
+/* SMALL DESKTOP */
+
+@media (max-width: 1279px) {
+
+    .why-delivery-section {
+        padding: 88px 0;
+    }
+
+    .why-delivery-container {
+        padding: 0 40px;
+    }
+
+    .why-delivery-header {
+        margin-bottom: 48px;
+    }
+
+    .why-delivery-grid {
+        gap: 20px;
+    }
+
+    .why-delivery-card {
+        padding: 20px;
+    }
+
+    .why-delivery-card-title {
+        font-size: 20px;
+        line-height: 26px;
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+    .why-delivery-section {
+        padding: 72px 0;
+    }
+
+    .why-delivery-container {
+        padding: 0 32px;
+    }
+
+    .why-delivery-title {
+        font-size: 40px;
+        line-height: 46px;
+        letter-spacing: -1.2px;
+    }
+
+    .why-delivery-header {
+        margin-bottom: 40px;
+    }
+
+    .why-delivery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 24px;
+    }
+
+    .why-delivery-card {
+        padding: 24px;
+    }
+
+    .why-delivery-card-title {
+        font-size: 22px;
+        line-height: 28px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 639px) {
+
+    .why-delivery-section {
+        padding: 56px 0;
+    }
+
+    .why-delivery-container {
+        padding: 0 20px;
+    }
+
+    .why-delivery-header {
+        gap: 12px;
+
+        margin-bottom: 32px;
+    }
+
+    .why-delivery-title {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.96px;
+    }
+
+    .why-delivery-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .why-delivery-card {
+        min-height: 260px;
+
+        padding: 24px;
+    }
+
+    .why-delivery-card-header {
+        margin-bottom: 20px;
+    }
+
+    .why-delivery-number {
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .why-delivery-duration {
+        padding-top: 24px;
+    }
+}

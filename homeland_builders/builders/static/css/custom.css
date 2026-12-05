@@ -5645,4 +5645,745 @@ main {
         gap: 16px;
     }
 }
+/* =========================================================
+   ABOUT - ENGINEERING SECTION
+========================================================= */
+
+.about-engineering-section {
+    position: relative;
+    width: 100%;
+
+    margin: 0;
+    padding: 64px 0 60px;
+
+    background: #081B2E;
+
+    box-sizing: border-box;
+}
+
+.about-engineering-section *,
+.about-engineering-section *::before,
+.about-engineering-section *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ENGINEERING CONTAINER
+========================================================= */
+
+.about-engineering-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+
+/* =========================================================
+   TWO COLUMN LAYOUT
+========================================================= */
+
+.about-engineering-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 558fr)
+        minmax(0, 650fr);
+
+    align-items: start;
+
+    gap: 110px;
+}
+
+.about-atelier-column,
+.about-engineering-content {
+    min-width: 0;
+}
+/* =========================================================
+   ATELIER IMAGE CARD
+========================================================= */
+
+.about-atelier-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    aspect-ratio: 558 / 698;
+
+    border: 1px solid #FFFFFF12;
+    border-radius: 12px;
+
+    background: #071626;
+
+    overflow: hidden;
+}
+
+
+/* ORIGINAL ARCHITECTURE IMAGE */
+
+.about-atelier-image {
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   ATELIER GRADIENT OVERLAY
+========================================================= */
+
+.about-atelier-gradient {
+    position: absolute;
+
+    inset: 0;
+
+    background-image:
+        url("../images/about-atelier-gradient.webp");
+
+    background-position: center;
+    background-size: 100% 100%;
+    background-repeat: no-repeat;
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   ATELIER GLASS INFORMATION CARD
+========================================================= */
+
+.about-atelier-info {
+    position: absolute;
+
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    gap: 4px;
+
+    min-height: 96px;
+
+    padding: 20px;
+
+    border: 1px solid #FFFFFF26;
+    border-radius: 12px;
+
+    background: #07162699;
+
+    backdrop-filter: blur(48px);
+    -webkit-backdrop-filter: blur(48px);
+
+    z-index: 2;
+}
+
+
+/* ATELIER HEADING */
+
+.about-atelier-info h3 {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #C1D4E5;
+}
+
+.about-atelier-dot {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 6px;
+    height: 6px;
+
+    border-radius: 50%;
+
+    background: #F58A23;
+}
+
+
+/* ATELIER DESCRIPTION */
+
+.about-atelier-info p {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #C1D4E5;
+}
+/* =========================================================
+   ABOUT METRICS GRID
+========================================================= */
+
+.about-metrics-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    gap: 16px;
+
+    margin-top: 36px;
+}
+
+
+/* INDIVIDUAL METRIC CARD */
+
+.about-metric-card {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    min-width: 0;
+    min-height: 120px;
+
+    padding: 20px;
+
+    border: 1px solid #FFFFFF12;
+    border-radius: 12px;
+
+    background: #FFFFFF08;
+
+    box-shadow:
+        inset 0 0 6px #FFFFFF05;
+}
+
+
+/* METRIC NUMBER */
+
+.about-metric-card h3 {
+    margin: 0 0 4px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+
+    font-size: 32px;
+    line-height: 38px;
+    letter-spacing: -0.64px;
+
+    color: #FFFFFF;
+}
+
+
+/* METRIC LABEL */
+
+.about-metric-card > span {
+    display: block;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E87A19;
+}
+
+
+/* METRIC DESCRIPTION */
+
+.about-metric-card p {
+    margin: 4px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   ENGINEERING SECTION LABEL
+========================================================= */
+
+.about-engineering-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 20px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E87A19;
+}
+
+.about-engineering-label > span {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 3px;
+    height: 12px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(
+        180deg,
+        #FFA329,
+        #E66000
+    );
+}
+
+
+/* =========================================================
+   ENGINEERING HEADING
+========================================================= */
+
+.about-engineering-title {
+    max-width: 650px;
+
+    margin: 0;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+
+    font-size: 60px;
+    line-height: 60px;
+    letter-spacing: -1.5px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   ENGINEERING DESCRIPTION
+========================================================= */
+
+.about-engineering-description {
+    margin: 20px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   ARCHITECT PROFILE LIST
+========================================================= */
+
+.about-architect-list {
+    display: flex;
+    flex-direction: column;
+
+    gap: 16px;
+
+    margin-top: 40px;
+}
+
+
+/* =========================================================
+   ARCHITECT GLASS CARD
+========================================================= */
+
+.about-architect-card {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1.65fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 24px;
+
+    width: 100%;
+    min-height: 166px;
+
+    padding: 28px;
+
+    border: 1px solid #7CA4C54D;
+    border-radius: 24px;
+
+    background: #FFFFFF12;
+
+    backdrop-filter: blur(46px);
+    -webkit-backdrop-filter: blur(46px);
+
+    box-shadow:
+        inset 0 0 8px #FFFFFF05,
+        inset 0 1px 1px #FFFFFF0D;
+}
+
+
+/* =========================================================
+   ARCHITECT IDENTITY
+========================================================= */
+
+.about-architect-identity {
+    display: flex;
+    align-items: center;
+
+    gap: 20px;
+
+    min-width: 0;
+}
+
+
+/* PROFILE IMAGE PLACEHOLDER */
+
+.about-architect-avatar {
+    flex-shrink: 0;
+
+    width: 80px;
+    height: 80px;
+
+    border-radius: 12px;
+
+    background: #D9D9D9;
+
+    overflow: hidden;
+}
+
+.about-architect-avatar img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+}
+
+.about-architect-details {
+    min-width: 0;
+}
+
+
+/* ARCHITECT NAME */
+
+.about-architect-details h3 {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #FFFFFF;
+}
+
+
+/* ARCHITECT ROLE */
+
+.about-architect-role {
+    display: flex;
+    align-items: center;
+
+    gap: 6px;
+
+    margin-top: 6px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E87A19;
+}
+
+.about-architect-role > span {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 3px;
+    height: 12px;
+
+    border-radius: 3px;
+
+    background: #E87A19;
+}
+
+
+/* ARCHITECT DESCRIPTION */
+
+.about-architect-description {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+
+    font-size: 13px;
+    line-height: 21.13px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   ENGINEERING - LAPTOP RESPONSIVE
+========================================================= */
+
+@media (max-width: 1279px) {
+
+    .about-engineering-section {
+        padding: 56px 0;
+    }
+
+    .about-engineering-container {
+        padding: 0 40px;
+    }
+
+    .about-engineering-layout {
+        gap: 48px;
+    }
+
+    .about-engineering-title {
+        font-size: 48px;
+        line-height: 50px;
+    }
+
+    .about-engineering-description {
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .about-metrics-grid {
+        gap: 12px;
+        margin-top: 24px;
+    }
+
+    .about-metric-card {
+        padding: 16px;
+        min-height: 108px;
+    }
+
+    .about-metric-card h3 {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    .about-metric-card > span {
+        letter-spacing: 0.7px;
+    }
+
+    .about-architect-card {
+        min-height: 144px;
+
+        padding: 20px;
+        gap: 16px;
+    }
+
+    .about-architect-identity {
+        gap: 12px;
+    }
+
+    .about-architect-avatar {
+        width: 64px;
+        height: 64px;
+    }
+
+    .about-architect-details h3 {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    .about-architect-role {
+        font-size: 10px;
+        letter-spacing: 0.6px;
+    }
+}
+
+
+/* =========================================================
+   ENGINEERING - TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .about-engineering-section {
+        padding: 48px 0;
+    }
+
+    .about-engineering-container {
+        padding: 0 32px;
+    }
+
+    .about-engineering-layout {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 48px;
+    }
+
+    .about-atelier-card {
+        aspect-ratio: 4 / 4.5;
+    }
+
+    .about-engineering-title {
+        font-size: 48px;
+        line-height: 50px;
+    }
+
+    .about-architect-card {
+        grid-template-columns:
+            minmax(0, 1.5fr)
+            minmax(0, 1fr);
+    }
+}
+
+
+/* =========================================================
+   ENGINEERING - MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 639px) {
+
+    .about-engineering-section {
+        padding: 36px 0;
+    }
+
+    .about-engineering-container {
+        padding: 0 20px;
+    }
+
+    .about-engineering-layout {
+        gap: 40px;
+    }
+
+    .about-atelier-card {
+        aspect-ratio: 4 / 5;
+    }
+
+    .about-atelier-info {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+
+        min-height: auto;
+
+        padding: 14px;
+    }
+
+    .about-atelier-info h3 {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .about-atelier-info p {
+        font-size: 12px;
+        line-height: 17px;
+    }
+
+    .about-metrics-grid {
+        gap: 8px;
+        margin-top: 16px;
+    }
+
+    .about-metric-card {
+        min-height: 100px;
+        padding: 12px 8px;
+    }
+
+    .about-metric-card h3 {
+        font-size: clamp(17px, 5vw, 24px);
+        line-height: 30px;
+    }
+
+    .about-metric-card > span {
+        font-size: 9px;
+        letter-spacing: 0.2px;
+        overflow-wrap: anywhere;
+    }
+
+    .about-metric-card p {
+        font-size: 11px;
+    }
+
+    .about-engineering-title {
+        font-size: 38px;
+        line-height: 40px;
+        letter-spacing: -0.8px;
+    }
+
+    .about-engineering-description {
+        font-size: 15px;
+        line-height: 25px;
+    }
+
+    .about-architect-list {
+        margin-top: 28px;
+        gap: 12px;
+    }
+
+    .about-architect-card {
+        grid-template-columns: minmax(0, 1fr);
+
+        min-height: auto;
+
+        padding: 20px;
+        gap: 16px;
+
+        border-radius: 20px;
+    }
+
+    .about-architect-avatar {
+        width: 60px;
+        height: 60px;
+    }
+
+    .about-architect-details h3 {
+        font-size: 17px;
+        line-height: 24px;
+    }
+
+    .about-architect-description {
+        font-size: 13px;
+        line-height: 21.13px;
+    }
+}
 

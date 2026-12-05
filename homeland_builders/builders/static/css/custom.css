@@ -1,15 +1,35 @@
 @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap");
 
-:root {
+/* :root {
   color-scheme: dark;
 }
 body {
   margin: 0;
   font-family: Arial, Helvetica, sans-serif;
+  background-color: #013064;
 }
 html {
   scroll-behavior: smooth;
+} */
+ :root {
+    color-scheme: dark;
+    --page-background: #013064;
+}
+
+html {
+    scroll-behavior: smooth;
+    background-color: var(--page-background);
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    background-color: var(--page-background);
+}
+
+main {
+    background-color: var(--page-background);
 }
 a {
   text-decoration: none;
@@ -1320,7 +1340,7 @@ button {
 
   border: 1px solid #ffffff1a;
 
-  box-shadow: 0px 30px 90px 0px #000000d9;
+  box-shadow: none;
 }
 
 /* =========================================================
@@ -1539,8 +1559,7 @@ button {
   border: 1px solid #ffffff1a;
   border-radius: 0 0 24px 24px;
 
-  box-shadow: 0px 30px 90px 0px #000000d9;
-
+  box-shadow: none;
   min-height: 759px;
 }
 
@@ -3675,4 +3694,384 @@ button {
         width: 15px;
         height: 15px;
     }
+}
+html,
+body,
+main {
+    background: #013064 !important;
+}
+/* =========================================================
+   05 / PRINCIPLES SECTION
+========================================================= */
+
+.home-principles-section {
+
+    width: 100%;
+    min-height: 587.38px;
+
+    background: #061320;
+
+    border-top: 1px solid #FFFFFF1A;
+    border-bottom: 1px solid #FFFFFF1A;
+
+    padding: 110px 0;
+
+    display: flex;
+    align-items: center;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CONTAINER
+========================================================= */
+
+.principles-container {
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.principles-header {
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+
+    margin-bottom: 40px;
+}
+
+
+/* SECTION LABEL */
+
+.principles-label {
+
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #FF7A00;
+
+    margin-bottom: 10px;
+}
+
+
+.principles-label::before {
+
+    content: "";
+
+    display: block;
+
+    width: 5px;
+    height: 14px;
+
+    background: #FF7A00;
+
+    flex-shrink: 0;
+}
+
+
+/* MAIN HEADING */
+
+.principles-heading {
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: 0;
+
+    color: #FFFFFF;
+
+    margin: 0;
+}
+
+
+/* ARCHITECTURAL INTEGRITY */
+
+.principles-integrity {
+
+    display: inline-flex;
+    align-items: center;
+
+    gap: 10px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+    font-size: 14px;
+    line-height: 20px;
+    letter-spacing: 0.7px;
+
+    text-transform: uppercase;
+
+    color: #FF7A00;
+
+    flex-shrink: 0;
+}
+
+
+.principles-integrity svg {
+
+    width: 14px;
+    height: 14px;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   PRINCIPLES GRID
+========================================================= */
+
+.principles-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    gap: 16px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================================
+   PRINCIPLES CARD
+========================================================= */
+
+.principles-card {
+
+    min-width: 0;
+    min-height: 248px;
+
+    padding: 40px;
+
+    background: #182634;
+
+    border: 1px solid #526577;
+    border-radius: 24px;
+
+    box-sizing: border-box;
+
+    display: flex;
+    flex-direction: column;
+}
+
+
+/* CARD LABEL */
+
+.principles-card-label {
+
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #FF7A00;
+
+    margin-bottom: 18px;
+}
+
+
+.principles-card-label::before {
+
+    content: "";
+
+    width: 4px;
+    height: 12px;
+
+    border-radius: 2px;
+
+    background: #FF7A00;
+
+    flex-shrink: 0;
+}
+
+
+/* CARD TITLE */
+
+.principles-card-title {
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #FFFFFF;
+
+    margin: 0 0 16px;
+}
+
+
+/* CARD DESCRIPTION */
+
+.principles-card-description {
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-size: 13px;
+    line-height: 21.13px;
+    letter-spacing: 0.13px;
+
+    color: #A1B1C2;
+
+    margin: 0;
+
+    overflow-wrap: break-word;
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1200px) {
+
+    .principles-card {
+
+        padding: 30px 24px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .home-principles-section {
+
+        min-height: auto;
+
+        padding: 80px 0;
+    }
+
+    .principles-container {
+
+        padding: 0 32px;
+    }
+
+    .principles-grid {
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .principles-heading {
+
+        font-size: 38px;
+        line-height: 44px;
+    }
+
+    .principles-card {
+
+        padding: 32px;
+
+        min-height: 230px;
+    }
+
+    .principles-integrity {
+
+        font-size: 12px;
+    }
+
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 639px) {
+
+    .home-principles-section {
+
+        padding: 56px 0;
+    }
+
+    .principles-container {
+
+        padding: 0 20px;
+    }
+
+    .principles-header {
+
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 16px;
+
+        margin-bottom: 28px;
+    }
+
+    .principles-heading {
+
+        font-size: 30px;
+        line-height: 36px;
+    }
+
+    .principles-integrity {
+
+        font-size: 11px;
+        line-height: 16px;
+    }
+
+    .principles-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 14px;
+    }
+
+    .principles-card {
+
+        min-height: auto;
+
+        padding: 28px;
+
+        border-radius: 20px;
+    }
+
+    .principles-card-title {
+
+        font-size: 19px;
+        line-height: 26px;
+    }
+
+    .principles-card-label {
+
+        margin-bottom: 14px;
+    }
+
 }

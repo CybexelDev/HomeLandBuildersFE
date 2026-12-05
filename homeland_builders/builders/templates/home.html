@@ -391,29 +391,27 @@ Builders{% endblock %} {% block content %}
 ========================================== -->
 
 <section id="engineering" class="home-numbers-section">
+  <div class="numbers-container">
+    <!-- SECTION HEADER -->
 
-    <div class="numbers-container">
+    <div class="numbers-header">
+      <div class="numbers-label">
+        <span class="numbers-indicator"></span>
+        <span>03 / BY THE NUMBERS</span>
+      </div>
 
-        <!-- SECTION HEADER -->
+      <a href="/projects/" class="numbers-track-record">
+        PROVEN TRACK RECORD
 
-        <div class="numbers-header">
-
-            <div class="numbers-label">
-                <span class="numbers-indicator"></span>
-                <span>03 / BY THE NUMBERS</span>
-            </div>
-
-            <a href="/projects/" class="numbers-track-record">
-
-                PROVEN TRACK RECORD
-
-                <svg width="14" height="14"
-                     viewBox="0 0 100 100"
-                     fill="none"
-                     aria-hidden="true">
-
-                    <path
-                        d="M16 29 L82 11
+        <svg
+          width="14"
+          height="14"
+          viewBox="0 0 100 100"
+          fill="none"
+          aria-hidden="true"
+        >
+          <path
+            d="M16 29 L82 11
                            Q92 8 89 19
                            L71 85
                            Q68 94 60 87
@@ -423,121 +421,85 @@ Builders{% endblock %} {% block content %}
                            Q21 47 15 41
                            L9 35
                            Q5 31 16 29Z"
-                        fill="currentColor"
-                    />
+            fill="currentColor"
+          />
 
-                    <circle cx="42" cy="55" r="12"
-                            fill="currentColor"/>
+          <circle cx="42" cy="55" r="12" fill="currentColor" />
 
-                    <circle cx="25" cy="72" r="6"
-                            fill="currentColor"/>
+          <circle cx="25" cy="72" r="6" fill="currentColor" />
+        </svg>
+      </a>
+    </div>
 
-                </svg>
+    <!-- STATISTICS GRID -->
 
-            </a>
+    <div class="numbers-grid">
+      <!-- CARD 01 -->
 
+      <div class="numbers-card">
+        <h2 class="numbers-value">15+</h2>
+
+        <div class="numbers-details">
+          <h3 class="numbers-title">YEARS OF EXPERIENCE</h3>
+
+          <p class="numbers-description">
+            Architectural &amp;<br />
+            structural mastery
+          </p>
         </div>
+      </div>
 
+      <!-- CARD 02 -->
 
-        <!-- STATISTICS GRID -->
+      <div class="numbers-card">
+        <h2 class="numbers-value">100+</h2>
 
-        <div class="numbers-grid">
+        <div class="numbers-details">
+          <h3 class="numbers-title">PROJECTS DELIVERED</h3>
 
-            <!-- CARD 01 -->
+          <p class="numbers-description">
+            On-schedule precision<br />
+            handovers
+          </p>
+        </div>
+      </div>
 
-            <div class="numbers-card">
+      <!-- CARD 03 -->
 
-                <h2 class="numbers-value">15+</h2>
+      <div class="numbers-card">
+        <h2 class="numbers-value">98%</h2>
 
-                <div class="numbers-details">
+        <div class="numbers-details">
+          <h3 class="numbers-title">CLIENT SATISFACTION</h3>
 
-                    <h3 class="numbers-title">
-                        YEARS OF EXPERIENCE
-                    </h3>
+          <p class="numbers-description">
+            Generational trust &amp;<br />
+            referral rate
+          </p>
+        </div>
+      </div>
 
-                    <p class="numbers-description">
-                        Architectural &amp;<br>
-                        structural mastery
-                    </p>
+      <!-- CARD 04 - GET STARTED -->
 
-                </div>
+      <a href="#enquiry" class="numbers-cta-card">
+        <div class="numbers-cta-content">
+          <div>
+            <h3 class="numbers-cta-title">Get Started</h3>
 
-            </div>
+            <p class="numbers-cta-description">Initiate Consultation</p>
+          </div>
 
-
-            <!-- CARD 02 -->
-
-            <div class="numbers-card">
-
-                <h2 class="numbers-value">100+</h2>
-
-                <div class="numbers-details">
-
-                    <h3 class="numbers-title">
-                        PROJECTS DELIVERED
-                    </h3>
-
-                    <p class="numbers-description">
-                        On-schedule precision<br>
-                        handovers
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- CARD 03 -->
-
-            <div class="numbers-card">
-
-                <h2 class="numbers-value">98%</h2>
-
-                <div class="numbers-details">
-
-                    <h3 class="numbers-title">
-                        CLIENT SATISFACTION
-                    </h3>
-
-                    <p class="numbers-description">
-                        Generational trust &amp;<br>
-                        referral rate
-                    </p>
-
-                </div>
-
-            </div>
-
-
-            <!-- CARD 04 - GET STARTED -->
-
-            <a href="#enquiry" class="numbers-cta-card">
-
-                <div class="numbers-cta-content">
-
-                    <div>
-
-                        <h3 class="numbers-cta-title">
-                            Get Started
-                        </h3>
-
-                        <p class="numbers-cta-description">
-                            Initiate Consultation
-                        </p>
-
-                    </div>
-
-                    <span class="numbers-cta-arrow">
-
-                        <svg width="20" height="20"
-                             viewBox="0 0 100 100"
-                             fill="none"
-                             aria-hidden="true">
-
-                            <g transform="rotate(45 50 50)">
-
-                                <path
-                                    d="M16 29 L82 11
+          <span class="numbers-cta-arrow">
+            <svg
+              width="20"
+              height="20"
+              viewBox="0 0 100 100"
+              fill="none"
+              aria-hidden="true"
+            >
+              <g transform="rotate(45 50 50)">
+                <path
+                  d="M16 29 L82 11
                                        Q92 8 89 19
                                        L71 85
                                        Q68 94 60 87
@@ -547,31 +509,19 @@ Builders{% endblock %} {% block content %}
                                        Q21 47 15 41
                                        L9 35
                                        Q5 31 16 29Z"
-                                    fill="currentColor"
-                                />
+                  fill="currentColor"
+                />
 
-                                <circle cx="42" cy="55"
-                                        r="12"
-                                        fill="currentColor"/>
+                <circle cx="42" cy="55" r="12" fill="currentColor" />
 
-                                <circle cx="25" cy="72"
-                                        r="6"
-                                        fill="currentColor"/>
-
-                            </g>
-
-                        </svg>
-
-                    </span>
-
-                </div>
-
-            </a>
-
+                <circle cx="25" cy="72" r="6" fill="currentColor" />
+              </g>
+            </svg>
+          </span>
         </div>
-
+      </a>
     </div>
-
+  </div>
 </section>
 
 <!-- =========================================
@@ -579,34 +529,22 @@ Builders{% endblock %} {% block content %}
 ========================================== -->
 
 <section id="portfolio" class="home-portfolio-section">
+  <div class="portfolio-container">
+    <!-- SECTION HEADER -->
 
-    <div class="portfolio-container">
+    <div class="portfolio-header">
+      <div>
+        <div class="portfolio-label">04 / PORTFOLIO</div>
 
-        <!-- SECTION HEADER -->
+        <h2 class="portfolio-heading">SELECTED PROJECTS</h2>
+      </div>
 
-        <div class="portfolio-header">
+      <a href="/projects/" class="portfolio-view-btn">
+        View All Projects
 
-            <div>
-
-                <div class="portfolio-label">
-                    04 / PORTFOLIO
-                </div>
-
-                <h2 class="portfolio-heading">
-                    SELECTED PROJECTS
-                </h2>
-
-            </div>
-
-            <a href="/projects/" class="portfolio-view-btn">
-
-                View All Projects
-
-                <svg viewBox="0 0 100 100"
-                     fill="currentColor"
-                     aria-hidden="true">
-
-                    <path d="M12 29 L82 9
+        <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+          <path
+            d="M12 29 L82 9
                              Q91 6 89 16
                              L70 86
                              Q68 94 61 89
@@ -615,228 +553,161 @@ Builders{% endblock %} {% block content %}
                              A19 19 0 0 0 27 42
                              Q21 47 16 42
                              L9 35
-                             Q5 31 12 29Z"/>
-
-                    <circle cx="42" cy="56" r="12"/>
-                    <circle cx="25" cy="73" r="6"/>
-
-                </svg>
-
-            </a>
-
-        </div>
-
-
-        <!-- PROJECT GRID -->
-
-        <div class="portfolio-grid">
-
-
-            <!-- PROJECT 01 -->
-
-            <a href="/projects/"
-               class="portfolio-card portfolio-card-first">
-
-                <img
-                    src="{% static 'images/homeland-serenity.webp' %}"
-                    alt="Homeland Serenity"
-                    class="portfolio-card-image"
-                    loading="lazy"
-                />
-
-                <div class="portfolio-card-overlay"></div>
-
-                <div class="portfolio-card-info">
-
-                    <div class="portfolio-card-content">
-
-                        <div class="portfolio-card-meta">
-
-                            <span class="portfolio-category">
-                                PREMIUM VILLAS
-                            </span>
-
-<span class="portfolio-meta-dot" aria-hidden="true"></span>
-                            <span class="portfolio-location">
-                                COIMBATORE
-                            </span>
-
-                        </div>
-
-                        <h3 class="portfolio-card-title">
-                            HOMELAND SERENITY
-                        </h3>
-
-                    </div>
-
-                    <span class="portfolio-card-arrow">
-
-                        <svg viewBox="0 0 100 100"
-                             fill="currentColor"
-                             aria-hidden="true">
-
-                            <path d="M12 29 L82 9
-                                     Q91 6 89 16
-                                     L70 86
-                                     Q68 94 61 89
-                                     L52 80
-                                     Q47 75 53 69
-                                     A19 19 0 0 0 27 42
-                                     Q21 47 16 42
-                                     L9 35
-                                     Q5 31 12 29Z"/>
-
-                            <circle cx="42" cy="56" r="12"/>
-                            <circle cx="25" cy="73" r="6"/>
-
-                        </svg>
-
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- PROJECT 02 -->
-
-            <a href="/projects/"
-               class="portfolio-card portfolio-card-second">
-
-                <img
-                    src="{% static 'images/the-monolith.webp' %}"
-                    alt="The Monolith"
-                    class="portfolio-card-image"
-                    loading="lazy"
-                />
-
-                <div class="portfolio-card-overlay"></div>
-
-                <div class="portfolio-card-info">
-
-                    <div class="portfolio-card-content">
-
-                        <div class="portfolio-card-meta">
-
-                            <span class="portfolio-category">
-                                RESIDENTIAL
-                            </span>
-
-                           <span class="portfolio-meta-dot" aria-hidden="true"></span>
-
-                            <span class="portfolio-location">
-                                BENGALURU
-                            </span>
-
-                        </div>
-
-                        <h3 class="portfolio-card-title">
-                            THE MONOLITH
-                        </h3>
-
-                    </div>
-
-                    <span class="portfolio-card-arrow">
-
-                        <svg viewBox="0 0 100 100"
-                             fill="currentColor"
-                             aria-hidden="true">
-
-                            <path d="M12 29 L82 9
-                                     Q91 6 89 16
-                                     L70 86
-                                     Q68 94 61 89
-                                     L52 80
-                                     Q47 75 53 69
-                                     A19 19 0 0 0 27 42
-                                     Q21 47 16 42
-                                     L9 35
-                                     Q5 31 12 29Z"/>
-
-                            <circle cx="42" cy="56" r="12"/>
-                            <circle cx="25" cy="73" r="6"/>
-
-                        </svg>
-
-                    </span>
-
-                </div>
-
-            </a>
-
-
-            <!-- PROJECT 03 -->
-
-            <a href="/projects/"
-               class="portfolio-card portfolio-card-wide">
-
-                <img
-                    src="{% static 'images/aurelia-courtyard.webp' %}"
-                    alt="Aurelia Courtyard Estates"
-                    class="portfolio-card-image"
-                    loading="lazy"
-                />
-
-                <div class="portfolio-card-overlay"></div>
-
-                <div class="portfolio-card-info">
-
-                    <div class="portfolio-card-content">
-
-                        <div class="portfolio-card-meta">
-
-                            <span class="portfolio-category">
-                                ONGOING
-                            </span>
-
-                            <span class="portfolio-meta-dot" aria-hidden="true"></span>
-
-                            <span class="portfolio-location">
-                                CHENNAI
-                            </span>
-
-                        </div>
-
-                        <h3 class="portfolio-card-title">
-                            AURELIA COURTYARD ESTATES
-                        </h3>
-
-                    </div>
-
-                    <span class="portfolio-view-btn">
-
-                        View Project
-
-                        <svg viewBox="0 0 100 100"
-                             fill="currentColor"
-                             aria-hidden="true">
-
-                            <path d="M12 29 L82 9
-                                     Q91 6 89 16
-                                     L70 86
-                                     Q68 94 61 89
-                                     L52 80
-                                     Q47 75 53 69
-                                     A19 19 0 0 0 27 42
-                                     Q21 47 16 42
-                                     L9 35
-                                     Q5 31 12 29Z"/>
-
-                            <circle cx="42" cy="56" r="12"/>
-                            <circle cx="25" cy="73" r="6"/>
-
-                        </svg>
-
-                    </span>
-
-                </div>
-
-            </a>
-
-        </div>
-
+                             Q5 31 12 29Z"
+          />
+
+          <circle cx="42" cy="56" r="12" />
+          <circle cx="25" cy="73" r="6" />
+        </svg>
+      </a>
     </div>
 
+    <!-- PROJECT GRID -->
+
+    <div class="portfolio-grid">
+      <!-- PROJECT 01 -->
+
+      <a href="/projects/" class="portfolio-card portfolio-card-first">
+        <img
+          src="{% static 'images/homeland-serenity.webp' %}"
+          alt="Homeland Serenity"
+          class="portfolio-card-image"
+          loading="lazy"
+        />
+
+        <div class="portfolio-card-overlay"></div>
+
+        <div class="portfolio-card-info">
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-meta">
+              <span class="portfolio-category"> PREMIUM VILLAS </span>
+
+              <span class="portfolio-meta-dot" aria-hidden="true"></span>
+              <span class="portfolio-location"> COIMBATORE </span>
+            </div>
+
+            <h3 class="portfolio-card-title">HOMELAND SERENITY</h3>
+          </div>
+
+          <span class="portfolio-card-arrow">
+            <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 29 L82 9
+                                     Q91 6 89 16
+                                     L70 86
+                                     Q68 94 61 89
+                                     L52 80
+                                     Q47 75 53 69
+                                     A19 19 0 0 0 27 42
+                                     Q21 47 16 42
+                                     L9 35
+                                     Q5 31 12 29Z"
+              />
+
+              <circle cx="42" cy="56" r="12" />
+              <circle cx="25" cy="73" r="6" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- PROJECT 02 -->
+
+      <a href="/projects/" class="portfolio-card portfolio-card-second">
+        <img
+          src="{% static 'images/the-monolith.webp' %}"
+          alt="The Monolith"
+          class="portfolio-card-image"
+          loading="lazy"
+        />
+
+        <div class="portfolio-card-overlay"></div>
+
+        <div class="portfolio-card-info">
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-meta">
+              <span class="portfolio-category"> RESIDENTIAL </span>
+
+              <span class="portfolio-meta-dot" aria-hidden="true"></span>
+
+              <span class="portfolio-location"> BENGALURU </span>
+            </div>
+
+            <h3 class="portfolio-card-title">THE MONOLITH</h3>
+          </div>
+
+          <span class="portfolio-card-arrow">
+            <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 29 L82 9
+                                     Q91 6 89 16
+                                     L70 86
+                                     Q68 94 61 89
+                                     L52 80
+                                     Q47 75 53 69
+                                     A19 19 0 0 0 27 42
+                                     Q21 47 16 42
+                                     L9 35
+                                     Q5 31 12 29Z"
+              />
+
+              <circle cx="42" cy="56" r="12" />
+              <circle cx="25" cy="73" r="6" />
+            </svg>
+          </span>
+        </div>
+      </a>
+
+      <!-- PROJECT 03 -->
+
+      <a href="/projects/" class="portfolio-card portfolio-card-wide">
+        <img
+          src="{% static 'images/aurelia-courtyard.webp' %}"
+          alt="Aurelia Courtyard Estates"
+          class="portfolio-card-image"
+          loading="lazy"
+        />
+
+        <div class="portfolio-card-overlay"></div>
+
+        <div class="portfolio-card-info">
+          <div class="portfolio-card-content">
+            <div class="portfolio-card-meta">
+              <span class="portfolio-category"> ONGOING </span>
+
+              <span class="portfolio-meta-dot" aria-hidden="true"></span>
+
+              <span class="portfolio-location"> CHENNAI </span>
+            </div>
+
+            <h3 class="portfolio-card-title">AURELIA COURTYARD ESTATES</h3>
+          </div>
+
+          <span class="portfolio-view-btn">
+            View Project
+
+            <svg viewBox="0 0 100 100" fill="currentColor" aria-hidden="true">
+              <path
+                d="M12 29 L82 9
+                                     Q91 6 89 16
+                                     L70 86
+                                     Q68 94 61 89
+                                     L52 80
+                                     Q47 75 53 69
+                                     A19 19 0 0 0 27 42
+                                     Q21 47 16 42
+                                     L9 35
+                                     Q5 31 12 29Z"
+              />
+
+              <circle cx="42" cy="56" r="12" />
+              <circle cx="25" cy="73" r="6" />
+            </svg>
+          </span>
+        </div>
+      </a>
+    </div>
+  </div>
 </section>
 
 <!-- =========================================
@@ -844,34 +715,22 @@ Builders{% endblock %} {% block content %}
 ========================================== -->
 
 <section id="craft" class="home-principles-section">
+  <div class="principles-container">
+    <!-- SECTION HEADER -->
 
-    <div class="principles-container">
+    <div class="principles-header">
+      <div class="principles-heading-content">
+        <div class="principles-label">05 / PRINCIPLES</div>
 
-        <!-- SECTION HEADER -->
+        <h2 class="principles-heading">BUILT WITH PURPOSE.</h2>
+      </div>
 
-        <div class="principles-header">
+      <div class="principles-integrity">
+        <span>ARCHITECTURAL INTEGRITY</span>
 
-            <div class="principles-heading-content">
-
-                <div class="principles-label">
-                    05 / PRINCIPLES
-                </div>
-
-                <h2 class="principles-heading">
-                    BUILT WITH PURPOSE.
-                </h2>
-
-            </div>
-
-            <div class="principles-integrity">
-
-                <span>ARCHITECTURAL INTEGRITY</span>
-
-                <svg viewBox="80 45 640 640"
-                     fill="currentColor"
-                     aria-hidden="true">
-
-                    <path d="M126 198
+        <svg viewBox="80 45 640 640" fill="currentColor" aria-hidden="true">
+          <path
+            d="M126 198
                              L649 60
                              C681 50 712 79 702 113
                              L564 633
@@ -882,112 +741,75 @@ Builders{% endblock %} {% block content %}
                              C399 274 315 272 258 321
                              C228 350 197 359 173 337
                              L108 274
-                             C82 249 94 207 126 198 Z"/>
+                             C82 249 94 207 126 198 Z"
+          />
 
-                    <circle cx="345" cy="417" r="89"/>
+          <circle cx="345" cy="417" r="89" />
 
-                    <circle cx="218" cy="541" r="44.5"/>
-
-                </svg>
-
-            </div>
-
-        </div>
-
-
-        <!-- PRINCIPLES GRID -->
-
-        <div class="principles-grid">
-
-            <!-- CARD 01 -->
-
-            <article class="principles-card">
-
-                <div class="principles-card-label">
-                    01 PRECISION
-                </div>
-
-                <h3 class="principles-card-title">
-                    Structural Clarity
-                </h3>
-
-                <p class="principles-card-description">
-                    Millimeter-accurate engineering
-                    and disciplined spatial
-                    proportions across every
-                    elevation.
-                </p>
-
-            </article>
-
-
-            <!-- CARD 02 -->
-
-            <article class="principles-card">
-
-                <div class="principles-card-label">
-                    02 CRAFTSMANSHIP
-                </div>
-
-                <h3 class="principles-card-title">
-                    Tactile Materiality
-                </h3>
-
-                <p class="principles-card-description">
-                    Natural stone, seasoned timber,
-                    and architectural concrete
-                    finished by master artisans.
-                </p>
-
-            </article>
-
-
-            <!-- CARD 03 -->
-
-            <article class="principles-card">
-
-                <div class="principles-card-label">
-                    03 TRANSPARENCY
-                </div>
-
-                <h3 class="principles-card-title">
-                    Clear Governance
-                </h3>
-
-                <p class="principles-card-description">
-                    Open-book milestones, verified
-                    material sourcing, and
-                    predictable delivery timelines.
-                </p>
-
-            </article>
-
-
-            <!-- CARD 04 -->
-
-            <article class="principles-card">
-
-                <div class="principles-card-label">
-                    04 LONG-TERM VALUE
-                </div>
-
-                <h3 class="principles-card-title">
-                    Enduring<br>
-                    Permanence
-                </h3>
-
-                <p class="principles-card-description">
-                    Low-maintenance, climate-responsive
-                    homes designed to appreciate
-                    across generations.
-                </p>
-
-            </article>
-
-        </div>
-
+          <circle cx="218" cy="541" r="44.5" />
+        </svg>
+      </div>
     </div>
 
+    <!-- PRINCIPLES GRID -->
+
+    <div class="principles-grid">
+      <!-- CARD 01 -->
+
+      <article class="principles-card">
+        <div class="principles-card-label">01 PRECISION</div>
+
+        <h3 class="principles-card-title">Structural Clarity</h3>
+
+        <p class="principles-card-description">
+          Millimeter-accurate engineering and disciplined spatial proportions
+          across every elevation.
+        </p>
+      </article>
+
+      <!-- CARD 02 -->
+
+      <article class="principles-card">
+        <div class="principles-card-label">02 CRAFTSMANSHIP</div>
+
+        <h3 class="principles-card-title">Tactile Materiality</h3>
+
+        <p class="principles-card-description">
+          Natural stone, seasoned timber, and architectural concrete finished by
+          master artisans.
+        </p>
+      </article>
+
+      <!-- CARD 03 -->
+
+      <article class="principles-card">
+        <div class="principles-card-label">03 TRANSPARENCY</div>
+
+        <h3 class="principles-card-title">Clear Governance</h3>
+
+        <p class="principles-card-description">
+          Open-book milestones, verified material sourcing, and predictable
+          delivery timelines.
+        </p>
+      </article>
+
+      <!-- CARD 04 -->
+
+      <article class="principles-card">
+        <div class="principles-card-label">04 LONG-TERM VALUE</div>
+
+        <h3 class="principles-card-title">
+          Enduring<br />
+          Permanence
+        </h3>
+
+        <p class="principles-card-description">
+          Low-maintenance, climate-responsive homes designed to appreciate
+          across generations.
+        </p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- =========================================
@@ -995,12 +817,11 @@ Builders{% endblock %} {% block content %}
 ========================================= -->
 
 <section id="enquiry" class="home-journey-section">
-
-    <!-- Reusable custom arrow icon -->
-    <svg class="journey-icon-defs" aria-hidden="true">
-        <symbol id="journey-arrow-shape" viewBox="80 45 640 640">
-            <path
-                d="M126 198 L649 60
+  <!-- Reusable custom arrow icon -->
+  <svg class="journey-icon-defs" aria-hidden="true">
+    <symbol id="journey-arrow-shape" viewBox="80 45 640 640">
+      <path
+        d="M126 198 L649 60
                    C681 50 712 79 702 113
                    L564 633
                    C555 667 518 679 492 655
@@ -1011,224 +832,172 @@ Builders{% endblock %} {% block content %}
                    C228 350 197 359 173 337
                    L108 274
                    C82 249 94 207 126 198 Z"
-                fill="currentColor"
-            />
-            <circle cx="345" cy="417" r="89"
-                    fill="currentColor" />
-            <circle cx="218" cy="541" r="44.5"
-                    fill="currentColor" />
-        </symbol>
-    </svg>
+        fill="currentColor"
+      />
+      <circle cx="345" cy="417" r="89" fill="currentColor" />
+      <circle cx="218" cy="541" r="44.5" fill="currentColor" />
+    </symbol>
+  </svg>
 
-    <div class="journey-container">
-
-        <div class="journey-layout">
-
-            <!-- =================================
+  <div class="journey-container">
+    <div class="journey-layout">
+      <!-- =================================
                  LEFT CONTENT CARD
             ================================= -->
 
-            <div class="journey-content-card">
+      <div class="journey-content-card">
+        <!-- Orange glowing image -->
 
-                <!-- Orange glowing image -->
+        <img
+          src="{% static 'images/journey-glow.webp' %}"
+          alt=""
+          class="journey-glow-image"
+          aria-hidden="true"
+        />
 
-                <img
-                    src="{% static 'images/journey-glow.webp' %}"
-                    alt=""
-                    class="journey-glow-image"
-                    aria-hidden="true"
-                />
+        <div class="journey-content-inner">
+          <!-- Small label -->
 
-                <div class="journey-content-inner">
+          <div class="journey-label">
+            <span class="journey-label-dot"></span>
+            <span>06 / BEGIN YOUR JOURNEY</span>
+          </div>
 
-                    <!-- Small label -->
+          <!-- Heading -->
 
-                    <div class="journey-label">
-                        <span class="journey-label-dot"></span>
-                        <span>06 / BEGIN YOUR JOURNEY</span>
-                    </div>
+          <h2 class="journey-heading">
+            LET'S BUILD SOMETHING<br class="journey-desktop-break" />
+            REMARKABLE.
+          </h2>
 
-                    <!-- Heading -->
+          <!-- Description -->
 
-                    <h2 class="journey-heading">
-                        LET'S BUILD SOMETHING<br class="journey-desktop-break">
-                        REMARKABLE.
-                    </h2>
+          <p class="journey-description">
+            Collaborate with our multidisciplinary architectural and structural
+            team to turn your blueprint into lasting permanence.
+          </p>
 
-                    <!-- Description -->
+          <!-- Action buttons -->
 
-                    <p class="journey-description">
-                        Collaborate with our multidisciplinary architectural
-                        and structural team to turn your blueprint into
-                        lasting permanence.
-                    </p>
+          <div class="journey-actions">
+            <a href="#journey-form" class="journey-primary-btn">
+              <span>Start a Conversation</span>
 
-                    <!-- Action buttons -->
+              <svg class="journey-btn-icon" aria-hidden="true">
+                <use href="#journey-arrow-shape"></use>
+              </svg>
+            </a>
 
-                    <div class="journey-actions">
+            <a href="#portfolio" class="journey-secondary-btn">
+              <span>Explore Portfolio</span>
 
-                        <a href="#journey-form"
-                           class="journey-primary-btn">
+              <svg class="journey-btn-icon" aria-hidden="true">
+                <use href="#journey-arrow-shape"></use>
+              </svg>
+            </a>
+          </div>
+        </div>
+      </div>
 
-                            <span>Start a Conversation</span>
-
-                            <svg class="journey-btn-icon"
-                                 aria-hidden="true">
-                                <use href="#journey-arrow-shape"></use>
-                            </svg>
-                        </a>
-
-                        <a href="#portfolio"
-                           class="journey-secondary-btn">
-
-                            <span>Explore Portfolio</span>
-
-                            <svg class="journey-btn-icon"
-                                 aria-hidden="true">
-                                <use href="#journey-arrow-shape"></use>
-                            </svg>
-                        </a>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =================================
+      <!-- =================================
                  RIGHT FORM CARD
             ================================= -->
 
-            <div class="journey-form-card">
+      <div class="journey-form-card">
+        <form id="journey-form" class="journey-form" method="post">
+          {% csrf_token %}
 
-                <form
-                    id="journey-form"
-                    class="journey-form"
-                    method="post"
-                >
-                    {% csrf_token %}
+          <!-- Full Name -->
 
-                    <!-- Full Name -->
+          <div class="journey-form-group">
+            <label for="journey-full-name" class="journey-form-label">
+              FULL NAME
+            </label>
 
-                    <div class="journey-form-group">
+            <input
+              id="journey-full-name"
+              type="text"
+              name="full_name"
+              class="journey-input"
+              placeholder="e.g. Julian Vance"
+              autocomplete="name"
+              maxlength="150"
+              required
+            />
+          </div>
 
-                        <label for="journey-full-name"
-                               class="journey-form-label">
-                            FULL NAME
-                        </label>
+          <!-- Email Address -->
 
-                        <input
-                            id="journey-full-name"
-                            type="text"
-                            name="full_name"
-                            class="journey-input"
-                            placeholder="e.g. Julian Vance"
-                            autocomplete="name"
-                            maxlength="150"
-                            required
-                        />
+          <div class="journey-form-group">
+            <label for="journey-email" class="journey-form-label">
+              EMAIL ADDRESS
+            </label>
 
-                    </div>
+            <input
+              id="journey-email"
+              type="email"
+              name="email"
+              class="journey-input"
+              placeholder="julian@vanceholdings.com"
+              autocomplete="email"
+              required
+            />
+          </div>
 
+          <!-- Project Type -->
 
-                    <!-- Email Address -->
+          <fieldset class="journey-project-fieldset">
+            <legend class="journey-form-label">PROJECT TYPE</legend>
 
-                    <div class="journey-form-group">
+            <div class="journey-project-options">
+              <label class="journey-type-option">
+                <input
+                  type="radio"
+                  name="project_type"
+                  value="Bespoke Villa"
+                  checked
+                />
+                <span>Bespoke Villa</span>
+              </label>
 
-                        <label for="journey-email"
-                               class="journey-form-label">
-                            EMAIL ADDRESS
-                        </label>
+              <label class="journey-type-option">
+                <input
+                  type="radio"
+                  name="project_type"
+                  value="Urban Sanctuary"
+                />
+                <span>Urban Sanctuary</span>
+              </label>
 
-                        <input
-                            id="journey-email"
-                            type="email"
-                            name="email"
-                            class="journey-input"
-                            placeholder="julian@vanceholdings.com"
-                            autocomplete="email"
-                            required
-                        />
+              <label class="journey-type-option">
+                <input
+                  type="radio"
+                  name="project_type"
+                  value="Estate Development"
+                />
+                <span>Estate Development</span>
+              </label>
 
-                    </div>
-
-
-                    <!-- Project Type -->
-
-                    <fieldset class="journey-project-fieldset">
-
-                        <legend class="journey-form-label">
-                            PROJECT TYPE
-                        </legend>
-
-                        <div class="journey-project-options">
-
-                            <label class="journey-type-option">
-                                <input
-                                    type="radio"
-                                    name="project_type"
-                                    value="Bespoke Villa"
-                                    checked
-                                />
-                                <span>Bespoke Villa</span>
-                            </label>
-
-                            <label class="journey-type-option">
-                                <input
-                                    type="radio"
-                                    name="project_type"
-                                    value="Urban Sanctuary"
-                                />
-                                <span>Urban Sanctuary</span>
-                            </label>
-
-                            <label class="journey-type-option">
-                                <input
-                                    type="radio"
-                                    name="project_type"
-                                    value="Estate Development"
-                                />
-                                <span>Estate Development</span>
-                            </label>
-
-                            <label class="journey-type-option">
-                                <input
-                                    type="radio"
-                                    name="project_type"
-                                    value="Consultation"
-                                />
-                                <span>Consultation</span>
-                            </label>
-
-                        </div>
-
-                    </fieldset>
-
-
-                    <!-- Submit Button -->
-
-                    <button
-                        type="submit"
-                        class="journey-submit-btn"
-                    >
-                        <span>Submit Commission Inquiry</span>
-
-                        <svg class="journey-btn-icon"
-                             aria-hidden="true">
-                            <use href="#journey-arrow-shape"></use>
-                        </svg>
-
-                    </button>
-
-                </form>
-
+              <label class="journey-type-option">
+                <input type="radio" name="project_type" value="Consultation" />
+                <span>Consultation</span>
+              </label>
             </div>
+          </fieldset>
 
-        </div>
+          <!-- Submit Button -->
 
+          <button type="submit" class="journey-submit-btn">
+            <span>Submit Commission Inquiry</span>
+
+            <svg class="journey-btn-icon" aria-hidden="true">
+              <use href="#journey-arrow-shape"></use>
+            </svg>
+          </button>
+        </form>
+      </div>
     </div>
-
+  </div>
 </section>
 
 <!-- JOURNEY SECTION END -->

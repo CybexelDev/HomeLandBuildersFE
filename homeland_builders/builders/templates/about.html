@@ -1,123 +1,82 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}About Us | Homeland Builders{% endblock %}
-
-{% block content %}
+{% extends 'base.html' %} {% load static %} {% block title %}About Us | Homeland
+Builders{% endblock %} {% block content %}
 
 <!-- =====================================================
      ABOUT - HERO SECTION
 ====================================================== -->
 
 <section class="about-hero-section">
+  <div class="about-hero-container">
+    <div class="about-hero-layout">
+      <!-- LEFT CONTENT -->
 
-    <div class="about-hero-container">
+      <div class="about-hero-content">
+        <div class="about-hero-intro">
+          <!-- SECTION LABEL -->
 
-        <div class="about-hero-layout">
+          <div class="about-section-label">
+            <span class="about-label-line"></span>
 
-            <!-- LEFT CONTENT -->
+            <span>02 / ABOUT HOMELAND</span>
+          </div>
 
-            <div class="about-hero-content">
+          <!-- MAIN HEADING -->
 
-                <div class="about-hero-intro">
+          <h1 class="about-hero-title">
+            We build more than structures. We build legacy.
+          </h1>
 
-                    <!-- SECTION LABEL -->
+          <!-- DESCRIPTION -->
 
-                    <div class="about-section-label">
-
-                        <span class="about-label-line"></span>
-
-                        <span>02 / ABOUT HOMELAND</span>
-
-                    </div>
-
-
-                    <!-- MAIN HEADING -->
-
-                    <h1 class="about-hero-title">
-
-                        We build more than
-                        structures. We build
-                        legacy.
-
-                    </h1>
-
-
-                    <!-- DESCRIPTION -->
-
-                    <p class="about-hero-description">
-
-                        Homeland Builders brings architectural
-                        vision and engineering precision together
-                        to create spaces that stand the test of
-                        time through millimeter discipline and
-                        honest materiality.
-
-                    </p>
-
-                </div>
-
-
-                <!-- STRUCTURAL INFORMATION CARD -->
-
-                <div class="about-stats-card">
-
-                    <!-- STAT 01 -->
-
-                    <div class="about-stat-item">
-
-                        <span class="about-stat-line"></span>
-
-                        <div class="about-stat-content">
-
-                            <h3>STRUCTURAL TOLERANCE</h3>
-
-                            <p>0.5 mm frame</p>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- STAT 02 -->
-
-                    <div class="about-stat-item">
-
-                        <span class="about-stat-line"></span>
-
-                        <div class="about-stat-content">
-
-                            <h3>100+ BESPOKE HANDLED</h3>
-
-                            <p>Commercial &amp; Residential</p>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- RIGHT IMAGE -->
-
-            <div class="about-hero-image">
-
-                <img
-                    src="{% static 'images/about-hero.webp' %}"
-                    alt="Homeland Builders architectural construction site at night"
-                    width="538"
-                    height="452"
-                    fetchpriority="high"
-                />
-
-            </div>
-
+          <p class="about-hero-description">
+            Homeland Builders brings architectural vision and engineering
+            precision together to create spaces that stand the test of time
+            through millimeter discipline and honest materiality.
+          </p>
         </div>
 
-    </div>
+        <!-- STRUCTURAL INFORMATION CARD -->
 
+        <div class="about-stats-card">
+          <!-- STAT 01 -->
+
+          <div class="about-stat-item">
+            <span class="about-stat-line"></span>
+
+            <div class="about-stat-content">
+              <h3>STRUCTURAL TOLERANCE</h3>
+
+              <p>0.5 mm frame</p>
+            </div>
+          </div>
+
+          <!-- STAT 02 -->
+
+          <div class="about-stat-item">
+            <span class="about-stat-line"></span>
+
+            <div class="about-stat-content">
+              <h3>100+ BESPOKE HANDLED</h3>
+
+              <p>Commercial &amp; Residential</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT IMAGE -->
+
+      <div class="about-hero-image">
+        <img
+          src="{% static 'images/about-hero.webp' %}"
+          alt="Homeland Builders architectural construction site at night"
+          width="538"
+          height="452"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+  </div>
 </section>
 
 <!-- =====================================================
@@ -125,459 +84,305 @@
 ====================================================== -->
 
 <section class="about-engineering-section">
-
-    <div class="about-engineering-container">
-
-        <div class="about-engineering-layout">
-
-            <!-- =========================================
+  <div class="about-engineering-container">
+    <div class="about-engineering-layout">
+      <!-- =========================================
                  LEFT SIDE
             ========================================== -->
 
-            <div class="about-atelier-column">
+      <div class="about-atelier-column">
+        <!-- ATELIER IMAGE CARD -->
 
-                <!-- ATELIER IMAGE CARD -->
+        <div class="about-atelier-card">
+          <img
+            src="{% static 'images/about-atelier.webp' %}"
+            alt="Architectural planning and material testing"
+            class="about-atelier-image"
+            loading="lazy"
+          />
 
-                <div class="about-atelier-card">
+          <!-- GRADIENT OVERLAY -->
 
-                    <img
-                        src="{% static 'images/about-atelier.webp' %}"
-                        alt="Architectural planning and material testing"
-                        class="about-atelier-image"
-                        loading="lazy"
-                    />
+          <div class="about-atelier-gradient" aria-hidden="true"></div>
 
-                    <!-- GRADIENT OVERLAY -->
+          <!-- ATELIER INFORMATION -->
 
-                    <div class="about-atelier-gradient"
-                         aria-hidden="true">
-                    </div>
+          <div class="about-atelier-info">
+            <h3>
+              <span class="about-atelier-dot"></span>
 
+              ATELIER &amp; TESTING LAB
+            </h3>
 
-                    <!-- ATELIER INFORMATION -->
+            <p>
+              Every joint, stone cladding detail, and glazing profile is
+              prototyped at 1:1 scale before site mobilization.
+            </p>
+          </div>
+        </div>
 
-                    <div class="about-atelier-info">
-
-                        <h3>
-
-                            <span class="about-atelier-dot"></span>
-
-                            ATELIER &amp; TESTING LAB
-
-                        </h3>
-
-                        <p>
-                            Every joint, stone cladding detail,
-                            and glazing profile is prototyped
-                            at 1:1 scale before site mobilization.
-                        </p>
-
-                    </div>
-
-                </div>
-
-
-                <!-- =====================================
+        <!-- =====================================
                      STATISTICS CARDS
                 ====================================== -->
 
-                <div class="about-metrics-grid">
+        <div class="about-metrics-grid">
+          <!-- YEARS -->
 
-                    <!-- YEARS -->
+          <div class="about-metric-card">
+            <h3>15+</h3>
 
-                    <div class="about-metric-card">
+            <span>YEARS</span>
 
-                        <h3>15+</h3>
+            <p>Practice</p>
+          </div>
 
-                        <span>YEARS</span>
+          <!-- BESPOKE -->
 
-                        <p>Practice</p>
+          <div class="about-metric-card">
+            <h3>100+</h3>
 
-                    </div>
+            <span>BESPOKE</span>
 
+            <p>Estates</p>
+          </div>
 
-                    <!-- BESPOKE -->
+          <!-- STRUCTURAL -->
 
-                    <div class="about-metric-card">
+          <div class="about-metric-card">
+            <h3>±0.5mm</h3>
 
-                        <h3>100+</h3>
+            <span>STRUCTURAL</span>
 
-                        <span>BESPOKE</span>
+            <p>Tolerance</p>
+          </div>
+        </div>
+      </div>
 
-                        <p>Estates</p>
-
-                    </div>
-
-
-                    <!-- STRUCTURAL -->
-
-                    <div class="about-metric-card">
-
-                        <h3>±0.5mm</h3>
-
-                        <span>STRUCTURAL</span>
-
-                        <p>Tolerance</p>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-
-            <!-- =========================================
+      <!-- =========================================
                  RIGHT SIDE
             ========================================== -->
 
-            <div class="about-engineering-content">
+      <div class="about-engineering-content">
+        <!-- SECTION LABEL -->
 
-                <!-- SECTION LABEL -->
+        <div class="about-engineering-label">
+          <span></span>
 
-                <div class="about-engineering-label">
+          02 / ABOUT HOMELAND
+        </div>
 
-                    <span></span>
+        <!-- MAIN HEADING -->
 
-                    02 / ABOUT HOMELAND
+        <h2 class="about-engineering-title">
+          Quiet Permanent Through Disciplined Engineering.
+        </h2>
 
-                </div>
+        <!-- DESCRIPTION -->
 
+        <p class="about-engineering-description">
+          Homeland Builders brings architectural vision and engineering
+          precision together to create spaces that stand the test of time
+          through millimeter discipline and honest materiality.
+        </p>
 
-                <!-- MAIN HEADING -->
-
-                <h2 class="about-engineering-title">
-
-                    Quiet Permanent Through Disciplined Engineering.
-
-                </h2>
-
-
-                <!-- DESCRIPTION -->
-
-                <p class="about-engineering-description">
-
-                    Homeland Builders brings architectural vision
-                    and engineering precision together to create
-                    spaces that stand the test of time through
-                    millimeter discipline and honest materiality.
-
-                </p>
-
-
-                <!-- =====================================
+        <!-- =====================================
                      ARCHITECT PROFILE CARDS
                 ====================================== -->
 
-                <div class="about-architect-list">
+        <div class="about-architect-list">
+          <!-- ARCHITECT 01 -->
 
-                    <!-- ARCHITECT 01 -->
+          <article class="about-architect-card">
+            <div class="about-architect-identity">
+              <div class="about-architect-avatar" aria-hidden="true"></div>
 
-                    <article class="about-architect-card">
+              <div class="about-architect-details">
+                <h3>Hendrik Van DerBerg</h3>
 
-                        <div class="about-architect-identity">
+                <div class="about-architect-role">
+                  <span></span>
 
-                            <div class="about-architect-avatar"
-                                 aria-hidden="true">
-                            </div>
-
-                            <div class="about-architect-details">
-
-                                <h3>Hendrik Van DerBerg</h3>
-
-                                <div class="about-architect-role">
-
-                                    <span></span>
-
-                                    PRINCIPAL ARCHITECT
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <p class="about-architect-description">
-
-                            Open-book milestones, verified
-                            material sourcing, and
-                            predictable delivery timelines.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- ARCHITECT 02 -->
-
-                    <article class="about-architect-card">
-
-                        <div class="about-architect-identity">
-
-                            <div class="about-architect-avatar"
-                                 aria-hidden="true">
-                            </div>
-
-                            <div class="about-architect-details">
-
-                                <h3>Hendrik Van DerBerg</h3>
-
-                                <div class="about-architect-role">
-
-                                    <span></span>
-
-                                    PRINCIPAL ARCHITECT
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <p class="about-architect-description">
-
-                            Open-book milestones, verified
-                            material sourcing, and
-                            predictable delivery timelines.
-
-                        </p>
-
-                    </article>
-
-
-                    <!-- ARCHITECT 03 -->
-
-                    <article class="about-architect-card">
-
-                        <div class="about-architect-identity">
-
-                            <div class="about-architect-avatar"
-                                 aria-hidden="true">
-                            </div>
-
-                            <div class="about-architect-details">
-
-                                <h3>Hendrik Van DerBerg</h3>
-
-                                <div class="about-architect-role">
-
-                                    <span></span>
-
-                                    PRINCIPAL ARCHITECT
-
-                                </div>
-
-                            </div>
-
-                        </div>
-
-                        <p class="about-architect-description">
-
-                            Open-book milestones, verified
-                            material sourcing, and
-                            predictable delivery timelines.
-
-                        </p>
-
-                    </article>
-
+                  PRINCIPAL ARCHITECT
                 </div>
-
+              </div>
             </div>
 
+            <p class="about-architect-description">
+              Open-book milestones, verified material sourcing, and predictable
+              delivery timelines.
+            </p>
+          </article>
+
+          <!-- ARCHITECT 02 -->
+
+          <article class="about-architect-card">
+            <div class="about-architect-identity">
+              <div class="about-architect-avatar" aria-hidden="true"></div>
+
+              <div class="about-architect-details">
+                <h3>Hendrik Van DerBerg</h3>
+
+                <div class="about-architect-role">
+                  <span></span>
+
+                  PRINCIPAL ARCHITECT
+                </div>
+              </div>
+            </div>
+
+            <p class="about-architect-description">
+              Open-book milestones, verified material sourcing, and predictable
+              delivery timelines.
+            </p>
+          </article>
+
+          <!-- ARCHITECT 03 -->
+
+          <article class="about-architect-card">
+            <div class="about-architect-identity">
+              <div class="about-architect-avatar" aria-hidden="true"></div>
+
+              <div class="about-architect-details">
+                <h3>Hendrik Van DerBerg</h3>
+
+                <div class="about-architect-role">
+                  <span></span>
+
+                  PRINCIPAL ARCHITECT
+                </div>
+              </div>
+            </div>
+
+            <p class="about-architect-description">
+              Open-book milestones, verified material sourcing, and predictable
+              delivery timelines.
+            </p>
+          </article>
         </div>
-
+      </div>
     </div>
-
+  </div>
 </section>
 <!-- =====================================================
      ABOUT - EVOLUTION / MILESTONES SECTION
 ====================================================== -->
 
 <section class="about-evolution-section">
+  <div class="about-evolution-container">
+    <!-- SECTION HEADER -->
 
-    <div class="about-evolution-container">
+    <div class="about-evolution-header">
+      <div class="about-evolution-heading">
+        <div class="about-evolution-label">
+          <span></span>
 
-        <!-- SECTION HEADER -->
-
-        <div class="about-evolution-header">
-
-            <div class="about-evolution-heading">
-
-                <div class="about-evolution-label">
-
-                    <span></span>
-
-                    03 / EVOLUTION
-
-                </div>
-
-                <h2 class="about-evolution-title">
-
-                    Milestones of Precision.
-
-                </h2>
-
-            </div>
-
-            <p class="about-evolution-description">
-
-                Key eras that shaped our structural
-                methodology and material vocabulary.
-
-            </p>
-
+          03 / EVOLUTION
         </div>
 
+        <h2 class="about-evolution-title">Milestones of Precision.</h2>
+      </div>
 
-        <!-- =============================================
+      <p class="about-evolution-description">
+        Key eras that shaped our structural methodology and material vocabulary.
+      </p>
+    </div>
+
+    <!-- =============================================
              MILESTONE CARDS
         ============================================== -->
 
-        <div class="about-milestones-grid">
+    <div class="about-milestones-grid">
+      <!-- 2010 - FOUNDATION -->
 
-            <!-- 2010 - FOUNDATION -->
+      <article class="about-milestone-card milestone-foundation">
+        <div class="milestone-card-header">
+          <span class="milestone-year">2010</span>
 
-            <article class="about-milestone-card milestone-foundation">
-
-                <div class="milestone-card-header">
-
-                    <span class="milestone-year">2010</span>
-
-                    <span class="milestone-dot milestone-dot-active"
-                          aria-hidden="true"></span>
-
-                </div>
-
-                <div class="milestone-card-content">
-
-                    <h3>Studio Founding</h3>
-
-                    <p>
-                        Established in Amsterdam as an
-                        integrated architecture and
-                        structural engineering practice
-                        focused on private residences.
-                    </p>
-
-                </div>
-
-                <div class="milestone-era">
-
-                    ERA 01 / FOUNDATION
-
-                </div>
-
-            </article>
-
-
-            <!-- 2015 - MATERIALITY -->
-
-            <article class="about-milestone-card milestone-materiality">
-
-                <div class="milestone-card-header">
-
-                    <span class="milestone-year">2015</span>
-
-                    <span class="milestone-dot"
-                          aria-hidden="true"></span>
-
-                </div>
-
-                <div class="milestone-card-content">
-
-                    <h3>1:1 Material Lab</h3>
-
-                    <p>
-                        Opened our in-house prototyping
-                        workshop to test custom
-                        architectural concrete mixes and
-                        thermally broken steel frames.
-                    </p>
-
-                </div>
-
-                <div class="milestone-era">
-
-                    ERA 02 / MATERIALITY
-
-                </div>
-
-            </article>
-
-
-            <!-- 2020 - SUSTAINABILITY -->
-
-            <article class="about-milestone-card milestone-sustainability">
-
-                <div class="milestone-card-header">
-
-                    <span class="milestone-year">2020</span>
-
-                    <span class="milestone-dot"
-                          aria-hidden="true"></span>
-
-                </div>
-
-                <div class="milestone-card-content">
-
-                    <h3>Net-Zero Estates</h3>
-
-                    <p>
-                        Pioneered deep-geothermal climate
-                        integration and passive solar
-                        massing across 40+ coastal and
-                        forest estates.
-                    </p>
-
-                </div>
-
-                <div class="milestone-era">
-
-                    ERA 03 / SUSTAINABILITY
-
-                </div>
-
-            </article>
-
-
-            <!-- 2026 - PRESENT -->
-
-            <article class="about-milestone-card milestone-present">
-
-                <div class="milestone-card-header">
-
-                    <span class="milestone-year">2026</span>
-
-                    <span class="milestone-dot milestone-dot-active"
-                          aria-hidden="true"></span>
-
-                </div>
-
-                <div class="milestone-card-content">
-
-                    <h3>Global Commissions</h3>
-
-                    <p>
-                        100+ completed bespoke estates
-                        with ±0.5mm structural tolerance
-                        and dedicated lifetime estate
-                        stewardship.
-                    </p>
-
-                </div>
-
-                <div class="milestone-era">
-
-                    ERA 04 / PRESENT
-
-                </div>
-
-            </article>
-
+          <span
+            class="milestone-dot milestone-dot-active"
+            aria-hidden="true"
+          ></span>
         </div>
 
-    </div>
+        <div class="milestone-card-content">
+          <h3>Studio Founding</h3>
 
+          <p>
+            Established in Amsterdam as an integrated architecture and
+            structural engineering practice focused on private residences.
+          </p>
+        </div>
+
+        <div class="milestone-era">ERA 01 / FOUNDATION</div>
+      </article>
+
+      <!-- 2015 - MATERIALITY -->
+
+      <article class="about-milestone-card milestone-materiality">
+        <div class="milestone-card-header">
+          <span class="milestone-year">2015</span>
+
+          <span class="milestone-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="milestone-card-content">
+          <h3>1:1 Material Lab</h3>
+
+          <p>
+            Opened our in-house prototyping workshop to test custom
+            architectural concrete mixes and thermally broken steel frames.
+          </p>
+        </div>
+
+        <div class="milestone-era">ERA 02 / MATERIALITY</div>
+      </article>
+
+      <!-- 2020 - SUSTAINABILITY -->
+
+      <article class="about-milestone-card milestone-sustainability">
+        <div class="milestone-card-header">
+          <span class="milestone-year">2020</span>
+
+          <span class="milestone-dot" aria-hidden="true"></span>
+        </div>
+
+        <div class="milestone-card-content">
+          <h3>Net-Zero Estates</h3>
+
+          <p>
+            Pioneered deep-geothermal climate integration and passive solar
+            massing across 40+ coastal and forest estates.
+          </p>
+        </div>
+
+        <div class="milestone-era">ERA 03 / SUSTAINABILITY</div>
+      </article>
+
+      <!-- 2026 - PRESENT -->
+
+      <article class="about-milestone-card milestone-present">
+        <div class="milestone-card-header">
+          <span class="milestone-year">2026</span>
+
+          <span
+            class="milestone-dot milestone-dot-active"
+            aria-hidden="true"
+          ></span>
+        </div>
+
+        <div class="milestone-card-content">
+          <h3>Global Commissions</h3>
+
+          <p>
+            100+ completed bespoke estates with ±0.5mm structural tolerance and
+            dedicated lifetime estate stewardship.
+          </p>
+        </div>
+
+        <div class="milestone-era">ERA 04 / PRESENT</div>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- =====================================================
@@ -585,249 +390,160 @@
 ====================================================== -->
 
 <section class="about-culture-section">
+  <div class="about-culture-container">
+    <!-- SECTION HEADER -->
 
-    <div class="about-culture-container">
+    <div class="about-culture-header">
+      <div class="about-culture-label">
+        <span></span>
 
-        <!-- SECTION HEADER -->
+        04 / STUDIO CULTURE
+      </div>
 
-        <div class="about-culture-header">
+      <h2 class="about-culture-title">Three Pillars of Craftsmanship.</h2>
+    </div>
 
-            <div class="about-culture-label">
-
-                <span></span>
-
-                04 / STUDIO CULTURE
-
-            </div>
-
-            <h2 class="about-culture-title">
-
-                Three Pillars of Craftsmanship.
-
-            </h2>
-
-        </div>
-
-
-        <!-- =============================================
+    <!-- =============================================
              THREE PILLARS GRID
         ============================================== -->
 
-        <div class="about-culture-grid">
+    <div class="about-culture-grid">
+      <!-- 01 - MATERIAL HONESTY -->
 
+      <article class="about-culture-card">
+        <div class="culture-card-header">
+          <div class="culture-card-icon">
+            <img
+              src="{% static 'images/pillar-material.png' %}"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
 
-            <!-- 01 - MATERIAL HONESTY -->
-
-            <article class="about-culture-card">
-
-                <div class="culture-card-header">
-
-                    <div class="culture-card-icon">
-
-                        <img
-                            src="{% static 'images/pillar-material.png' %}"
-                            alt=""
-                            aria-hidden="true"
-                        />
-
-                    </div>
-
-                    <span class="culture-card-number">
-                        01
-                    </span>
-
-                </div>
-
-                <div class="culture-card-content">
-
-                    <h3>Material Honesty</h3>
-
-                    <p>
-                        We select raw, unvarnished materials—
-                        board-formed concrete, Belgian
-                        bluestone, and kiln-dried white oak—that
-                        gain character with age rather than
-                        requiring synthetic concealment.
-                    </p>
-
-                </div>
-
-            </article>
-
-
-            <!-- 02 - ENGINEERING RIGOR -->
-
-            <article class="about-culture-card">
-
-                <div class="culture-card-header">
-
-                    <div class="culture-card-icon">
-
-                        <img
-                            src="{% static 'images/pillar-engineering.png' %}"
-                            alt=""
-                            aria-hidden="true"
-                        />
-
-                    </div>
-
-                    <span class="culture-card-number">
-                        02
-                    </span>
-
-                </div>
-
-                <div class="culture-card-content">
-
-                    <h3>Engineering Rigor</h3>
-
-                    <p>
-                        Every cantilever, acoustic partition, and
-                        concealed drainage channel is laser-
-                        verified on site to ±0.5mm tolerances,
-                        ensuring effortless operation for
-                        decades.
-                    </p>
-
-                </div>
-
-            </article>
-
-
-            <!-- 03 - BESPOKE STEWARDSHIP -->
-
-            <article class="about-culture-card">
-
-                <div class="culture-card-header">
-
-                    <div class="culture-card-icon">
-
-                        <img
-                            src="{% static 'images/pillar-stewardship.png' %}"
-                            alt=""
-                            aria-hidden="true"
-                        />
-
-                    </div>
-
-                    <span class="culture-card-number">
-                        03
-                    </span>
-
-                </div>
-
-                <div class="culture-card-content">
-
-                    <h3>Bespoke Stewardship</h3>
-
-                    <p>
-                        Our relationship extends beyond
-                        handover. We provide dedicated
-                        architectural stewardship, seasonal
-                        calibration, and archival documentation
-                        for every estate we build.
-                    </p>
-
-                </div>
-
-            </article>
-
+          <span class="culture-card-number"> 01 </span>
         </div>
 
-    </div>
+        <div class="culture-card-content">
+          <h3>Material Honesty</h3>
 
+          <p>
+            We select raw, unvarnished materials— board-formed concrete, Belgian
+            bluestone, and kiln-dried white oak—that gain character with age
+            rather than requiring synthetic concealment.
+          </p>
+        </div>
+      </article>
+
+      <!-- 02 - ENGINEERING RIGOR -->
+
+      <article class="about-culture-card">
+        <div class="culture-card-header">
+          <div class="culture-card-icon">
+            <img
+              src="{% static 'images/pillar-engineering.png' %}"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+
+          <span class="culture-card-number"> 02 </span>
+        </div>
+
+        <div class="culture-card-content">
+          <h3>Engineering Rigor</h3>
+
+          <p>
+            Every cantilever, acoustic partition, and concealed drainage channel
+            is laser- verified on site to ±0.5mm tolerances, ensuring effortless
+            operation for decades.
+          </p>
+        </div>
+      </article>
+
+      <!-- 03 - BESPOKE STEWARDSHIP -->
+
+      <article class="about-culture-card">
+        <div class="culture-card-header">
+          <div class="culture-card-icon">
+            <img
+              src="{% static 'images/pillar-stewardship.png' %}"
+              alt=""
+              aria-hidden="true"
+            />
+          </div>
+
+          <span class="culture-card-number"> 03 </span>
+        </div>
+
+        <div class="culture-card-content">
+          <h3>Bespoke Stewardship</h3>
+
+          <p>
+            Our relationship extends beyond handover. We provide dedicated
+            architectural stewardship, seasonal calibration, and archival
+            documentation for every estate we build.
+          </p>
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 <!-- =====================================================
      ABOUT - PRIVATE CONSULTATION SECTION
 ====================================================== -->
 
 <section class="about-consultation-section">
+  <div class="about-consultation-container">
+    <div class="about-consultation-card">
+      <!-- ORANGE BACKGROUND GLOW -->
 
-    <div class="about-consultation-container">
+      <img
+        src="{% static 'images/consultation-glow.png' %}"
+        class="consultation-glow-image"
+        alt=""
+        aria-hidden="true"
+      />
 
-        <div class="about-consultation-card">
+      <!-- LEFT CONTENT -->
 
+      <div class="consultation-content">
+        <div class="consultation-label">05 / PRIVATE CONSULTATION</div>
 
-            <!-- ORANGE BACKGROUND GLOW -->
+        <h2 class="consultation-title">Begin a Conversation with Our Studio</h2>
 
-            <img
-                src="{% static 'images/consultation-glow.png' %}"
-                class="consultation-glow-image"
-                alt=""
-                aria-hidden="true"
+        <p class="consultation-description">
+          Discuss your site, architectural ambitions, and timeline directly with
+          our Principal Architect and Structural Director.
+        </p>
+      </div>
+
+      <!-- RIGHT ACTION BUTTON -->
+
+      <div class="consultation-action">
+        <a href="/#enquiry" class="consultation-button">
+          <span>Schedule a Consultation</span>
+
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path d="M7 4L21 12L7 20L10 12L7 4Z" fill="currentColor" />
+
+            <circle cx="4" cy="12" r="2" fill="currentColor" />
+
+            <path
+              d="M8 12H15"
+              stroke="#E66000"
+              stroke-width="1.5"
+              stroke-linecap="round"
             />
-
-
-            <!-- LEFT CONTENT -->
-
-            <div class="consultation-content">
-
-                <div class="consultation-label">
-
-                    05 / PRIVATE CONSULTATION
-
-                </div>
-
-                <h2 class="consultation-title">
-
-                    Begin a Conversation with Our Studio
-
-                </h2>
-
-                <p class="consultation-description">
-
-                    Discuss your site, architectural ambitions,
-                    and timeline directly with our Principal
-                    Architect and Structural Director.
-
-                </p>
-
-            </div>
-
-
-            <!-- RIGHT ACTION BUTTON -->
-
-            <div class="consultation-action">
-
-                <a href="/#enquiry"
-                   class="consultation-button">
-
-                    <span>Schedule a Consultation</span>
-
-                    <svg
-                        width="18"
-                        height="18"
-                        viewBox="0 0 24 24"
-                        fill="none"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M7 4L21 12L7 20L10 12L7 4Z"
-                            fill="currentColor"
-                        />
-
-                        <circle
-                            cx="4"
-                            cy="12"
-                            r="2"
-                            fill="currentColor"
-                        />
-
-                        <path
-                            d="M8 12H15"
-                            stroke="#E66000"
-                            stroke-width="1.5"
-                            stroke-linecap="round"
-                        />
-                    </svg>
-
-                </a>
-
-            </div>
-
-        </div>
-
+          </svg>
+        </a>
+      </div>
     </div>
-
+  </div>
 </section>
 {% endblock %}

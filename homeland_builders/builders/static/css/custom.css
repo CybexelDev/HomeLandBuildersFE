@@ -5190,3 +5190,459 @@ main {
         right: -50px;
     }
 }
+
+
+
+/* =========================================================================
+<------------------------------ ABOUT--------------------------------------> 
+============================================================================ */
+
+/* =========================================================
+   ABOUT PAGE - HERO SECTION
+========================================================= */
+
+.about-hero-section {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 242px 0 96px;
+
+    background: transparent;
+
+    box-sizing: border-box;
+}
+
+.about-hero-section *,
+.about-hero-section *::before,
+.about-hero-section *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   ABOUT HERO CONTAINER
+========================================================= */
+
+.about-hero-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+
+/* =========================================================
+   ABOUT HERO LAYOUT
+========================================================= */
+
+.about-hero-layout {
+    display: grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 538px);
+
+    align-items: stretch;
+
+    gap: 80px;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.about-hero-content {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    min-width: 0;
+    min-height: 452px;
+}
+
+.about-hero-intro {
+    width: 100%;
+}
+
+
+/* =========================================================
+   SECTION LABEL
+========================================================= */
+
+.about-section-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 24px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #C1D4E5;
+}
+
+.about-label-line {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 3px;
+    height: 12px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(
+        180deg,
+        #FFA329,
+        #E66000
+    );
+
+    box-shadow: 0 0 6px #FF800033;
+}
+
+
+/* =========================================================
+   MAIN HEADING
+========================================================= */
+
+.about-hero-title {
+    max-width: 600px;
+
+    margin: 0;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 60px;
+    line-height: 60px;
+    letter-spacing: -1.5px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   HERO DESCRIPTION
+========================================================= */
+
+.about-hero-description {
+    max-width: 620px;
+
+    margin: 24px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 18px;
+    line-height: 28px;
+    letter-spacing: 0;
+
+    color: #9CB3C9;
+}
+
+
+/* =========================================================
+   RIGHT CONSTRUCTION IMAGE
+========================================================= */
+
+.about-hero-image {
+    position: relative;
+
+    width: 100%;
+    max-width: 538px;
+
+    aspect-ratio: 538 / 452;
+
+    align-self: start;
+
+    border-radius: 25px;
+
+    overflow: hidden;
+}
+
+.about-hero-image img {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
+}
+/* =========================================================
+   ABOUT - GLASS STATS CARD
+========================================================= */
+
+.about-stats-card {
+    position: relative;
+
+    display: inline-grid;
+
+    grid-template-columns:
+        minmax(0, 1fr)
+        minmax(0, 1fr);
+
+    align-items: center;
+
+    gap: 24px;
+
+    width: fit-content;
+    max-width: 100%;
+    min-height: 54px;
+
+    margin-top: 64px;
+    padding: 12px 30px;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        110deg,
+        #FFFFFF1F,
+        #FFFFFF12
+    );
+
+    border: 1px solid #FFFFFF26;
+
+    backdrop-filter: blur(46px);
+    -webkit-backdrop-filter: blur(46px);
+
+    box-shadow:
+        inset 0 0 8px #FFFFFF12,
+        inset 0 1px 2px #FFFFFF26,
+        0 12px 32px #00000012;
+}
+
+
+/* =========================================================
+   INDIVIDUAL STAT
+========================================================= */
+
+.about-stat-item {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+.about-stat-line {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 2px;
+    height: 30px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(
+        180deg,
+        #FFA329,
+        #E66000
+    );
+}
+
+.about-stat-content {
+    min-width: 0;
+}
+
+.about-stat-content h3 {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 0.55px;
+
+    text-transform: uppercase;
+
+    color: #FFFFFF;
+}
+
+.about-stat-content p {
+    margin: 3px 0 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 12px;
+    line-height: 16px;
+    letter-spacing: 0.12px;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   ABOUT - RESPONSIVE LAPTOP
+========================================================= */
+
+@media (max-width: 1279px) {
+
+       .about-hero-section {
+        padding: 210px 0 80px;
+    }
+
+    .about-hero-container {
+        padding: 0 40px;
+    }
+
+    .about-hero-layout {
+        grid-template-columns:
+            minmax(0, 1.25fr)
+            minmax(0, 1fr);
+
+        gap: 48px;
+    }
+
+    .about-hero-title {
+        font-size: 52px;
+        line-height: 54px;
+    }
+
+    .about-hero-description {
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .about-hero-content {
+        min-height: auto;
+    }
+
+    .about-stats-card {
+        margin-top: 48px;
+        padding: 12px 20px;
+        gap: 18px;
+    }
+}
+
+
+/* =========================================================
+   ABOUT - RESPONSIVE TABLET
+========================================================= */
+
+@media (max-width: 1023px) {
+
+     .about-hero-section {
+        padding: 160px 0 64px;
+    }
+    .about-hero-container {
+        padding: 0 32px;
+    }
+
+    .about-hero-layout {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 40px;
+    }
+
+    .about-hero-title {
+        max-width: 650px;
+
+        font-size: 48px;
+        line-height: 50px;
+    }
+
+    .about-hero-description {
+        max-width: 650px;
+    }
+
+    .about-hero-image {
+        max-width: none;
+        aspect-ratio: 538 / 452;
+    }
+
+    .about-stats-card {
+        margin-top: 32px;
+    }
+}
+
+
+/* =========================================================
+   ABOUT - RESPONSIVE MOBILE
+========================================================= */
+
+@media (max-width: 639px) {
+
+   .about-hero-section {
+        padding: 120px 0 48px;
+    }
+
+    .about-hero-container {
+        padding: 0 20px;
+    }
+
+    .about-hero-layout {
+        gap: 32px;
+    }
+
+    .about-section-label {
+        margin-bottom: 20px;
+    }
+
+    .about-hero-title {
+        font-size: 38px;
+        line-height: 42px;
+        letter-spacing: -0.8px;
+    }
+
+    .about-hero-description {
+        margin-top: 20px;
+
+        font-size: 15px;
+        line-height: 25px;
+    }
+
+    .about-hero-image {
+        border-radius: 20px;
+    }
+
+    .about-stats-card {
+        width: 100%;
+
+        padding: 14px 16px;
+
+        gap: 12px;
+
+        border-radius: 18px;
+    }
+
+    .about-stat-content h3 {
+        font-size: 10px;
+        line-height: 14px;
+        letter-spacing: 0.2px;
+    }
+
+    .about-stat-content p {
+        font-size: 11px;
+        line-height: 15px;
+    }
+}
+
+@media (max-width: 359px) {
+
+    .about-stats-card {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+}
+

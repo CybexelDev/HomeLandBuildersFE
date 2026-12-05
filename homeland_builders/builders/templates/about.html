@@ -1,11 +1,123 @@
 {% extends 'base.html' %}
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1 style="color: black;">ABOUT</h1>
-</body>
-</html>
+{% load static %}
+
+{% block title %}About Us | Homeland Builders{% endblock %}
+
+{% block content %}
+
+<!-- =====================================================
+     ABOUT - HERO SECTION
+====================================================== -->
+
+<section class="about-hero-section">
+
+    <div class="about-hero-container">
+
+        <div class="about-hero-layout">
+
+            <!-- LEFT CONTENT -->
+
+            <div class="about-hero-content">
+
+                <div class="about-hero-intro">
+
+                    <!-- SECTION LABEL -->
+
+                    <div class="about-section-label">
+
+                        <span class="about-label-line"></span>
+
+                        <span>02 / ABOUT HOMELAND</span>
+
+                    </div>
+
+
+                    <!-- MAIN HEADING -->
+
+                    <h1 class="about-hero-title">
+
+                        We build more than
+                        structures. We build
+                        legacy.
+
+                    </h1>
+
+
+                    <!-- DESCRIPTION -->
+
+                    <p class="about-hero-description">
+
+                        Homeland Builders brings architectural
+                        vision and engineering precision together
+                        to create spaces that stand the test of
+                        time through millimeter discipline and
+                        honest materiality.
+
+                    </p>
+
+                </div>
+
+
+                <!-- STRUCTURAL INFORMATION CARD -->
+
+                <div class="about-stats-card">
+
+                    <!-- STAT 01 -->
+
+                    <div class="about-stat-item">
+
+                        <span class="about-stat-line"></span>
+
+                        <div class="about-stat-content">
+
+                            <h3>STRUCTURAL TOLERANCE</h3>
+
+                            <p>0.5 mm frame</p>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- STAT 02 -->
+
+                    <div class="about-stat-item">
+
+                        <span class="about-stat-line"></span>
+
+                        <div class="about-stat-content">
+
+                            <h3>100+ BESPOKE HANDLED</h3>
+
+                            <p>Commercial &amp; Residential</p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- RIGHT IMAGE -->
+
+            <div class="about-hero-image">
+
+                <img
+                    src="{% static 'images/about-hero.webp' %}"
+                    alt="Homeland Builders architectural construction site at night"
+                    width="538"
+                    height="452"
+                    fetchpriority="high"
+                />
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

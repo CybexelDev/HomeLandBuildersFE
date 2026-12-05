@@ -7259,3 +7259,434 @@ main {
         line-height: 25px;
     }
 }
+/* =========================================================
+   ABOUT - PRIVATE CONSULTATION SECTION
+========================================================= */
+
+.about-consultation-section {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 105px 0;
+
+    background: #071626;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CONSULTATION CONTAINER
+========================================================= */
+
+.about-consultation-container {
+    width: 100%;
+    max-width: none;
+
+    margin: 0 auto;
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CONSULTATION MAIN CARD
+========================================================= */
+
+.about-consultation-card {
+    position: relative;
+
+    isolation: isolate;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 48px;
+
+    width: 100%;
+    min-height: 320px;
+
+    padding: 64px;
+
+    border: 1px solid #FFFFFF26;
+    border-radius: 24px;
+
+background:
+    radial-gradient(
+        ellipse 340px 300px at 100% 100%,
+        rgba(230, 96, 0, 0.16) 0%,
+        rgba(230, 96, 0, 0.08) 45%,
+        transparent 100%
+    ),
+    linear-gradient(
+        135deg,
+        #0A2239 0%,
+        #0D2B45 50%,
+        #071626 100%
+    );
+
+    box-shadow:
+        0px 25px 50px -12px #00000040;
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+/* =========================================================
+   CONSULTATION ORANGE BACKGROUND GLOW
+========================================================= */
+
+.consultation-glow-image {
+    position: absolute;
+
+    right: -60px;
+    bottom: -80px;
+
+    width: 440px;
+    height: 440px;
+
+    max-width: none;
+
+    object-fit: fill;
+
+    opacity: 0.45;
+
+    filter: blur(48px);
+
+    z-index: 0;
+
+    pointer-events: none;
+    user-select: none;
+}
+
+/* =========================================================
+   CONSULTATION LEFT CONTENT
+========================================================= */
+
+.consultation-content {
+    position: relative;
+
+    z-index: 2;
+
+    flex: 1;
+
+    min-width: 0;
+    max-width: 690px;
+}
+
+
+/* =========================================================
+   CONSULTATION SECTION LABEL
+========================================================= */
+
+.consultation-label {
+    margin: 0 0 16px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* =========================================================
+   CONSULTATION HEADING
+========================================================= */
+
+.consultation-title {
+    max-width: 660px;
+
+    margin: 0 0 12px;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 48px;
+    line-height: 52px;
+    letter-spacing: -1.44px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   CONSULTATION DESCRIPTION
+========================================================= */
+
+.consultation-description {
+    max-width: 650px;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.08px;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   CONSULTATION BUTTON CONTAINER
+========================================================= */
+
+.consultation-action {
+    position: relative;
+
+    z-index: 2;
+
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+
+    flex-shrink: 0;
+}
+
+
+/* =========================================================
+   SCHEDULE CONSULTATION BUTTON
+========================================================= */
+
+.consultation-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    gap: 12px;
+
+    min-width: 276px;
+    min-height: 56px;
+
+    padding: 14px 28px;
+
+    box-sizing: border-box;
+
+    border: 1px solid #FFFFFF66;
+    border-radius: 9999px;
+
+    background: linear-gradient(
+        180deg,
+        #F47712 0%,
+        #E66000 55%,
+        #DC5900 100%
+    );
+
+    box-shadow:
+        inset 0 0 5px #FFFFFF40,
+        0 8px 18px #E6600066,
+        0 0 18px #E6600033;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+
+    font-size: 16px;
+    line-height: 24px;
+    letter-spacing: -0.08px;
+
+    color: #FFFFFF;
+
+    text-decoration: none;
+    white-space: nowrap;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease,
+        transform 0.25s ease;
+}
+
+.consultation-button svg {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 16px;
+    height: 16px;
+}
+
+
+/* BUTTON HOVER */
+
+.consultation-button:hover {
+    background: linear-gradient(
+        180deg,
+        #FF8B25,
+        #E66000
+    );
+
+    box-shadow:
+        inset 0 0 6px #FFFFFF50,
+        0 8px 24px #E6600080;
+
+    transform: translateY(-2px);
+}
+
+.consultation-button:active {
+    transform: translateY(0);
+}
+
+.consultation-button:focus-visible {
+    outline: 2px solid #FFFFFF;
+    outline-offset: 4px;
+}
+/* =========================================================
+   CONSULTATION - LAPTOP RESPONSIVE
+========================================================= */
+
+@media (max-width: 1279px) {
+
+    .about-consultation-section {
+        padding: 80px 0;
+    }
+
+    .about-consultation-container {
+        padding: 0 40px;
+    }
+
+    .about-consultation-card {
+        padding: 48px;
+        gap: 32px;
+    }
+
+    .consultation-title {
+        font-size: 44px;
+        line-height: 48px;
+    }
+
+    .consultation-button {
+        min-width: 250px;
+        padding: 14px 22px;
+    }
+}
+
+
+/* =========================================================
+   CONSULTATION - TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .about-consultation-section {
+        padding: 64px 0;
+    }
+
+    .about-consultation-container {
+        padding: 0 32px;
+    }
+
+    .about-consultation-card {
+        flex-direction: column;
+        align-items: flex-start;
+
+        min-height: auto;
+
+        padding: 40px;
+        gap: 32px;
+    }
+
+    .consultation-content {
+        max-width: 100%;
+    }
+
+    .consultation-title {
+        font-size: 42px;
+        line-height: 46px;
+    }
+
+    .consultation-action {
+        justify-content: flex-start;
+    }
+}
+
+
+/* =========================================================
+   CONSULTATION - MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 639px) {
+
+    .about-consultation-section {
+        padding: 40px 0;
+    }
+
+    .about-consultation-container {
+        padding: 0 20px;
+    }
+
+    .about-consultation-card {
+        padding: 28px 24px;
+
+        gap: 28px;
+
+        border-radius: 20px;
+    }
+
+    .consultation-label {
+        margin-bottom: 14px;
+
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .consultation-title {
+        font-size: 34px;
+        line-height: 38px;
+        letter-spacing: -0.8px;
+    }
+
+    .consultation-description {
+        font-size: 14px;
+        line-height: 23px;
+    }
+
+    .consultation-action {
+        width: 100%;
+    }
+
+    .consultation-button {
+        width: 100%;
+        min-width: 0;
+        min-height: 52px;
+
+        padding: 12px 16px;
+
+        font-size: 14px;
+        white-space: normal;
+        text-align: center;
+    }
+
+    .consultation-glow-image {
+        width: 320px;
+        height: 300px;
+
+        right: -100px;
+        bottom: -100px;
+    }
+}
+
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+
+    .consultation-button {
+        transition: none;
+    }
+
+    .consultation-button:hover {
+        transform: none;
+    }
+}

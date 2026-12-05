@@ -6386,4 +6386,488 @@ main {
         line-height: 21.13px;
     }
 }
+/* =========================================================
+   ABOUT - EVOLUTION SECTION
+========================================================= */
 
+.about-evolution-section {
+    position: relative;
+
+    width: 100%;
+
+    margin: 0;
+    padding: 32px 0 92px;
+
+    background: #022F61;
+
+    box-sizing: border-box;
+}
+
+.about-evolution-section *,
+.about-evolution-section *::before,
+.about-evolution-section *::after {
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   EVOLUTION CONTAINER
+========================================================= */
+
+.about-evolution-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+}
+
+
+/* =========================================================
+   EVOLUTION HEADER
+========================================================= */
+
+.about-evolution-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 40px;
+}
+
+.about-evolution-heading {
+    min-width: 0;
+}
+
+
+/* =========================================================
+   SECTION LABEL
+========================================================= */
+
+.about-evolution-label {
+    display: flex;
+    align-items: center;
+
+    gap: 8px;
+
+    margin-bottom: 24px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E87A19;
+}
+
+.about-evolution-label > span {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 3px;
+    height: 12px;
+
+    border-radius: 4px;
+
+    background: linear-gradient(
+        180deg,
+        #FFA329,
+        #E66000
+    );
+}
+
+
+/* =========================================================
+   EVOLUTION MAIN HEADING
+========================================================= */
+
+.about-evolution-title {
+    margin: 0;
+
+    font-family: 'Outfit', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 60px;
+    line-height: 60px;
+    letter-spacing: -1.5px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   RIGHT SIDE DESCRIPTION
+========================================================= */
+
+.about-evolution-description {
+    width: 100%;
+    max-width: 405px;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 16px;
+    line-height: 26px;
+    letter-spacing: -0.08px;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   MILESTONES GRID
+========================================================= */
+
+.about-milestones-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: end;
+
+    gap: 24px;
+
+    margin-top: 72px;
+}
+
+
+/* =========================================================
+   INDIVIDUAL MILESTONE CARD
+========================================================= */
+
+.about-milestone-card {
+    position: relative;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    width: 100%;
+    min-width: 0;
+
+    padding: 24px;
+
+    border: 1px solid #FFFFFF1F;
+    border-radius: 16px;
+
+    background: #FFFFFF0D;
+
+    box-shadow:
+        inset 0 0 6px #FFFFFF05;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   STAIRCASE CARD HEIGHTS
+========================================================= */
+
+.milestone-foundation {
+    min-height: 312px;
+}
+
+.milestone-materiality {
+    min-height: 288px;
+}
+
+.milestone-sustainability {
+    min-height: 264px;
+}
+
+.milestone-present {
+    min-height: 248px;
+
+    border-color: #E660004D;
+
+    box-shadow:
+        inset 0 0 6px #FFFFFF05,
+        0 16px 32px #E660000A;
+}
+/* =========================================================
+   MILESTONE CARD HEADER
+========================================================= */
+
+.milestone-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 12px;
+}
+
+
+/* =========================================================
+   MILESTONE YEAR
+========================================================= */
+
+.milestone-year {
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 22px;
+    line-height: 28px;
+    letter-spacing: -0.44px;
+
+    color: #E87A19;
+}
+
+
+/* =========================================================
+   ROUND INDICATOR
+========================================================= */
+
+.milestone-dot {
+    display: block;
+
+    flex-shrink: 0;
+
+    width: 10px;
+    height: 10px;
+
+    border-radius: 9999px;
+
+    background: #FFFFFF4D;
+
+    opacity: 1;
+}
+
+
+/* ORANGE GLOW INDICATOR */
+
+.milestone-dot-active {
+    background: #E66000;
+
+    box-shadow:
+        0 0 10px 0 #E66000CC;
+}
+/* =========================================================
+   MILESTONE CONTENT
+========================================================= */
+
+.milestone-card-content {
+    margin: 28px 0;
+}
+
+
+/* MILESTONE TITLE */
+
+.milestone-card-content h3 {
+    margin: 0 0 8px;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #FFFFFF;
+}
+
+
+/* MILESTONE DESCRIPTION */
+
+.milestone-card-content p {
+    max-width: 235px;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+
+
+/* =========================================================
+   ERA LABEL
+========================================================= */
+
+.milestone-era {
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #9CB3C9;
+}
+
+
+/* PRESENT CARD ORANGE LABEL */
+
+.milestone-present .milestone-era {
+    color: #E87A19;
+}
+/* =========================================================
+   EVOLUTION - LAPTOP RESPONSIVE
+========================================================= */
+
+@media (max-width: 1279px) {
+
+    .about-evolution-section {
+        padding: 32px 0 72px;
+    }
+
+    .about-evolution-container {
+        padding: 0 40px;
+    }
+
+    .about-evolution-title {
+        font-size: 52px;
+        line-height: 54px;
+    }
+
+    .about-evolution-description {
+        max-width: 350px;
+
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .about-milestones-grid {
+        gap: 16px;
+        margin-top: 56px;
+    }
+
+    .about-milestone-card {
+        padding: 20px;
+    }
+
+    .milestone-card-content h3 {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+    .milestone-era {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+}
+
+
+/* =========================================================
+   EVOLUTION - TABLET RESPONSIVE
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .about-evolution-section {
+        padding: 48px 0 56px;
+    }
+
+    .about-evolution-container {
+        padding: 0 32px;
+    }
+
+    .about-evolution-header {
+        flex-direction: column;
+        align-items: flex-start;
+
+        gap: 20px;
+    }
+
+    .about-evolution-title {
+        font-size: 48px;
+        line-height: 50px;
+    }
+
+    .about-evolution-description {
+        max-width: 600px;
+    }
+
+    .about-milestones-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        align-items: stretch;
+
+        gap: 20px;
+
+        margin-top: 40px;
+    }
+
+    .about-milestone-card {
+        min-height: 270px;
+        padding: 24px;
+    }
+}
+
+
+/* =========================================================
+   EVOLUTION - MOBILE RESPONSIVE
+========================================================= */
+
+@media (max-width: 639px) {
+
+    .about-evolution-section {
+        padding: 36px 0 48px;
+    }
+
+    .about-evolution-container {
+        padding: 0 20px;
+    }
+
+    .about-evolution-label {
+        margin-bottom: 18px;
+    }
+
+    .about-evolution-title {
+        font-size: 38px;
+        line-height: 42px;
+        letter-spacing: -0.8px;
+    }
+
+    .about-evolution-description {
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .about-milestones-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 16px;
+
+        margin-top: 32px;
+    }
+
+    .about-milestone-card {
+        min-height: 230px;
+
+        padding: 24px;
+
+        border-radius: 16px;
+    }
+
+    .milestone-card-content {
+        margin: 24px 0;
+    }
+
+    .milestone-card-content p {
+        max-width: none;
+    }
+
+    .milestone-era {
+        font-size: 11px;
+        letter-spacing: 1px;
+    }
+}

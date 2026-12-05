@@ -13,3 +13,6 @@ def about(request):
 
 def contact(request):
     return render(request,'contact.html')
+
+def why_homeland(request):
+    return render(request,'why_homeland.html')

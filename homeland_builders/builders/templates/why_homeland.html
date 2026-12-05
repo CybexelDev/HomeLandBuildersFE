@@ -1,0 +1,185 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Why Homeland | Homeland Builders{% endblock %}
+
+{% block content %}
+
+<!-- =========================================
+     01. WHY HOMELAND HERO SECTION
+========================================== -->
+
+<section class="why-hero-section" id="why-overview">
+
+    <div class="why-hero-container">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="why-hero-content">
+
+            <!-- SECTION LABEL -->
+
+            <div class="why-hero-eyebrow">
+
+                <span class="why-hero-dot"></span>
+
+                <span>04 / WHY HOMELAND</span>
+
+            </div>
+
+
+            <!-- MAIN HEADING -->
+
+            <h1 class="why-hero-title">
+
+                Engineered for<br class="why-desktop-break">
+
+                Permanence.
+                <span>
+                    Built Without<br class="why-desktop-break">
+                    Compromise.
+                </span>
+
+            </h1>
+
+
+            <!-- DESCRIPTION -->
+
+            <p class="why-hero-description">
+
+                Homeland Builders unifies architectural vision,
+                structural engineering, and master-grade execution
+                under a single accountable roof. Every residence is
+                calibrated to millimeter tolerances, governed by
+                transparent open-book economics, and constructed
+                to endure for generations.
+
+            </p>
+
+
+            <!-- ACTION BUTTONS -->
+
+            <div class="why-hero-actions">
+
+                <a href="#why-pillars"
+                   class="why-hero-primary-btn">
+
+                    Explore Our 4 Pillars
+
+                   <svg
+    class="why-pillars-icon"
+    viewBox="0 0 24 24"
+    fill="currentColor"
+    aria-hidden="true"
+>
+    <circle cx="12" cy="2.5" r="1.5"/>
+
+    <circle cx="12" cy="8" r="3"/>
+
+    <path d="M3.5 6H6.5
+             A5.5 5.5 0 0 0 17.5 6
+             H20.5
+             Q22.5 6 21.5 8
+             L13.5 22
+             Q12 24 10.5 22
+             L2.5 8
+             Q1.5 6 3.5 6Z"/>
+</svg>
+
+                </a>
+
+                <a href="#why-delivery"
+                   class="why-hero-secondary-btn">
+
+                    Delivery Workflow
+
+                </a>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT TECHNICAL BLUEPRINT CARD -->
+
+        <div class="why-hero-blueprint-card">
+
+            <!-- CARD HEADER -->
+
+            <div class="why-blueprint-header">
+
+                <span class="why-blueprint-label">
+
+                    Structural Calibration
+
+                </span>
+
+                <span class="why-blueprint-standard">
+
+                    ISO-9001 // BIM-5D
+
+                </span>
+
+            </div>
+
+
+            <!-- ARCHITECTURAL IMAGE -->
+
+            <div class="why-blueprint-visual">
+
+                <img
+                    src="{% static 'images/structural-blueprint.webp' %}"
+                    alt="Architectural structural elevation blueprint"
+                    width="325"
+                    height="160"
+                >
+
+            </div>
+
+
+            <!-- CARD FOOTER -->
+
+            <div class="why-blueprint-footer">
+
+                <div class="why-blueprint-stat">
+
+                    <span class="why-blueprint-stat-label">
+
+                        Laser-Scanned
+
+                    </span>
+
+                    <span class="why-blueprint-stat-value">
+
+                        ±0.5mm
+
+                    </span>
+
+                </div>
+
+
+                <div class="why-blueprint-stat why-blueprint-warranty">
+
+                    <span class="why-blueprint-stat-label">
+
+                        Warranty
+
+                    </span>
+
+                    <span class="why-blueprint-stat-value">
+
+                        50 YRS
+
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

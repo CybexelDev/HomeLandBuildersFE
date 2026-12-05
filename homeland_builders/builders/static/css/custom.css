@@ -279,8 +279,7 @@ button {
     ACTIVE NAVIGATION BUTTON
     ========================================= */
 
-.header-nav-link.active,
-.header-contact.active {
+.header-nav-link.active {
   background: linear-gradient(180deg, #ff5700 0%, #ef5200 100%);
 
   border: 1px solid #ffffff33;
@@ -296,7 +295,9 @@ button {
 .header-nav-link:not(.active):hover {
   background: #ffffff12;
 }
-
+.header-contact.active {
+  color: #e66000;
+}
 /* =========================================
     CENTER LOGO
     ========================================= */

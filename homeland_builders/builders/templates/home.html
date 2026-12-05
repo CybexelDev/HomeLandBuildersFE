@@ -990,6 +990,247 @@ Builders{% endblock %} {% block content %}
 
 </section>
 
-<!-- PRINCIPLES SECTION END -->
+<!-- =========================================
+     06 / BEGIN YOUR JOURNEY
+========================================= -->
+
+<section id="enquiry" class="home-journey-section">
+
+    <!-- Reusable custom arrow icon -->
+    <svg class="journey-icon-defs" aria-hidden="true">
+        <symbol id="journey-arrow-shape" viewBox="80 45 640 640">
+            <path
+                d="M126 198 L649 60
+                   C681 50 712 79 702 113
+                   L564 633
+                   C555 667 518 679 492 655
+                   L437 601
+                   C411 576 419 544 445 515
+                   C496 461 495 384 451 333
+                   C399 274 315 272 258 321
+                   C228 350 197 359 173 337
+                   L108 274
+                   C82 249 94 207 126 198 Z"
+                fill="currentColor"
+            />
+            <circle cx="345" cy="417" r="89"
+                    fill="currentColor" />
+            <circle cx="218" cy="541" r="44.5"
+                    fill="currentColor" />
+        </symbol>
+    </svg>
+
+    <div class="journey-container">
+
+        <div class="journey-layout">
+
+            <!-- =================================
+                 LEFT CONTENT CARD
+            ================================= -->
+
+            <div class="journey-content-card">
+
+                <!-- Orange glowing image -->
+
+                <img
+                    src="{% static 'images/journey-glow.webp' %}"
+                    alt=""
+                    class="journey-glow-image"
+                    aria-hidden="true"
+                />
+
+                <div class="journey-content-inner">
+
+                    <!-- Small label -->
+
+                    <div class="journey-label">
+                        <span class="journey-label-dot"></span>
+                        <span>06 / BEGIN YOUR JOURNEY</span>
+                    </div>
+
+                    <!-- Heading -->
+
+                    <h2 class="journey-heading">
+                        LET'S BUILD SOMETHING<br class="journey-desktop-break">
+                        REMARKABLE.
+                    </h2>
+
+                    <!-- Description -->
+
+                    <p class="journey-description">
+                        Collaborate with our multidisciplinary architectural
+                        and structural team to turn your blueprint into
+                        lasting permanence.
+                    </p>
+
+                    <!-- Action buttons -->
+
+                    <div class="journey-actions">
+
+                        <a href="#journey-form"
+                           class="journey-primary-btn">
+
+                            <span>Start a Conversation</span>
+
+                            <svg class="journey-btn-icon"
+                                 aria-hidden="true">
+                                <use href="#journey-arrow-shape"></use>
+                            </svg>
+                        </a>
+
+                        <a href="#portfolio"
+                           class="journey-secondary-btn">
+
+                            <span>Explore Portfolio</span>
+
+                            <svg class="journey-btn-icon"
+                                 aria-hidden="true">
+                                <use href="#journey-arrow-shape"></use>
+                            </svg>
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 RIGHT FORM CARD
+            ================================= -->
+
+            <div class="journey-form-card">
+
+                <form
+                    id="journey-form"
+                    class="journey-form"
+                    method="post"
+                >
+                    {% csrf_token %}
+
+                    <!-- Full Name -->
+
+                    <div class="journey-form-group">
+
+                        <label for="journey-full-name"
+                               class="journey-form-label">
+                            FULL NAME
+                        </label>
+
+                        <input
+                            id="journey-full-name"
+                            type="text"
+                            name="full_name"
+                            class="journey-input"
+                            placeholder="e.g. Julian Vance"
+                            autocomplete="name"
+                            maxlength="150"
+                            required
+                        />
+
+                    </div>
+
+
+                    <!-- Email Address -->
+
+                    <div class="journey-form-group">
+
+                        <label for="journey-email"
+                               class="journey-form-label">
+                            EMAIL ADDRESS
+                        </label>
+
+                        <input
+                            id="journey-email"
+                            type="email"
+                            name="email"
+                            class="journey-input"
+                            placeholder="julian@vanceholdings.com"
+                            autocomplete="email"
+                            required
+                        />
+
+                    </div>
+
+
+                    <!-- Project Type -->
+
+                    <fieldset class="journey-project-fieldset">
+
+                        <legend class="journey-form-label">
+                            PROJECT TYPE
+                        </legend>
+
+                        <div class="journey-project-options">
+
+                            <label class="journey-type-option">
+                                <input
+                                    type="radio"
+                                    name="project_type"
+                                    value="Bespoke Villa"
+                                    checked
+                                />
+                                <span>Bespoke Villa</span>
+                            </label>
+
+                            <label class="journey-type-option">
+                                <input
+                                    type="radio"
+                                    name="project_type"
+                                    value="Urban Sanctuary"
+                                />
+                                <span>Urban Sanctuary</span>
+                            </label>
+
+                            <label class="journey-type-option">
+                                <input
+                                    type="radio"
+                                    name="project_type"
+                                    value="Estate Development"
+                                />
+                                <span>Estate Development</span>
+                            </label>
+
+                            <label class="journey-type-option">
+                                <input
+                                    type="radio"
+                                    name="project_type"
+                                    value="Consultation"
+                                />
+                                <span>Consultation</span>
+                            </label>
+
+                        </div>
+
+                    </fieldset>
+
+
+                    <!-- Submit Button -->
+
+                    <button
+                        type="submit"
+                        class="journey-submit-btn"
+                    >
+                        <span>Submit Commission Inquiry</span>
+
+                        <svg class="journey-btn-icon"
+                             aria-hidden="true">
+                            <use href="#journey-arrow-shape"></use>
+                        </svg>
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- JOURNEY SECTION END -->
 
 {% endblock %}

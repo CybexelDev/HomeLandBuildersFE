@@ -9827,3 +9827,272 @@ backdrop-filter: blur(48px);
         padding-top: 24px;
     }
 }
+/* =========================================================
+   WHY HOMELAND PAGE
+   04. STATISTICS SECTION
+========================================================= */
+
+.why-stats-section {
+    width: 100%;
+    min-height: 410px;
+
+    padding: 96px 48px;
+
+    background: #0A2239B2;
+
+    opacity: 1;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   STATISTICS CONTAINER
+========================================================= */
+
+.why-stats-container {
+    width: 100%;
+    max-width: 1280px;
+
+    margin: 0 auto;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   STATISTICS GRID
+========================================================= */
+
+.why-stats-grid {
+    display: grid;
+
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    align-items: stretch;
+
+    gap: 48px;
+
+    width: 100%;
+}
+
+
+/* =========================================================
+   INDIVIDUAL STATISTICS CARD
+========================================================= */
+
+.why-stat-card {
+    display: flex;
+    flex-direction: column;
+
+    gap: 8px;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 218px;
+
+    padding: 24px;
+
+    border-radius: 16px;
+
+    background: #07162699;
+
+    backdrop-filter: blur(48px);
+    -webkit-backdrop-filter: blur(48px);
+
+    opacity: 1;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CARD LABEL
+   PARTNERSHIP / RELIABILITY / ASSURANCE
+========================================================= */
+
+.why-stat-label {
+    display: block;
+
+    width: 100%;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 11px;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* =========================================================
+   STATISTICS VALUE
+   98% / 100% / 50-Yr
+========================================================= */
+
+.why-stat-value {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 600;
+    font-style: normal;
+
+    font-size: 64px;
+    line-height: 68px;
+    letter-spacing: -1.92px;
+
+    color: #FFFFFF;
+}
+
+
+/* ORANGE WARRANTY VALUE */
+
+.why-stat-value-orange {
+    color: #E66000;
+}
+
+
+/* =========================================================
+   CARD TITLE
+========================================================= */
+
+.why-stat-title {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 500;
+    font-style: normal;
+
+    font-size: 20px;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   CARD DESCRIPTION
+========================================================= */
+
+.why-stat-description {
+    width: 100%;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-weight: 400;
+    font-style: normal;
+
+    font-size: 13px;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+/* =========================================================
+   WHY HOMELAND - STATISTICS RESPONSIVE
+========================================================= */
+
+
+/* SMALL DESKTOP */
+
+@media (max-width: 1279px) {
+
+    .why-stats-section {
+        min-height: auto;
+
+        padding: 80px 40px;
+    }
+
+    .why-stats-grid {
+        gap: 32px;
+    }
+}
+
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+    .why-stats-section {
+        padding: 72px 32px;
+    }
+
+    .why-stats-grid {
+        gap: 24px;
+    }
+
+    .why-stat-card {
+        padding: 20px;
+    }
+
+    .why-stat-value {
+        font-size: 52px;
+        line-height: 58px;
+        letter-spacing: -1.56px;
+    }
+
+    .why-stat-title {
+        font-size: 18px;
+        line-height: 26px;
+    }
+}
+
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+    .why-stats-section {
+        padding: 64px 24px;
+    }
+
+    .why-stats-grid {
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 20px;
+    }
+
+    .why-stat-card {
+        min-height: 218px;
+
+        padding: 24px;
+    }
+
+    .why-stat-value {
+        font-size: 56px;
+        line-height: 62px;
+        letter-spacing: -1.68px;
+    }
+
+    .why-stat-title {
+        font-size: 20px;
+        line-height: 28px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+
+    .why-stats-section {
+        padding: 56px 20px;
+    }
+
+    .why-stat-value {
+        font-size: 48px;
+        line-height: 54px;
+        letter-spacing: -1.44px;
+    }
+}

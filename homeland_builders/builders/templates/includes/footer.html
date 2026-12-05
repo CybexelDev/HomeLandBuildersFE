@@ -1,234 +1,168 @@
 {% load static %}
 
 <footer class="site-footer">
+  <div class="footer-container">
+    <div class="footer-main">
+      <!-- LEFT CARD -->
 
-    <div class="footer-container">
+      <div class="footer-brand-card">
+        <div class="footer-brand-content">
+          <a href="/" class="footer-logo">
+            <img
+              src="{% static 'images/homeland-logo.png' %}"
+              alt="Homeland Builders"
+            />
+          </a>
 
-        <div class="footer-main">
+          <p class="footer-description">
+            Bespoke residential architecture, post-tensioned structural
+            engineering, and uncompromising material honesty engineered for
+            permanence.
+          </p>
+        </div>
 
-            <!-- LEFT CARD -->
+        <!-- NEWSLETTER -->
 
-            <div class="footer-brand-card">
+        <div class="footer-newsletter">
+          <label for="footer-email"> JOIN ARCHITECTURAL REVIEW </label>
 
-                <div class="footer-brand-content">
+          <div class="footer-email-box">
+            <input
+              type="email"
+              id="footer-email"
+              name="email"
+              placeholder="architect@studio.com"
+              autocomplete="email"
+              aria-label="Email address"
+            />
 
-                    <a href="/" class="footer-logo">
-                        <img
-                            src="{% static 'images/homeland-logo.png' %}"
-                            alt="Homeland Builders"
-                        />
-                    </a>
+            <button type="button" aria-label="Subscribe" disabled>
+              <svg
+                width="18"
+                height="18"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="m22 2-7 20-4-9-9-4Z" />
+                <path d="M22 2 11 13" />
+              </svg>
+            </button>
+          </div>
+        </div>
+      </div>
 
-                    <p class="footer-description">
-                        Bespoke residential architecture,
-                        post-tensioned structural engineering,
-                        and uncompromising material honesty
-                        engineered for permanence.
-                    </p>
+      <!-- RIGHT CARD -->
 
-                </div>
+      <div class="footer-information-card">
+        <div class="footer-information-grid">
+          <!-- SELECTED PORTFOLIO -->
 
-                <!-- NEWSLETTER -->
+          <div class="footer-column">
+            <h3 class="footer-heading">SELECTED PORTFOLIO</h3>
 
-                <div class="footer-newsletter">
+            <div class="footer-links">
+              <a href="/projects/">
+                Homeland Serenity
+                <span>(Coimbatore)</span>
+              </a>
 
-                    <label for="footer-email">
-                        JOIN ARCHITECTURAL REVIEW
-                    </label>
+              <a href="/projects/">
+                The Monolith
+                <span>(Bengaluru)</span>
+              </a>
 
-                    <div class="footer-email-box">
+              <a href="/projects/">
+                Aurelia Courtyard
+                <span>(Chennai)</span>
+              </a>
 
-                        <input
-                            type="email"
-                            id="footer-email"
-                            name="email"
-                            placeholder="architect@studio.com"
-                            autocomplete="email"
-                            aria-label="Email address"
-                        />
+              <a href="/projects/">
+                Solstice Residence
+                <span>(Austin)</span>
+              </a>
 
-                        <button type="button"
-                                aria-label="Subscribe"
-                                disabled>
-
-                            <svg width="18" height="18"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="2"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="m22 2-7 20-4-9-9-4Z"/>
-                                <path d="M22 2 11 13"/>
-
-                            </svg>
-
-                        </button>
-
-                    </div>
-
-                </div>
-
+              <a href="/projects/">
+                Verdant Pavilion
+                <span>(Hyderabad)</span>
+              </a>
             </div>
 
+            <a href="/projects/" class="footer-archive-link">
+              ACTIVE DEVELOPMENTS ARCHIVE
+              <span>→</span>
+            </a>
+          </div>
 
-            <!-- RIGHT CARD -->
+          <!-- ENGINEERING -->
 
-            <div class="footer-information-card">
+          <div class="footer-column">
+            <h3 class="footer-heading">ENGINEERING</h3>
 
-                <div class="footer-information-grid">
+            <div class="footer-links">
+              <a href="/why-homeland/"> Why Homeland / 4 Pillars </a>
 
-                    <!-- SELECTED PORTFOLIO -->
+              <a href="/why-homeland/"> Structural Tolerances </a>
 
-                    <div class="footer-column">
+              <a href="/why-homeland/"> Material Testing Lab </a>
 
-                        <h3 class="footer-heading">
-                            SELECTED PORTFOLIO
-                        </h3>
+              <a href="/why-homeland/"> Bioclimatic Engineering </a>
 
-                        <div class="footer-links">
+              <a href="/why-homeland/"> Open-Book Governance </a>
 
-                            <a href="/projects/">
-                                Homeland Serenity
-                                <span>(Coimbatore)</span>
-                            </a>
+              <a href="/why-homeland/"> Studio Monographs </a>
+            </div>
+          </div>
 
-                            <a href="/projects/">
-                                The Monolith
-                                <span>(Bengaluru)</span>
-                            </a>
+          <!-- STUDIOS & INQUIRIES -->
 
-                            <a href="/projects/">
-                                Aurelia Courtyard
-                                <span>(Chennai)</span>
-                            </a>
+          <div class="footer-column">
+            <h3 class="footer-heading">STUDIOS &amp; INQUIRIES</h3>
 
-                            <a href="/projects/">
-                                Solstice Residence
-                                <span>(Austin)</span>
-                            </a>
+            <div class="footer-address">
+              <div class="footer-studio">
+                <h4>Austin Studio</h4>
 
-                            <a href="/projects/">
-                                Verdant Pavilion
-                                <span>(Hyderabad)</span>
-                            </a>
+                <p>408 West 2nd St, Suite 1400</p>
+                <p>+1 (512) 555-0194</p>
+              </div>
 
-                        </div>
+              <div class="footer-studio">
+                <h4>Bengaluru Studio</h4>
 
-                        <a href="/projects/"
-                           class="footer-archive-link">
+                <p>24 Lavelle Road, Shanthala Nagar</p>
+                <p>+91 80 4123 8890</p>
+              </div>
 
-                            ACTIVE DEVELOPMENTS ARCHIVE
-                            <span>→</span>
+              <div class="footer-direct-line">
+                <p>DIRECT LINE</p>
 
-                        </a>
+                <a href="mailto:commissions@homelandbuilders.com">
+                  commissions@homelandbuilders.com
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
 
-                    </div>
+        <!-- FOOTER ACTIONS -->
 
+        <div class="footer-actions">
+          <div class="footer-action-buttons">
+            <a href="/#enquiry" class="footer-commission-btn">
+              Initiate Private Commission
 
-                    <!-- ENGINEERING -->
-
-                    <div class="footer-column">
-
-                        <h3 class="footer-heading">
-                            ENGINEERING
-                        </h3>
-
-                        <div class="footer-links">
-
-                            <a href="/why-homeland/">
-                                Why Homeland / 4 Pillars
-                            </a>
-
-                            <a href="/why-homeland/">
-                                Structural Tolerances
-                            </a>
-
-                            <a href="/why-homeland/">
-                                Material Testing Lab
-                            </a>
-
-                            <a href="/why-homeland/">
-                                Bioclimatic Engineering
-                            </a>
-
-                            <a href="/why-homeland/">
-                                Open-Book Governance
-                            </a>
-
-                            <a href="/why-homeland/">
-                                Studio Monographs
-                            </a>
-
-                        </div>
-
-                    </div>
-
-
-                    <!-- STUDIOS & INQUIRIES -->
-
-                    <div class="footer-column">
-
-                        <h3 class="footer-heading">
-                            STUDIOS &amp; INQUIRIES
-                        </h3>
-
-                        <div class="footer-address">
-
-                            <div class="footer-studio">
-
-                                <h4>Austin Studio</h4>
-
-                                <p>408 West 2nd St, Suite 1400</p>
-                                <p>+1 (512) 555-0194</p>
-
-                            </div>
-
-                            <div class="footer-studio">
-
-                                <h4>Bengaluru Studio</h4>
-
-                                <p>24 Lavelle Road, Shanthala Nagar</p>
-                                <p>+91 80 4123 8890</p>
-
-                            </div>
-
-                            <div class="footer-direct-line">
-
-                                <p>DIRECT LINE</p>
-
-                                <a href="mailto:commissions@homelandbuilders.com">
-                                    commissions@homelandbuilders.com
-                                </a>
-
-                            </div>
-
-                        </div>
-
-                    </div>
-
-                </div>
-
-
-                <!-- FOOTER ACTIONS -->
-
-                <div class="footer-actions">
-
-                    <div class="footer-action-buttons">
-
-                        <a href="/#enquiry"
-                           class="footer-commission-btn">
-
-                            Initiate Private Commission
-
-                            <span class="footer-button-icon">
-
-    <svg viewBox="80 45 640 640"
-         fill="currentColor"
-         aria-hidden="true">
-
-        <path d="M126 198
+              <span class="footer-button-icon">
+                <svg
+                  viewBox="80 45 640 640"
+                  fill="currentColor"
+                  aria-hidden="true"
+                >
+                  <path
+                    d="M126 198
                  L649 60
                  C681 50 712 79 702 113
                  L564 633
@@ -239,107 +173,92 @@
                  C399 274 315 272 258 321
                  C228 350 197 359 173 337
                  L108 274
-                 C82 249 94 207 126 198 Z"/>
+                 C82 249 94 207 126 198 Z"
+                  />
 
-        <circle cx="345" cy="417" r="89"/>
+                  <circle cx="345" cy="417" r="89" />
 
-        <circle cx="218" cy="541" r="44.5"/>
+                  <circle cx="218" cy="541" r="44.5" />
+                </svg>
+              </span>
+            </a>
 
-    </svg>
+            <button type="button" class="footer-download-btn" disabled>
+              <svg
+                width="16"
+                height="16"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+              >
+                <path d="M12 3v12" />
+                <path d="m7 10 5 5 5-5" />
+                <path d="M5 16v5h14v-5" />
+              </svg>
 
-</span>
-                        </a>
-
-                        <button type="button"
-                                class="footer-download-btn"
-                                disabled>
-
-                            <svg width="16" height="16"
-                                 viewBox="0 0 24 24"
-                                 fill="none"
-                                 stroke="currentColor"
-                                 stroke-width="1.8"
-                                 stroke-linecap="round"
-                                 stroke-linejoin="round">
-
-                                <path d="M12 3v12"/>
-                                <path d="m7 10 5 5 5-5"/>
-                                <path d="M5 16v5h14v-5"/>
-
-                            </svg>
-
-                            Download Studio Monograph (PDF)
-
-                        </button>
-
-                    </div>
-
-
-                    <!-- SOCIAL MEDIA -->
-
-                    <div class="footer-socials">
-
-                        <span>INSTAGRAM</span>
-                        <span class="footer-dot">·</span>
-
-                        <span>LINKEDIN</span>
-                        <span class="footer-dot">·</span>
-
-                        <span>ARCHDAILY</span>
-                        <span class="footer-dot">·</span>
-
-                        <span>AD</span>
-
-                    </div>
-
-                </div>
-
-            </div>
-
-        </div>
-
-
-        <!-- BOTTOM COPYRIGHT BAR -->
-
-        <div class="footer-bottom">
-
-            <p class="footer-copyright">
-
-                © {% now "Y" %} HOMELAND BUILDERS B.V.
-                ALL RIGHTS RESERVED.
-
-            </p>
-
-            <p class="footer-tagline">
-
-                <span></span>
-
-                BUILT FOR TODAY. DESIGNED FOR TOMORROW.
-
-            </p>
-
-            <div class="footer-legal-links">
-
-                <span>Privacy Policy</span>
-                <span class="footer-dot">·</span>
-
-                <span>Terms of Commission</span>
-                <span class="footer-dot">·</span>
-
-                <span>Code of Practice</span>
-
-            </div>
-
-            <button type="button"
-                    class="footer-top-btn"
-                    onclick="window.scrollTo({top: 0, behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'})">
-
-                Top <span>↑</span>
-
+              Download Studio Monograph (PDF)
             </button>
+          </div>
 
+          <!-- SOCIAL MEDIA -->
+
+          <div class="footer-socials">
+            <span>INSTAGRAM</span>
+            <span class="footer-dot">·</span>
+
+            <span>LINKEDIN</span>
+            <span class="footer-dot">·</span>
+
+            <span>ARCHDAILY</span>
+            <span class="footer-dot">·</span>
+
+            <span>AD</span>
+          </div>
         </div>
-
+      </div>
     </div>
 
+    <!-- BOTTOM COPYRIGHT BAR -->
+
+    <div class="footer-bottom">
+      <p class="footer-copyright">
+        © {% now "Y" %} HOMELAND BUILDERS B.V. ALL RIGHTS RESERVED.
+      </p>
+
+      <p class="footer-tagline">
+        <span></span>
+
+        BUILT FOR TODAY. DESIGNED FOR TOMORROW.
+      </p>
+
+      <div class="footer-legal-links">
+        <span>Privacy Policy</span>
+        <span class="footer-dot">·</span>
+
+        <span>Terms of Commission</span>
+        <span class="footer-dot">·</span>
+
+        <span>Code of Practice</span>
+      </div>
+
+      <button
+        type="button"
+        class="footer-top-btn"
+        onclick="
+          window.scrollTo({
+            top: 0,
+            behavior: window.matchMedia('(prefers-reduced-motion: reduce)')
+              .matches
+              ? 'instant'
+              : 'smooth',
+          })
+        "
+      >
+        Top <span>↑</span>
+      </button>
+    </div>
+  </div>
 </footer>

@@ -1,10 +1,331 @@
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
-</head>
-<body>
-    <h1>CONTACT</h1>
-</body>
-</html>
+{% extends 'base.html' %} {% load static %} {% block title %}Contact | Homeland
+Builders{% endblock %} {% block content %}
+
+<!-- =====================================================
+     CONTACT INTRODUCTION SECTION
+====================================================== -->
+
+<section class="contact-intro-section">
+  <div class="contact-intro-container">
+    <!-- SECTION LABEL -->
+
+    <div class="contact-intro-label">
+      <span class="contact-label-dot"></span>
+
+      <span>05 / INITIATE A COMMISSION</span>
+    </div>
+
+    <!-- MAIN HEADING -->
+
+    <h1 class="contact-intro-heading">
+      Let’s Build Something
+      <br class="contact-heading-break" />
+      Remarkable.
+    </h1>
+
+    <!-- DESCRIPTION -->
+
+    <p class="contact-intro-description">
+      Private consultations are held by appointment at our Austin and Bengaluru
+      studios, or on-site for international estate commissions. Share your
+      vision and spatial requirements below.
+    </p>
+  </div>
+</section>
+<!-- =====================================================
+     CONTACT DETAILS & INQUIRY FORM
+====================================================== -->
+
+<section class="contact-details-section">
+  <div class="contact-details-container">
+    <!-- LEFT SIDE -->
+
+    <div class="contact-studios">
+      <!-- AUSTIN STUDIO -->
+
+      <article class="contact-studio-card">
+        <div class="contact-studio-header">
+          <span class="contact-studio-label"> NORTH AMERICA HQ </span>
+
+          <span class="contact-coordinates"> 30.2672° N, 97.7431° W </span>
+        </div>
+
+        <h2 class="contact-studio-title">Austin Studio</h2>
+
+        <p class="contact-studio-address">
+          408 West 2nd Street, Suite 1400
+          <br />
+          Austin, TX 78701, United States
+        </p>
+
+        <div class="contact-studio-info">
+          <a href="tel:+15125550194" class="contact-info-row">
+            <i data-lucide="phone"></i>
+
+            <span>+1 (512) 555-0194</span>
+          </a>
+
+          <div class="contact-info-row">
+            <i data-lucide="clock"></i>
+
+            <span> Mon – Fri: 09:00 – 18:00 CST </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- BENGALURU STUDIO -->
+
+      <article class="contact-studio-card">
+        <div class="contact-studio-header">
+          <span class="contact-studio-label"> ASIA-PACIFIC STUDIO </span>
+
+          <span class="contact-coordinates"> 12.9716° N, 77.5946° E </span>
+        </div>
+
+        <h2 class="contact-studio-title">Bengaluru Studio</h2>
+
+        <p class="contact-studio-address">
+          24 Lavelle Road, Shanthala Nagar
+          <br />
+          Bengaluru, Karnataka 560001, India
+        </p>
+
+        <div class="contact-studio-info">
+          <a href="tel:+918041238890" class="contact-info-row">
+            <i data-lucide="phone"></i>
+
+            <span>+91 80 4123 8890</span>
+          </a>
+
+          <div class="contact-info-row">
+            <i data-lucide="clock"></i>
+
+            <span> Mon – Sat: 09:30 – 18:30 IST </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- DIRECT CORRESPONDENCE -->
+
+      <article class="contact-correspondence-card">
+        <span class="contact-studio-label"> DIRECT CORRESPONDENCE </span>
+
+        <a
+          href="mailto:inquiries@homelandbuilders.com"
+          class="contact-correspondence-email"
+        >
+          inquiries@homelandbuilders.com
+        </a>
+
+        <p class="contact-correspondence-description">
+          Response time within 24 business hours for qualified architectural
+          briefs.
+        </p>
+      </article>
+    </div>
+
+    <!-- RIGHT SIDE - INQUIRY FORM -->
+
+    <div class="contact-form-card">
+      <form class="contact-inquiry-form" method="post">
+        {% csrf_token %}
+
+        <!-- NAME & EMAIL -->
+
+        <div class="contact-form-row">
+          <div class="contact-form-group">
+            <label for="full_name"> Full Name </label>
+
+            <input
+              type="text"
+              id="full_name"
+              name="full_name"
+              placeholder="e.g. Julian Vance"
+              required
+            />
+          </div>
+
+          <div class="contact-form-group">
+            <label for="email"> Email Address </label>
+
+            <input
+              type="email"
+              id="email"
+              name="email"
+              placeholder="julian@vanceholdings.com"
+              required
+            />
+          </div>
+        </div>
+
+        <!-- PROJECT LOCATION -->
+
+        <div class="contact-form-group">
+          <label for="project_location"> Project Location </label>
+
+          <input
+            type="text"
+            id="project_location"
+            name="project_location"
+            placeholder="City, Region, or Site Coordinates"
+            required
+          />
+        </div>
+
+        <!-- PROJECT TYPE -->
+
+        <fieldset class="contact-project-fieldset">
+          <legend>Project Type</legend>
+
+          <div class="contact-project-options">
+            <label class="contact-project-option">
+              <input
+                type="radio"
+                name="project_type"
+                value="Bespoke Villa"
+                checked
+              />
+
+              <span>Bespoke Villa</span>
+            </label>
+
+            <label class="contact-project-option">
+              <input type="radio" name="project_type" value="Urban Sanctuary" />
+
+              <span>Urban Sanctuary</span>
+            </label>
+
+            <label class="contact-project-option">
+              <input
+                type="radio"
+                name="project_type"
+                value="Estate Development"
+              />
+
+              <span>Estate Development</span>
+            </label>
+
+            <label class="contact-project-option">
+              <input type="radio" name="project_type" value="Consultation" />
+
+              <span>Consultation</span>
+            </label>
+          </div>
+        </fieldset>
+
+        <!-- ESTIMATED BUDGET -->
+
+        <div class="contact-form-group">
+          <label for="budget"> Estimated Budget Range </label>
+
+          <div class="contact-select-wrapper">
+            <select id="budget" name="budget" required>
+              <option value="" disabled selected>₹50L – ₹1C RUP</option>
+
+              <option value="50L-1C">₹50L – ₹1C RUP</option>
+
+              <option value="1C-2C">₹1C – ₹2C RUP</option>
+
+              <option value="2C-5C">₹2C – ₹5C RUP</option>
+
+              <option value="5C+">₹5C and above</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- PROJECT BRIEF -->
+
+        <div class="contact-form-group">
+          <label for="project_brief"> Project Brief </label>
+
+          <textarea
+            id="project_brief"
+            name="project_brief"
+            placeholder="Describe site topography, target square footage, architectural aspirations, and desired timeline..."
+            required
+          ></textarea>
+        </div>
+
+        <!-- SUBMIT BUTTON -->
+
+        <button type="submit" class="contact-submit-btn">
+          <span>Submit Commission Inquiry</span>
+
+          <svg
+            class="contact-send-icon"
+            viewBox="0 0 24 24"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M7 3.5C6.3 3.1 5.5 3.6 5.5 4.4V8.5
+           C9.5 7.5 12 10 12 12
+           C12 14 9.5 16.5 5.5 15.5V19.6
+           C5.5 20.4 6.3 20.9 7 20.5
+           L22 12.9C22.7 12.5 22.7 11.5 22 11.1Z"
+              fill="currentColor"
+            />
+            <circle cx="7" cy="12" r="2.5" fill="currentColor" />
+            <circle cx="2" cy="12" r="1.3" fill="currentColor" />
+          </svg>
+        </button>
+      </form>
+    </div>
+  </div>
+</section>
+<!-- =====================================================
+     GLOBAL STUDIO NETWORK SECTION
+====================================================== -->
+
+<section class="contact-network-section">
+  <div class="contact-network-container">
+    <!-- LEFT SIDE - STUDIO NETWORK -->
+
+    <div class="contact-network-main">
+      <img
+        src="{% static 'images/explore-icon.png' %}"
+        alt=""
+        class="contact-network-icon"
+      />
+
+      <div class="contact-network-content">
+        <span class="contact-network-label"> GLOBAL STUDIO NETWORK </span>
+
+        <p class="contact-network-description">
+          Austin • Bengaluru • Zurich (By Appointment)
+        </p>
+      </div>
+    </div>
+
+    <!-- RIGHT SIDE - LOCATION DETAILS -->
+
+    <div class="contact-network-details">
+      <!-- AUSTIN -->
+
+      <div class="contact-network-item">
+        <span class="contact-network-city"> AUSTIN </span>
+
+        <span class="contact-network-value"> 30.2672° N / 97.7431° W </span>
+      </div>
+
+      <!-- BENGALURU -->
+
+      <div class="contact-network-item">
+        <span class="contact-network-city"> BENGALURU </span>
+
+        <span class="contact-network-value"> 12.9716° N / 77.5946° E </span>
+      </div>
+
+      <!-- ELEVATION -->
+
+      <div class="contact-network-item">
+        <span class="contact-network-city"> ELEVATION </span>
+
+        <span class="contact-network-value"> 149M / 920M ASL </span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GLOBAL STUDIO NETWORK SECTION END -->
+{% endblock %}

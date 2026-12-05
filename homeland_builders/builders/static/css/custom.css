@@ -7394,3 +7394,1046 @@ main {
     transform: none;
   }
 }
+
+/* ===============================================================================
+<-------------------------------------CONTACT---------------------------------->
+================================================================================= */
+/* =========================================================
+   CONTACT PAGE - INTRODUCTION SECTION
+========================================================= */
+
+.contact-intro-section {
+  position: relative;
+
+  width: 100%;
+
+  padding: 199px 60px 0;
+
+  background: #013064;
+
+  box-sizing: border-box;
+}
+
+/* INTRODUCTION CONTAINER */
+
+.contact-intro-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  width: 100%;
+  max-width: 1280px;
+  min-height: 282px;
+
+  margin: 0 auto;
+
+  gap: 24px;
+}
+
+/* =====================================================
+   CONTACT INTRODUCTION - SECTION LABEL
+===================================================== */
+
+.contact-intro-label {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1.1px;
+
+  text-transform: uppercase;
+
+  color: #e66000;
+}
+
+/* ORANGE DOT */
+
+.contact-label-dot {
+  display: block;
+
+  width: 7px;
+  height: 7px;
+  flex-shrink: 0;
+
+  border-radius: 50%;
+  background: #e66000;
+
+  box-shadow: 0 0 12px #e6600050;
+}
+
+/* =====================================================
+   CONTACT INTRODUCTION - MAIN HEADING
+===================================================== */
+
+.contact-intro-heading {
+  width: 100%;
+  max-width: 617px;
+
+  margin: 0;
+
+  font-family: "Outfit", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+
+  font-size: 64px;
+  line-height: 68px;
+  letter-spacing: 0px;
+
+  color: #f3f4f6;
+
+  opacity: 1;
+}
+
+/* =====================================================
+   CONTACT INTRODUCTION - DESCRIPTION
+===================================================== */
+
+.contact-intro-description {
+  width: 100%;
+  max-width: 647px;
+
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 400;
+  font-style: normal;
+
+  font-size: 18px;
+  line-height: 28px;
+  letter-spacing: -0.18px;
+
+  color: #f3f4f6;
+
+  opacity: 1;
+}
+
+/* =========================================================
+   CONTACT INTRODUCTION - RESPONSIVE
+========================================================= */
+
+@media (max-width: 1024px) {
+  .contact-intro-section {
+    padding: 160px 40px 0;
+  }
+
+  .contact-intro-heading {
+    font-size: 54px;
+    line-height: 60px;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-intro-section {
+    padding: 130px 24px 0;
+  }
+
+  .contact-intro-container {
+    min-height: auto;
+    gap: 20px;
+  }
+
+  .contact-intro-heading {
+    font-size: 44px;
+    line-height: 50px;
+  }
+
+  .contact-intro-description {
+    font-size: 15px;
+    line-height: 25px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-intro-section {
+    padding: 110px 20px 0;
+  }
+
+  .contact-intro-container {
+    gap: 16px;
+  }
+
+  .contact-intro-heading {
+    font-size: 36px;
+    line-height: 42px;
+  }
+
+  .contact-intro-label {
+    font-size: 10px;
+  }
+
+  .contact-heading-break {
+    display: none;
+  }
+
+  .contact-intro-description {
+    font-size: 14px;
+    line-height: 23px;
+  }
+}
+/* =========================================================
+   CONTACT PAGE - STUDIO DETAILS & FORM
+========================================================= */
+
+.contact-details-section {
+  width: 100%;
+  padding: 72px 60px 80px;
+  background: #013064;
+  box-sizing: border-box;
+}
+
+.contact-details-container {
+  display: grid;
+  grid-template-columns: minmax(0, 545fr) minmax(0, 743fr);
+  align-items: stretch;
+  gap: 32px;
+
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+}
+
+/* =========================================================
+   LEFT SIDE - STUDIO CARDS
+========================================================= */
+
+.contact-studios {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  min-width: 0;
+}
+
+/* GLASS CARD BACKGROUND */
+
+.contact-studio-card,
+.contact-correspondence-card {
+  position: relative;
+
+  width: 100%;
+  padding: 32px;
+
+  border-radius: 16px;
+  border: 1px solid #ffffff26;
+
+  background: linear-gradient(135deg, #ffffff26 0%, #ffffff1a 100%);
+
+  backdrop-filter: blur(46px);
+  -webkit-backdrop-filter: blur(46px);
+
+  box-shadow:
+    0 8px 10px -6px #0000001a,
+    0 20px 25px -5px #0000001a,
+    inset 0 0 3px #ffffff40;
+
+  box-sizing: border-box;
+}
+
+.contact-studio-card {
+  min-height: 276px;
+
+  display: flex;
+  flex-direction: column;
+}
+
+/* CARD TOP LABEL & COORDINATES */
+
+.contact-studio-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+
+  gap: 10px;
+  margin-bottom: 18px;
+}
+
+.contact-studio-label {
+  font-family: "Inter", sans-serif;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 14px;
+  letter-spacing: 1.32px;
+
+  text-transform: uppercase;
+  color: #e66000;
+}
+
+.contact-coordinates {
+  font-family: "Liberation Mono", "Courier New", monospace;
+  font-size: 12px;
+  font-weight: 500;
+  line-height: 16px;
+  letter-spacing: 0.24px;
+
+  color: #c3d4e4;
+}
+
+/* STUDIO TITLE */
+
+.contact-studio-title {
+  margin: 0 0 8px;
+
+  font-family: "Outfit", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.44px;
+
+  color: #ffffff;
+}
+
+/* STUDIO ADDRESS */
+
+.contact-studio-address {
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.13px;
+
+  color: #d0dce8;
+}
+
+/* PHONE & WORKING HOURS */
+
+.contact-studio-info {
+  display: flex;
+  flex-direction: column;
+
+  gap: 16px;
+
+  margin-top: auto;
+  padding-top: 36px;
+}
+
+.contact-info-row {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.13px;
+
+  color: #d0dce8;
+  text-decoration: none;
+}
+
+.contact-info-row img {
+  width: 20px;
+  height: 20px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+a.contact-info-row:hover {
+  color: #ffffff;
+}
+
+/* =========================================================
+   DIRECT CORRESPONDENCE CARD
+========================================================= */
+
+.contact-correspondence-card {
+  min-height: 162px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  gap: 12px;
+}
+
+.contact-correspondence-email {
+  font-family: "Inter", sans-serif;
+  font-size: 20px;
+  font-weight: 500;
+  line-height: 28px;
+  letter-spacing: -0.3px;
+
+  color: #ffffff;
+  text-decoration: none;
+
+  overflow-wrap: anywhere;
+}
+
+.contact-correspondence-email:hover {
+  color: #ff8500;
+}
+
+.contact-correspondence-description {
+  max-width: 390px;
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  font-size: 13px;
+  font-weight: 400;
+  line-height: 18px;
+  letter-spacing: 0.13px;
+
+  color: #d0dce8;
+}
+/* =====================================================
+   CONTACT DESIGN CORRECTIONS
+===================================================== */
+
+.contact-details-container {
+  max-width: 1320px;
+  grid-template-columns: minmax(0, 545.33fr) minmax(0, 744fr);
+  gap: 30.67px;
+}
+
+.contact-studio-card,
+.contact-correspondence-card {
+  border-radius: 12px;
+}
+
+.contact-coordinates,
+.contact-studio-title,
+.contact-studio-address,
+.contact-info-row,
+.contact-correspondence-email,
+.contact-correspondence-description {
+  color: #f3f4f6;
+}
+
+.contact-info-row svg {
+  width: 18px;
+  height: 18px;
+  color: #e66000;
+  stroke-width: 1.8;
+  flex-shrink: 0;
+}
+
+.contact-correspondence-email:hover,
+a.contact-info-row:hover {
+  color: #f3f4f6;
+}
+
+/* =====================================================
+   RIGHT SIDE - CONTACT FORM CARD
+===================================================== */
+
+.contact-form-card {
+  position: relative;
+  width: 100%;
+  min-width: 0;
+  min-height: 762px;
+  padding: 48px;
+
+  background: #ffffff1a;
+  border-radius: 20px;
+
+  backdrop-filter: blur(25px);
+  -webkit-backdrop-filter: blur(25px);
+
+  box-shadow:
+    -1px 3px 6px 0px #00000014,
+    -3px 11px 11px 0px #00000012,
+    -7px 24px 15px 0px #0000000a,
+    -13px 43px 18px 0px #00000003,
+    -20px 68px 20px 0px #00000000;
+
+  box-sizing: border-box;
+}
+
+/* GRADIENT BORDER */
+
+.contact-form-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  padding: 1px;
+  border-radius: inherit;
+
+  background: conic-gradient(
+    from 102.21deg at 52.75% 38.75%,
+    rgba(249, 249, 249, 0.3) -32.95deg,
+    rgba(64, 64, 64, 0.5) 10.52deg,
+    rgba(64, 64, 64, 0.35) 32.12deg,
+    rgba(255, 255, 255, 0.3) 60.28deg,
+    rgba(255, 255, 255, 0.3) 107.79deg,
+    rgba(64, 64, 64, 0.35) 187.59deg,
+    rgba(249, 249, 249, 0.5) 207.58deg,
+    rgba(255, 255, 255, 0.3) 287.31deg,
+    rgba(249, 249, 249, 0.3) 327.05deg,
+    rgba(64, 64, 64, 0.5) 370.52deg
+  );
+
+  -webkit-mask:
+    linear-gradient(#fff 0 0) content-box,
+    linear-gradient(#fff 0 0);
+
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+
+  pointer-events: none;
+}
+
+/* FORM LAYOUT */
+
+.contact-inquiry-form {
+  display: flex;
+  flex-direction: column;
+  gap: 32px;
+  width: 100%;
+  margin: 0;
+}
+
+.contact-form-row {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.contact-form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  min-width: 0;
+}
+
+/* FORM LABELS */
+
+.contact-form-group label,
+.contact-project-fieldset legend {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-size: 12px;
+  line-height: 14px;
+  letter-spacing: 0;
+  text-transform: uppercase;
+  color: #f3f4f6;
+}
+
+/* INPUTS, SELECT & TEXTAREA */
+
+.contact-form-group input,
+.contact-form-group select,
+.contact-form-group textarea {
+  width: 100%;
+  padding: 16px;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  letter-spacing: -0.08px;
+
+  color: #6b7280;
+  background: #ffffff;
+
+  border: 1px solid #d1d5db;
+  border-radius: 8px;
+
+  outline: none;
+  box-sizing: border-box;
+  color-scheme: light;
+}
+
+.contact-form-group input {
+  height: 52px;
+  line-height: 100%;
+}
+
+.contact-form-group input::placeholder,
+.contact-form-group textarea::placeholder {
+  color: #6b7280;
+  font-weight: 500;
+  opacity: 1;
+}
+
+.contact-form-group input:focus,
+.contact-form-group textarea:focus,
+.contact-form-group select:focus {
+  border-color: #e66000;
+}
+
+/* BUDGET DROPDOWN */
+
+.contact-select-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.contact-form-group select {
+  height: 52px;
+  line-height: 24px;
+  padding: 12px 40px 12px 16px;
+  appearance: none;
+  cursor: pointer;
+}
+
+.contact-select-wrapper select:invalid {
+  color: #cfcfcf;
+}
+
+.contact-select-wrapper select option {
+  color: #6b7280;
+  background: #ffffff;
+}
+
+.contact-select-wrapper::after {
+  content: "";
+  position: absolute;
+  right: 24px;
+  top: 50%;
+
+  width: 8px;
+  height: 8px;
+
+  border-right: 1.5px solid #6b7280;
+  border-bottom: 1.5px solid #6b7280;
+
+  transform: translateY(-70%) rotate(45deg);
+  pointer-events: none;
+}
+
+/* PROJECT TYPE */
+
+.contact-project-fieldset {
+  border: none;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.contact-project-fieldset legend {
+  padding: 0;
+  margin-bottom: 12px;
+}
+
+.contact-project-options {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.contact-project-option {
+  position: relative;
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.contact-project-option input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.contact-project-option span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  min-height: 36px;
+  padding: 8px 16px;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.24px;
+  text-align: center;
+
+  color: #f3f4f6;
+  background: #ffffff1a;
+
+  border: 1px solid #ffffff26;
+  border-radius: 9999px;
+
+  box-shadow: inset 0 0 6px #ffffff26;
+
+  box-sizing: border-box;
+}
+
+.contact-project-option input:checked + span {
+  background: #e66000;
+  border-color: #e66000;
+  box-shadow: none;
+}
+
+.contact-project-option input:focus-visible + span {
+  outline: 2px solid #f3f4f6;
+  outline-offset: 3px;
+}
+
+/* PROJECT BRIEF */
+
+.contact-form-group textarea {
+  min-height: 124px;
+  line-height: 24px;
+  resize: vertical;
+}
+
+/* SUBMIT BUTTON */
+
+.contact-submit-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: flex-start;
+
+  gap: 12px;
+  min-height: 56px;
+  padding: 16px 32px;
+  margin-top: 8px;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.08px;
+  text-align: center;
+
+  color: #f3f4f6;
+  background: #e66000;
+
+  border: none;
+  border-radius: 9999px;
+
+  cursor: pointer;
+  box-sizing: border-box;
+}
+
+.contact-submit-btn svg {
+  display: block;
+
+  width: 24px;
+  height: 24px;
+
+  flex-shrink: 0;
+
+  color: #ffffff;
+}
+
+.contact-submit-btn:hover {
+  background: #e66000;
+}
+
+/* =====================================================
+   RESPONSIVE DESIGN
+===================================================== */
+
+@media (max-width: 1200px) {
+  .contact-details-section {
+    padding: 60px 40px;
+  }
+
+  .contact-details-container {
+    gap: 24px;
+  }
+
+  .contact-form-card {
+    padding: 32px;
+  }
+}
+
+@media (max-width: 1024px) {
+  .contact-details-container {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-form-card {
+    min-height: auto;
+  }
+}
+
+@media (max-width: 768px) {
+  .contact-details-section {
+    padding: 48px 24px;
+  }
+
+  .contact-studio-card,
+  .contact-correspondence-card,
+  .contact-form-card {
+    padding: 24px;
+  }
+
+  .contact-form-row {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-inquiry-form {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-details-section {
+    padding: 40px 20px;
+  }
+
+  .contact-studio-card,
+  .contact-correspondence-card,
+  .contact-form-card {
+    padding: 20px;
+  }
+
+  .contact-studio-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+    padding: 16px;
+  }
+}
+/* =========================================================
+   CONTACT PAGE - GLOBAL STUDIO NETWORK
+========================================================= */
+
+.contact-network-section {
+  width: 100%;
+  padding: 0 60px 64px;
+
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   NETWORK CONTAINER
+========================================================= */
+
+.contact-network-container {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  width: 100%;
+  max-width: 1320px;
+  min-height: 134px;
+
+  margin: 0 auto;
+  padding: 48px;
+  gap: 32px;
+
+  background:
+    linear-gradient(
+      180deg,
+      rgba(125, 185, 232, 0.06) 2.08%,
+      rgba(125, 185, 232, 0) 2.08%
+    ),
+    linear-gradient(
+      90deg,
+      rgba(125, 185, 232, 0.06) 2.08%,
+      rgba(125, 185, 232, 0) 2.08%
+    );
+
+  opacity: 1;
+  box-sizing: border-box;
+}
+
+/* =========================================================
+   LEFT SIDE - GLOBAL STUDIO NETWORK
+========================================================= */
+
+.contact-network-main {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+
+  min-width: 0;
+}
+
+/* EXPLORE ICON */
+
+.contact-network-icon {
+  display: block;
+
+  width: 32px;
+  height: 32px;
+
+  object-fit: contain;
+  flex-shrink: 0;
+}
+
+/* NETWORK CONTENT */
+
+.contact-network-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+
+  min-width: 0;
+}
+
+/* GLOBAL STUDIO NETWORK LABEL */
+
+.contact-network-label {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1.32px;
+
+  text-transform: uppercase;
+
+  color: #e66000;
+}
+
+/* STUDIO LOCATIONS */
+
+.contact-network-description {
+  margin: 0;
+
+  font-family: "Inter", sans-serif;
+  font-weight: 500;
+  font-style: normal;
+
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: -0.08px;
+
+  color: #f3f4f6;
+}
+
+/* =========================================================
+   RIGHT SIDE - COORDINATES AND ELEVATION
+========================================================= */
+
+.contact-network-details {
+  display: flex;
+  align-items: center;
+  gap: 32px;
+
+  flex-shrink: 0;
+}
+
+/* LOCATION ITEM */
+
+.contact-network-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+/* CITY LABEL */
+
+.contact-network-city {
+  font-family: "Inter", sans-serif;
+  font-weight: 600;
+  font-style: normal;
+
+  font-size: 11px;
+  line-height: 14px;
+  letter-spacing: 1.32px;
+
+  text-transform: uppercase;
+
+  color: #f3f4f6;
+}
+
+/* COORDINATES AND ELEVATION VALUES */
+
+.contact-network-value {
+  font-family: "Liberation Mono", "Courier New", monospace;
+  font-weight: 400;
+  font-style: normal;
+
+  font-size: 12px;
+  line-height: 16px;
+  letter-spacing: 0.24px;
+
+  color: #f3f4f6;
+
+  white-space: nowrap;
+
+  font-synthesis: none;
+}
+
+/* =========================================================
+   GLOBAL STUDIO NETWORK - RESPONSIVE
+========================================================= */
+
+@media (max-width: 1279px) {
+  .contact-network-section {
+    padding: 0 40px 56px;
+  }
+
+  .contact-network-container {
+    padding: 32px;
+    gap: 24px;
+  }
+
+  .contact-network-details {
+    gap: 24px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .contact-network-container {
+    flex-direction: column;
+    align-items: flex-start;
+
+    gap: 28px;
+  }
+
+  .contact-network-details {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+
+    width: 100%;
+    gap: 24px;
+  }
+
+  .contact-network-value {
+    white-space: normal;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-network-section {
+    padding: 0 24px 48px;
+  }
+
+  .contact-network-container {
+    padding: 24px;
+  }
+
+  .contact-network-details {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-network-section {
+    padding: 0 20px 40px;
+  }
+
+  .contact-network-container {
+    padding: 24px;
+    gap: 24px;
+  }
+
+  .contact-network-main {
+    align-items: flex-start;
+    gap: 12px;
+  }
+
+  .contact-network-details {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 20px;
+  }
+}
+@font-face {
+  font-family: "Liberation Mono";
+  src: url("../fonts/LiberationMono-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}

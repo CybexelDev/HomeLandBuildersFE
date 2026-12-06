@@ -16,3 +16,6 @@ def contact(request):
 
 def why_homeland(request):
     return render(request,'why_homeland.html')
+
+def projects(request):
+    return render(request,'projects.html')

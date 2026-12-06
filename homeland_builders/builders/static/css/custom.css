@@ -11682,3 +11682,1173 @@ border: none;
         height: 6px;
     }
 }
+/* =========================================================
+   PROJECTS PAGE - CURATED DEVELOPMENTS
+========================================================= */
+
+.curated-developments-section {
+
+    width: 100%;
+
+    padding: 111px 0 38px;
+
+    background: transparent;
+
+    box-sizing: border-box;
+}
+
+
+.curated-developments-container {
+
+    width: 100%;
+
+    max-width: 1440px;
+
+    margin: 0 auto;
+
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   SECTION HEADER
+========================================================= */
+
+.curated-section-header {
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 16px;
+
+    padding-bottom: 16px;
+
+    border-bottom: 1px solid #FFFFFF1A;
+}
+
+
+.curated-heading-group {
+
+    display: flex;
+
+    align-items: center;
+
+    gap: 12px;
+}
+
+
+.curated-heading-indicator {
+
+    width: 6px;
+
+    height: 18px;
+
+    flex-shrink: 0;
+
+    border-radius: 4px;
+
+    background: #E66000;
+}
+
+
+.curated-section-title {
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 500;
+
+    font-size: 22px;
+
+    line-height: 28px;
+
+    letter-spacing: -0.55px;
+
+    color: #FFFFFF;
+}
+
+
+.curated-project-count {
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 11px;
+
+    line-height: 14px;
+
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
+    white-space: nowrap;
+
+    color: #9CB3C9;
+}
+
+
+/* =========================================================
+   PROJECTS GRID
+========================================================= */
+
+.curated-projects-grid {
+
+    display: grid;
+
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    gap: 32px;
+
+    margin-top: 40px;
+}
+
+
+/* =========================================================
+   PROJECT CARD
+========================================================= */
+
+.curated-project-card {
+
+    position: relative;
+
+    isolation: isolate;
+
+    width: 100%;
+
+    min-width: 0;
+
+    height: 482px;
+
+    border-radius: 16px;
+
+    border: 1px solid #FFFFFF1A;
+
+    background: #FFFFFF0A;
+
+    box-shadow: 0 16px 40px #0000004D;
+
+    backdrop-filter: blur(48px);
+
+    -webkit-backdrop-filter: blur(48px);
+
+    overflow: hidden;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   PROJECT IMAGE
+========================================================= */
+
+.curated-project-image {
+
+    position: absolute;
+
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+
+    height: 100%;
+
+    object-fit: cover;
+
+    object-position: center;
+
+    z-index: 0;
+}
+
+
+/* =========================================================
+   IMAGE GRADIENT OVERLAY
+========================================================= */
+
+.curated-project-gradient {
+
+    position: absolute;
+
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        #071626 0%,
+        rgba(7, 22, 38, 0) 50%,
+        rgba(7, 22, 38, 0) 100%
+    );
+
+    z-index: 1;
+
+    pointer-events: none;
+}
+
+
+/* =========================================================
+   TOP BADGES
+========================================================= */
+
+.curated-project-badges {
+
+    position: absolute;
+
+    top: 20px;
+
+    left: 20px;
+
+    right: 20px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    flex-wrap: wrap;
+
+    gap: 8px;
+
+    z-index: 2;
+}
+
+
+.curated-location-badge,
+.curated-status-badge {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    gap: 6px;
+
+    min-height: 24px;
+
+    padding: 4px 12px;
+
+    border-radius: 9999px;
+
+    border: 1px solid #FFFFFF1A;
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 11px;
+
+    line-height: 14px;
+
+    letter-spacing: 0.55px;
+
+    text-transform: uppercase;
+
+    box-sizing: border-box;
+}
+
+
+.curated-location-badge {
+
+    background: #071626CC;
+
+    color: #FFFFFF;
+}
+
+
+.curated-status-badge {
+
+    background: #FFFFFF1A;
+
+    color: #9CB3C9;
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+}
+
+
+/* =========================================================
+   IN PROGRESS BADGE
+========================================================= */
+
+.curated-status-progress {
+
+    color: #FF6B00;
+
+    background: #FF6B001A;
+
+    border-color: #FF6B0066;
+}
+
+
+.curated-status-dot {
+
+    width: 6px;
+
+    height: 6px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #FF6B00;
+}
+
+
+/* =========================================================
+   PRIVATE COMMISSION BADGE
+========================================================= */
+
+.curated-status-private {
+
+    background: #FFFFFFCC;
+
+    color: #9CB3C9;
+
+    border-color: #FFFFFF26;
+}
+
+
+/* =========================================================
+   BOTTOM PROJECT DETAILS PANEL
+========================================================= */
+
+.curated-project-details {
+
+    position: absolute;
+
+    left: 18px;
+
+    right: 18px;
+
+    bottom: 18px;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 24px;
+
+    padding: 24px;
+
+    border-radius: 12px;
+
+    border: 1px solid #FFFFFF26;
+
+    background: #0A2239F2;
+
+    backdrop-filter: blur(48px);
+
+    -webkit-backdrop-filter: blur(48px);
+
+    box-sizing: border-box;
+
+    z-index: 3;
+}
+
+
+.curated-project-text {
+
+    display: flex;
+
+    flex-direction: column;
+
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+/* =========================================================
+   PROJECT LABEL
+========================================================= */
+
+.curated-project-label {
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 11px;
+
+    line-height: 14px;
+
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* =========================================================
+   PROJECT TITLE
+========================================================= */
+
+.curated-project-title {
+
+    margin: 0;
+
+    font-family: 'Outfit', sans-serif;
+
+    font-weight: 500;
+
+    font-size: 32px;
+
+    line-height: 38px;
+
+    letter-spacing: -0.8px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   GLASS ARROW BUTTON
+========================================================= */
+
+.curated-project-arrow {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    width: 48px;
+
+    height: 48px;
+
+    flex-shrink: 0;
+
+    padding: 0;
+
+    border: 1px solid transparent;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            #263C4D,
+            #263C4D
+        ) padding-box,
+
+        conic-gradient(
+            from 102.21deg at 52.75% 38.75%,
+            #F9F9F94D 0deg,
+            #40404080 10.52deg,
+            #40404059 32.12deg,
+            #FFFFFF4D 60.28deg,
+            #FFFFFF4D 107.79deg,
+            #40404059 187.59deg,
+            #F9F9F980 207.58deg,
+            #FFFFFF4D 287.31deg,
+            #F9F9F94D 327.05deg,
+            #F9F9F94D 360deg
+        ) border-box;
+
+    backdrop-filter: blur(20px);
+
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        -2px 4px 10px #9191910D,
+        -7px 17px 18px #9191910A,
+        -15px 37px 24px #91919108,
+        -27px 66px 29px #91919103,
+        -42px 103px 31px #91919100,
+        inset 0 3px 4px #FFFFFF26,
+        inset 0 -3px 4px #FFFFFF26;
+
+    color: #FFFFFF;
+
+    cursor: pointer;
+
+    box-sizing: border-box;
+}
+
+
+.curated-project-arrow svg {
+
+    display: block;
+
+    flex-shrink: 0;
+}
+
+
+.curated-project-arrow:hover {
+
+    background:
+        linear-gradient(
+            #354B5D,
+            #354B5D
+        ) padding-box,
+        linear-gradient(
+            #FFFFFF4D,
+            #FFFFFF1A
+        ) border-box;
+}
+
+
+.curated-project-arrow:focus-visible {
+
+    outline: 2px solid #FF9B39;
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   CURATED DEVELOPMENTS - SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1279px) {
+
+    .curated-project-card {
+
+        height: auto;
+
+        aspect-ratio: 644 / 482;
+    }
+
+    .curated-project-title {
+
+        font-size: 28px;
+
+        line-height: 34px;
+    }
+
+    .curated-project-details {
+
+        padding: 20px;
+
+        gap: 16px;
+    }
+}
+
+
+/* =========================================================
+   CURATED DEVELOPMENTS - TABLET
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .curated-developments-section {
+
+        padding-top: 80px;
+    }
+
+    .curated-developments-container {
+
+        padding: 0 40px;
+    }
+
+    .curated-projects-grid {
+
+        gap: 24px;
+
+        margin-top: 32px;
+    }
+
+    .curated-project-card {
+
+        min-height: 340px;
+    }
+
+    .curated-project-title {
+
+        font-size: 24px;
+
+        line-height: 30px;
+    }
+
+    .curated-project-details {
+
+        left: 14px;
+
+        right: 14px;
+
+        bottom: 14px;
+
+        padding: 18px;
+    }
+
+    .curated-project-badges {
+
+        top: 14px;
+
+        left: 14px;
+
+        right: 14px;
+    }
+
+    .curated-project-arrow {
+
+        width: 44px;
+
+        height: 44px;
+
+        border-radius: 18px;
+    }
+}
+
+
+/* =========================================================
+   CURATED DEVELOPMENTS - MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .curated-developments-section {
+
+        padding: 56px 0 24px;
+    }
+
+    .curated-developments-container {
+
+        padding: 0 24px;
+    }
+
+    .curated-projects-grid {
+
+        grid-template-columns: minmax(0, 1fr);
+
+        gap: 24px;
+
+        margin-top: 28px;
+    }
+
+    .curated-project-card {
+
+        height: auto;
+
+        min-height: 340px;
+
+        aspect-ratio: 644 / 482;
+    }
+
+    .curated-section-title {
+
+        font-size: 20px;
+
+        line-height: 26px;
+    }
+
+    .curated-project-count {
+
+        font-size: 10px;
+    }
+
+    .curated-project-title {
+
+        font-size: 26px;
+
+        line-height: 32px;
+    }
+}
+
+
+/* =========================================================
+   CURATED DEVELOPMENTS - SMALL MOBILE
+========================================================= */
+
+@media (max-width: 479px) {
+
+    .curated-developments-container {
+
+        padding: 0 20px;
+    }
+
+    .curated-section-title {
+
+        font-size: 18px;
+
+        line-height: 24px;
+    }
+
+    .curated-heading-group {
+
+        gap: 8px;
+    }
+
+    .curated-project-card {
+
+        min-height: 320px;
+    }
+
+    .curated-project-details {
+
+        left: 12px;
+
+        right: 12px;
+
+        bottom: 12px;
+
+        padding: 16px;
+
+        gap: 12px;
+    }
+
+    .curated-project-title {
+
+        font-size: 22px;
+
+        line-height: 28px;
+    }
+
+    .curated-project-label {
+
+        font-size: 9px;
+
+        line-height: 14px;
+
+        letter-spacing: 0.7px;
+    }
+
+    .curated-location-badge,
+    .curated-status-badge {
+
+        font-size: 9px;
+
+        padding: 4px 8px;
+    }
+
+    .curated-project-arrow {
+
+        width: 40px;
+
+        height: 40px;
+
+        border-radius: 16px;
+    }
+
+    .curated-project-arrow svg {
+
+        width: 18px;
+
+        height: 18px;
+    }
+}
+/* =========================================================
+   PROJECTS PAGE - PRIVATE CONSULTATION SECTION
+========================================================= */
+
+.project-consultation-section {
+
+    width: 100%;
+
+    padding: 21px 0 64px;
+
+    background: transparent;
+
+    box-sizing: border-box;
+}
+
+
+.project-consultation-container {
+
+    width: 100%;
+
+    max-width: 1440px;
+
+    margin: 0 auto;
+
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =========================================================
+   CONSULTATION CARD
+========================================================= */
+
+.project-consultation-card {
+
+    position: relative;
+
+    display: flex;
+
+    align-items: center;
+
+    justify-content: space-between;
+
+    gap: 32px;
+
+    width: 100%;
+
+    max-width: 1319px;
+
+    min-height: 275px;
+
+    padding: 64px;
+
+    border-radius: 24px;
+
+    border: 1px solid #FFFFFF26;
+
+    background: linear-gradient(
+        135deg,
+        #0A2239 0%,
+        #0D2B45 50%,
+        #071626 100%
+    );
+
+    box-sizing: border-box;
+
+    overflow: hidden;
+}
+
+
+/* =========================================================
+   LEFT CONTENT
+========================================================= */
+
+.project-consultation-content {
+
+    display: flex;
+
+    flex-direction: column;
+
+    align-items: flex-start;
+
+    min-width: 0;
+
+    max-width: 658px;
+}
+
+
+/* =========================================================
+   PRIVATE CONSULTATION LABEL
+========================================================= */
+
+.project-consultation-label {
+
+    display: block;
+
+    margin-bottom: 16px;
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 600;
+
+    font-size: 11px;
+
+    line-height: 14px;
+
+    letter-spacing: 1.76px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* =========================================================
+   CONSULTATION TITLE
+========================================================= */
+
+.project-consultation-title {
+
+    margin: 0 0 12px;
+
+    font-family: 'Outfit', sans-serif;
+
+    font-weight: 500;
+
+    font-size: 48px;
+
+    line-height: 52px;
+
+    letter-spacing: -1.44px;
+
+    color: #FFFFFF;
+}
+
+
+/* =========================================================
+   CONSULTATION DESCRIPTION
+========================================================= */
+
+.project-consultation-description {
+
+    width: 100%;
+
+    max-width: 658px;
+
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 500;
+
+    font-size: 16px;
+
+    line-height: 24px;
+
+    letter-spacing: -0.08px;
+
+    color: #9CB3C9;
+}
+
+
+/* =========================================================
+   START A PROJECT BUTTON
+========================================================= */
+.project-consultation-button {
+
+    display: inline-flex;
+
+    align-items: center;
+
+    justify-content: center;
+
+    flex-shrink: 0;
+
+    width: 199.19px;
+
+    height: 56px;
+
+    gap: 12px;
+
+    padding: 16px 32px;
+
+    border: none;
+
+    border-radius: 9999px;
+
+    background: #FF6B00;
+
+    box-shadow: 0px 8px 30px 0px #FF6B0073;
+
+    font-family: 'Inter', sans-serif;
+
+    font-weight: 500;
+
+    font-size: 16px;
+
+    line-height: 24px;
+
+    letter-spacing: -0.08px;
+
+    color: #FFFFFF;
+
+    text-decoration: none;
+
+    white-space: nowrap;
+
+    box-sizing: border-box;
+
+    transition:
+        background 0.25s ease,
+        box-shadow 0.25s ease;
+}
+
+
+.project-consultation-button span {
+
+    font-weight: 500;
+}
+
+
+.project-consultation-button svg {
+
+    display: block;
+
+    width: 16px;
+
+    height: 16px;
+
+    flex-shrink: 0;
+}
+
+
+
+.project-consultation-button:hover {
+
+    background: #E66000;
+
+    box-shadow: 0 10px 28px #FF6B0066;
+
+    color: #FFFFFF;
+}
+
+
+.project-consultation-button:focus-visible {
+
+    outline: 2px solid #FF9B39;
+
+    outline-offset: 4px;
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL DESKTOP
+========================================================= */
+
+@media (max-width: 1279px) {
+
+    .project-consultation-card {
+
+        padding: 48px;
+
+        gap: 24px;
+    }
+
+    .project-consultation-title {
+
+        font-size: 42px;
+
+        line-height: 48px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - TABLET
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .project-consultation-container {
+
+        padding: 0 40px;
+    }
+
+    .project-consultation-card {
+
+        min-height: auto;
+
+        padding: 40px;
+    }
+
+    .project-consultation-title {
+
+        font-size: 36px;
+
+        line-height: 42px;
+
+        letter-spacing: -1px;
+    }
+
+    .project-consultation-button {
+
+        padding: 14px 24px;
+
+        min-height: 52px;
+
+        font-size: 14px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - MOBILE
+========================================================= */
+
+@media (max-width: 767px) {
+
+    .project-consultation-section {
+
+        padding: 24px 0 48px;
+    }
+
+    .project-consultation-container {
+
+        padding: 0 24px;
+    }
+
+    .project-consultation-card {
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        padding: 32px;
+
+        gap: 28px;
+
+        border-radius: 20px;
+    }
+
+    .project-consultation-title {
+
+        font-size: 32px;
+
+        line-height: 38px;
+
+        letter-spacing: -0.8px;
+    }
+
+    .project-consultation-description {
+
+        font-size: 15px;
+
+        line-height: 24px;
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE - SMALL MOBILE
+========================================================= */
+
+@media (max-width: 479px) {
+
+    .project-consultation-container {
+
+        padding: 0 20px;
+    }
+
+    .project-consultation-card {
+
+        padding: 24px;
+
+        gap: 24px;
+
+        border-radius: 16px;
+    }
+
+    .project-consultation-title {
+
+        font-size: 28px;
+
+        line-height: 34px;
+    }
+
+    .project-consultation-label {
+
+        font-size: 10px;
+
+        letter-spacing: 1.5px;
+
+        margin-bottom: 12px;
+    }
+
+    .project-consultation-button {
+
+        min-height: 48px;
+
+        padding: 12px 24px;
+    }
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .project-consultation-button {
+
+        transition: none;
+    }
+}

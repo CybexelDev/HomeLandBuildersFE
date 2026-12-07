@@ -1,0 +1,441 @@
+document.addEventListener("DOMContentLoaded", async () => {
+  const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
+
+  const grid = document.getElementById("selectedProjectsGrid");
+
+  const message = document.getElementById("selectedProjectsMessage");
+
+  if (!grid || !message) return;
+
+  // =========================================
+  // EXISTING CARD TEMPLATES
+  // =========================================
+
+  const normalTemplate = grid
+    .querySelector(".portfolio-card-first")
+    ?.cloneNode(true);
+
+  const wideTemplate = grid
+    .querySelector(".portfolio-card-wide")
+    ?.cloneNode(true);
+
+  grid.replaceChildren();
+  grid.style.display = "none";
+
+  // =========================================
+  // SELECTED PROJECTS API
+  // =========================================
+
+  async function getSelectedProjects() {
+    const endpoint = `${API_BASE_URL}/api/selected-projects/`;
+
+    console.log("Selected Projects API:", endpoint);
+
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    console.log("Selected Projects API Response:", result);
+
+    if (result.status === false || !Array.isArray(result.data)) {
+      throw new Error(result.message || "Unable to load selected projects.");
+    }
+
+    return result.data;
+  }
+
+  // =========================================
+  // CREATE PROJECT CARD
+  // =========================================
+
+  function createProjectCard(project, index) {
+    const position = index % 3;
+    const isWide = position === 2;
+
+    const template = isWide ? wideTemplate : normalTemplate;
+
+    const card = template.cloneNode(true);
+
+    card.classList.remove(
+      "portfolio-card-first",
+      "portfolio-card-second",
+      "portfolio-card-wide",
+    );
+
+    if (position === 0) {
+      card.classList.add("portfolio-card-first");
+    } else if (position === 1) {
+      card.classList.add("portfolio-card-second");
+    } else {
+      card.classList.add("portfolio-card-wide");
+    }
+
+    // Project Details URL
+
+    card.href = `/projects/${encodeURIComponent(project.id)}/`;
+
+    // Project Image
+
+    const image = card.querySelector(".portfolio-card-image");
+
+    if (image) {
+      if (project.main_image) {
+        image.src = project.main_image;
+        image.alt = project.title || "Project";
+        image.loading = "lazy";
+      } else {
+        image.remove();
+      }
+    }
+
+    // Project Subcategory
+
+    const category = card.querySelector(".portfolio-category");
+
+    if (category) {
+      category.textContent = project.subcategory_name || "";
+    }
+
+    // Project Location
+
+    const location = card.querySelector(".portfolio-location");
+
+    if (location) {
+      location.textContent = project.city || "";
+    }
+
+    // Project Title
+
+    const title = card.querySelector(".portfolio-card-title");
+
+    if (title) {
+      title.textContent = project.title || "Untitled Project";
+    }
+
+    return card;
+  }
+
+  // =========================================
+  // RENDER SELECTED PROJECTS
+  // =========================================
+
+  function renderSelectedProjects(projects) {
+    grid.replaceChildren();
+
+    const validProjects = projects.filter((project) => project?.id);
+
+    if (!validProjects.length) {
+      message.textContent = "No selected projects available.";
+
+      message.hidden = false;
+
+      return;
+    }
+
+    validProjects.forEach((project, index) => {
+      const card = createProjectCard(project, index);
+
+      grid.appendChild(card);
+    });
+
+    grid.hidden = false;
+    grid.style.removeProperty("display");
+
+    message.hidden = true;
+
+    console.log("Selected Projects loaded successfully");
+
+    console.log("Total Selected Projects:", validProjects.length);
+  }
+
+  // =========================================
+  // INITIALIZE
+  // =========================================
+
+  try {
+    if (!normalTemplate || !wideTemplate) {
+      throw new Error("Project card templates not found.");
+    }
+
+    const projects = await getSelectedProjects();
+
+    renderSelectedProjects(projects);
+  } catch (error) {
+    grid.hidden = true;
+    grid.style.display = "none";
+
+    message.hidden = false;
+
+    message.textContent = error.message || "Something went wrong.";
+
+    console.error("Selected Projects Error:", error);
+  }
+});
+// =============================================
+// HOME ENQUIRY - PROJECT TYPES API
+// =============================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
+
+  const container = document.getElementById("journeyProjectOptions");
+
+  const message = document.getElementById("journeyProjectMessage");
+
+  const form = document.getElementById("journey-form");
+
+  if (!container || !message || !form) return;
+
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  if (submitButton) {
+    submitButton.disabled = true;
+  }
+
+  // =========================================
+  // GET PROJECT TYPES
+  // =========================================
+
+  async function getProjectTypes() {
+    const endpoint = `${API_BASE_URL}/api/contact/project-types/`;
+
+    console.log("Project Types API:", endpoint);
+
+    const response = await fetch(endpoint, {
+      method: "GET",
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    console.log("Project Types API Response:", result);
+
+    if (result.status === false || !Array.isArray(result.data)) {
+      throw new Error(result.message || "Unable to load project types.");
+    }
+
+    return result.data;
+  }
+
+  // =========================================
+  // RENDER PROJECT TYPES
+  // =========================================
+
+  function renderProjectTypes(projectTypes) {
+    container.replaceChildren();
+
+    const validTypes = projectTypes.filter(
+      (type) => type?.id != null && type?.name,
+    );
+
+    if (!validTypes.length) {
+      message.textContent = "No project types available.";
+
+      message.hidden = false;
+
+      return;
+    }
+
+    validTypes.forEach((projectType, index) => {
+      const label = document.createElement("label");
+
+      label.className = "journey-type-option";
+
+      const input = document.createElement("input");
+
+      input.type = "radio";
+
+      input.name = "project_type";
+
+      input.value = projectType.id;
+
+      input.required = true;
+
+      input.checked = index === 0;
+
+      const text = document.createElement("span");
+
+      text.textContent = projectType.name;
+
+      label.append(input, text);
+
+      container.appendChild(label);
+    });
+
+    message.hidden = true;
+
+    if (submitButton) {
+      submitButton.disabled = false;
+    }
+
+    console.log("Project Types loaded successfully");
+
+    console.log("Total Project Types:", validTypes.length);
+  }
+
+  // =========================================
+  // INITIALIZE
+  // =========================================
+
+  try {
+    const projectTypes = await getProjectTypes();
+
+    renderProjectTypes(projectTypes);
+  } catch (error) {
+    message.hidden = false;
+
+    message.textContent = error.message || "Unable to load project types.";
+
+    console.error("Project Types Error:", error);
+  }
+});
+// =============================================
+// HOME ENQUIRY - FORM SUBMISSION API
+// =============================================
+
+document.addEventListener("DOMContentLoaded", () => {
+  const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
+
+  const form = document.getElementById("journey-form");
+
+  const message = document.getElementById("journeyFormMessage");
+
+  if (!form || !message) return;
+
+  const submitButton = form.querySelector('button[type="submit"]');
+
+  const buttonText = submitButton.querySelector("span");
+
+  const originalText = buttonText.textContent;
+
+  // =========================================
+  // FORM MESSAGE
+  // =========================================
+
+  function showMessage(text, type) {
+    message.textContent = text;
+
+    message.className = `journey-form-message ${type}`;
+
+    message.hidden = false;
+  }
+
+  // =========================================
+  // SUBMIT ENQUIRY
+  // =========================================
+
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
+
+    if (submitButton.disabled) return;
+
+    message.hidden = true;
+
+    const formData = new FormData(form);
+
+    const fullName = String(formData.get("full_name") || "").trim();
+
+    const email = String(formData.get("email") || "").trim();
+
+    const projectType = Number(formData.get("project_type"));
+
+    // VALIDATION
+
+    if (
+      !fullName ||
+      !email ||
+      !Number.isInteger(projectType) ||
+      projectType <= 0
+    ) {
+      showMessage("Please complete all required fields.", "error");
+
+      return;
+    }
+
+    const payload = {
+      full_name: fullName,
+
+      email: email,
+
+      project_type: projectType,
+    };
+
+    // LOADING STATE
+
+    submitButton.disabled = true;
+
+    buttonText.textContent = "Submitting...";
+
+    try {
+      const endpoint = `${API_BASE_URL}/api/enquiry/create/`;
+
+      console.log("Enquiry API:", endpoint);
+
+      const response = await fetch(endpoint, {
+        method: "POST",
+
+        headers: {
+          Accept: "application/json",
+          "Content-Type": "application/json",
+        },
+
+        body: JSON.stringify(payload),
+      });
+
+      const result = await response.json();
+
+      console.log("Enquiry Response Status:", response.status);
+
+      if (!response.ok || result.status === false) {
+        throw new Error(
+          typeof result.message === "string"
+            ? result.message
+            : "Unable to submit enquiry.",
+        );
+      }
+
+      // SUCCESS
+
+      showMessage(
+        result.message || "Your enquiry has been submitted successfully.",
+        "success",
+      );
+
+      form.reset();
+
+      const firstOption = form.querySelector('input[name="project_type"]');
+
+      if (firstOption) {
+        firstOption.checked = true;
+      }
+
+      console.log("Enquiry submitted successfully");
+    } catch (error) {
+      showMessage(
+        error.message || "Something went wrong. Please try again.",
+        "error",
+      );
+
+      console.error("Enquiry Error:", error);
+    } finally {
+      submitButton.disabled = false;
+
+      buttonText.textContent = originalText;
+    }
+  });
+});

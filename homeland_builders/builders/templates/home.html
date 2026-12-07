@@ -564,7 +564,11 @@ Builders{% endblock %} {% block content %}
 
     <!-- PROJECT GRID -->
 
-    <div class="portfolio-grid">
+    <p id="selectedProjectsMessage" role="status" aria-live="polite">
+      Loading projects...
+    </p>
+
+    <div class="portfolio-grid" id="selectedProjectsGrid" hidden>
       <!-- PROJECT 01 -->
 
       <a href="/projects/" class="portfolio-card portfolio-card-first">
@@ -946,43 +950,19 @@ Builders{% endblock %} {% block content %}
 
           <!-- Project Type -->
 
+          <!-- Project Type -->
+
           <fieldset class="journey-project-fieldset">
             <legend class="journey-form-label">PROJECT TYPE</legend>
 
-            <div class="journey-project-options">
-              <label class="journey-type-option">
-                <input
-                  type="radio"
-                  name="project_type"
-                  value="Bespoke Villa"
-                  checked
-                />
-                <span>Bespoke Villa</span>
-              </label>
+            <div
+              class="journey-project-options"
+              id="journeyProjectOptions"
+            ></div>
 
-              <label class="journey-type-option">
-                <input
-                  type="radio"
-                  name="project_type"
-                  value="Urban Sanctuary"
-                />
-                <span>Urban Sanctuary</span>
-              </label>
-
-              <label class="journey-type-option">
-                <input
-                  type="radio"
-                  name="project_type"
-                  value="Estate Development"
-                />
-                <span>Estate Development</span>
-              </label>
-
-              <label class="journey-type-option">
-                <input type="radio" name="project_type" value="Consultation" />
-                <span>Consultation</span>
-              </label>
-            </div>
+            <p id="journeyProjectMessage" role="status" aria-live="polite">
+              Loading project types...
+            </p>
           </fieldset>
 
           <!-- Submit Button -->
@@ -994,12 +974,19 @@ Builders{% endblock %} {% block content %}
               <use href="#journey-arrow-shape"></use>
             </svg>
           </button>
+          <p
+            id="journeyFormMessage"
+            role="status"
+            aria-live="polite"
+            class="journey-form-message"
+            hidden
+          ></p>
         </form>
       </div>
     </div>
   </div>
 </section>
 
-<!-- JOURNEY SECTION END -->
+<script src="{% static 'js/home.js' %}" defer></script>
 
 {% endblock %}

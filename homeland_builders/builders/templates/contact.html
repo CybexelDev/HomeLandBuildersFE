@@ -127,8 +127,10 @@ Builders{% endblock %} {% block content %}
     <!-- RIGHT SIDE - INQUIRY FORM -->
 
     <div class="contact-form-card">
-      <form class="contact-inquiry-form" method="post">
-        {% csrf_token %}
+<form id="contactInquiryForm"
+      class="contact-inquiry-form"
+      method="post">
+      {% csrf_token %}
 
         <!-- NAME & EMAIL -->
 
@@ -174,65 +176,57 @@ Builders{% endblock %} {% block content %}
 
         <!-- PROJECT TYPE -->
 
-        <fieldset class="contact-project-fieldset">
-          <legend>Project Type</legend>
+        <!-- PROJECT TYPE -->
 
-          <div class="contact-project-options">
-            <label class="contact-project-option">
-              <input
-                type="radio"
-                name="project_type"
-                value="Bespoke Villa"
-                checked
-              />
+<fieldset class="contact-project-fieldset">
 
-              <span>Bespoke Villa</span>
-            </label>
+    <legend>Project Type</legend>
 
-            <label class="contact-project-option">
-              <input type="radio" name="project_type" value="Urban Sanctuary" />
+    <div class="contact-project-options"
+         id="contactProjectOptions">
+    </div>
 
-              <span>Urban Sanctuary</span>
-            </label>
+    <p id="contactProjectMessage"
+       role="status"
+       aria-live="polite">
+        Loading project types...
+    </p>
 
-            <label class="contact-project-option">
-              <input
-                type="radio"
-                name="project_type"
-                value="Estate Development"
-              />
-
-              <span>Estate Development</span>
-            </label>
-
-            <label class="contact-project-option">
-              <input type="radio" name="project_type" value="Consultation" />
-
-              <span>Consultation</span>
-            </label>
-          </div>
-        </fieldset>
+</fieldset>
 
         <!-- ESTIMATED BUDGET -->
 
-        <div class="contact-form-group">
-          <label for="budget"> Estimated Budget Range </label>
+        <!-- ESTIMATED BUDGET -->
 
-          <div class="contact-select-wrapper">
-            <select id="budget" name="budget" required>
-              <option value="" disabled selected>₹50L – ₹1C RUP</option>
+<div class="contact-form-group">
 
-              <option value="50L-1C">₹50L – ₹1C RUP</option>
+    <label for="budget">
+        Estimated Budget Range
+    </label>
 
-              <option value="1C-2C">₹1C – ₹2C RUP</option>
+    <div class="contact-select-wrapper">
 
-              <option value="2C-5C">₹2C – ₹5C RUP</option>
+        <select id="budget"
+                name="estimated_budget"
+                required
+                disabled>
 
-              <option value="5C+">₹5C and above</option>
-            </select>
-          </div>
-        </div>
+            <option value="" disabled selected>
+                Loading budget ranges...
+            </option>
 
+        </select>
+
+    </div>
+
+    <p id="contactBudgetMessage"
+       role="status"
+       aria-live="polite"
+       hidden>
+    </p>
+
+</div>
+      
         <!-- PROJECT BRIEF -->
 
         <div class="contact-form-group">
@@ -269,6 +263,12 @@ Builders{% endblock %} {% block content %}
             <circle cx="2" cy="12" r="1.3" fill="currentColor" />
           </svg>
         </button>
+        <p id="contactFormMessage"
+   class="contact-form-message"
+   role="status"
+   aria-live="polite"
+   hidden>
+</p>
       </form>
     </div>
   </div>
@@ -327,5 +327,7 @@ Builders{% endblock %} {% block content %}
   </div>
 </section>
 
-<!-- GLOBAL STUDIO NETWORK SECTION END -->
+<script src="{% static 'js/contact.js' %}" defer></script>
+
+
 {% endblock %}

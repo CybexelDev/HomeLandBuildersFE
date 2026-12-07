@@ -14289,3 +14289,796 @@ border: none;
 
 }
 
+/* =====================================================
+   PROJECT DETAILS — SPATIAL GALLERY
+===================================================== */
+
+.pd-gallery-section {
+    width: 100%;
+    padding: 106px 0 96px;
+
+    background: transparent;
+
+    box-sizing: border-box;
+}
+
+.pd-gallery-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   SECTION HEADING
+===================================================== */
+
+.pd-gallery-heading {
+    display: flex;
+    flex-direction: column;
+
+    gap: 12px;
+    margin-bottom: 49px;
+}
+
+.pd-gallery-label {
+    display: block;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+    color: #E66000;
+}
+
+.pd-gallery-title {
+    margin: 0;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 52px;
+    letter-spacing: -1.44px;
+
+    color: #F3F4F6;
+}
+
+
+/* =====================================================
+   GALLERY GRID — 12 COLUMNS
+===================================================== */
+
+.pd-gallery-grid {
+    display: grid;
+
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+
+    gap: 32px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   COMMON IMAGE CARD
+===================================================== */
+
+.pd-gallery-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+
+    margin: 0;
+
+    border-radius: 16px;
+    overflow: hidden;
+
+    background: #FFFFFF01;
+
+    box-shadow:
+        0px 8px 10px -6px #0000001A,
+        0px 20px 25px -5px #0000001A;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   LARGE IMAGE — LEFT SIDE
+===================================================== */
+
+.pd-gallery-large {
+    grid-column: span 7;
+
+    aspect-ratio: 756.6667 / 549.312;
+
+    min-height: 540px;
+}
+
+
+/* =====================================================
+   SMALL IMAGES — RIGHT SIDE
+===================================================== */
+
+.pd-gallery-side {
+    grid-column: span 5;
+
+    display: grid;
+
+    grid-template-rows: repeat(2, minmax(0, 1fr));
+
+    gap: 32px;
+
+    min-width: 0;
+}
+
+.pd-gallery-small {
+    min-height: 0;
+}
+
+
+/* =====================================================
+   IMAGE
+===================================================== */
+
+.pd-gallery-image {
+    position: absolute;
+    inset: 0;
+
+    display: block;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: 0;
+}
+
+
+/* =====================================================
+   IMAGE GRADIENT — EXACT FIGMA VALUES
+===================================================== */
+
+.pd-gallery-gradient {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        rgba(7, 22, 38, 0.9) 0%,
+        rgba(7, 22, 38, 0) 50%,
+        rgba(7, 22, 38, 0) 100%
+    );
+
+    pointer-events: none;
+
+    z-index: 1;
+}
+
+
+/* =====================================================
+   GLASS CAPTION BOX
+===================================================== */
+
+.pd-gallery-caption {
+    position: absolute;
+
+    left: 24px;
+    right: 24px;
+    bottom: 24px;
+
+    min-height: 86px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    padding: 20px;
+
+    background: #FFFFFF1A;
+
+    border: 1px solid transparent;
+    border-radius: 20px;
+
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+
+    box-shadow:
+        -2px 4px 10px 0px #9191910D,
+        -7px 17px 18px 0px #9191910A,
+        -15px 37px 24px 0px #91919108,
+        -27px 66px 29px 0px #91919103,
+        -42px 103px 31px 0px #91919100,
+        0px 3px 4px 0px #FFFFFF26 inset,
+        0px -3px 4px 0px #FFFFFF26 inset;
+
+    box-sizing: border-box;
+
+    z-index: 2;
+}
+
+
+/* =====================================================
+   FIGMA CONIC GRADIENT BORDER
+===================================================== */
+
+.pd-gallery-caption::before {
+    content: "";
+
+    position: absolute;
+    inset: -1px;
+
+    padding: 1px;
+
+    border-radius: inherit;
+
+    background: conic-gradient(
+        from 102.21deg at 52.75% 38.75%,
+
+        rgba(249, 249, 249, 0.3) -32.95deg,
+        rgba(64, 64, 64, 0.5) 10.52deg,
+        rgba(64, 64, 64, 0.35) 32.12deg,
+        rgba(255, 255, 255, 0.3) 60.28deg,
+        rgba(255, 255, 255, 0.3) 107.79deg,
+        rgba(64, 64, 64, 0.35) 187.59deg,
+        rgba(249, 249, 249, 0.5) 207.58deg,
+        rgba(255, 255, 255, 0.3) 287.31deg,
+        rgba(249, 249, 249, 0.3) 327.05deg,
+        rgba(64, 64, 64, 0.5) 370.52deg
+    );
+
+    -webkit-mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    -webkit-mask-composite: xor;
+
+    mask:
+        linear-gradient(#fff 0 0) content-box,
+        linear-gradient(#fff 0 0);
+
+    mask-composite: exclude;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   SMALL IMAGE CAPTION BOX
+===================================================== */
+
+.pd-gallery-small .pd-gallery-caption {
+    left: 20px;
+    right: 20px;
+    bottom: 20px;
+
+    min-height: 72px;
+
+    padding: 16px;
+}
+
+
+/* =====================================================
+   CAPTION CONTENT
+===================================================== */
+
+.pd-gallery-caption-content {
+    display: flex;
+    flex-direction: column;
+
+    gap: 4px;
+
+    min-width: 0;
+}
+
+.pd-gallery-caption-label {
+    display: block;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+    color: #E66000;
+}
+
+.pd-gallery-caption-title {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #F3F4F6;
+}
+
+.pd-gallery-small .pd-gallery-caption-title {
+    font-size: 16px;
+    line-height: 20px;
+}
+
+.pd-gallery-caption-meta {
+    flex-shrink: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   RESPONSIVE — SMALL DESKTOP
+===================================================== */
+
+@media (max-width: 1279px) {
+
+    .pd-gallery-section {
+        padding: 80px 0;
+    }
+
+    .pd-gallery-container {
+        padding: 0 40px;
+    }
+
+    .pd-gallery-heading {
+        margin-bottom: 40px;
+    }
+
+    .pd-gallery-title {
+        font-size: 42px;
+        line-height: 48px;
+    }
+
+    .pd-gallery-grid,
+    .pd-gallery-side {
+        gap: 24px;
+    }
+
+    .pd-gallery-large {
+        min-height: 440px;
+    }
+
+    .pd-gallery-caption {
+        left: 20px;
+        right: 20px;
+        bottom: 20px;
+
+        padding: 16px;
+    }
+
+    .pd-gallery-small .pd-gallery-caption {
+        left: 16px;
+        right: 16px;
+        bottom: 16px;
+
+        padding: 14px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 1023px) {
+
+    .pd-gallery-section {
+        padding: 64px 0;
+    }
+
+    .pd-gallery-container {
+        padding: 0 32px;
+    }
+
+    .pd-gallery-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 24px;
+    }
+
+    .pd-gallery-large {
+        grid-column: auto;
+
+        min-height: 0;
+        aspect-ratio: 756.6667 / 549.312;
+    }
+
+    .pd-gallery-side {
+        grid-column: auto;
+
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        grid-template-rows: auto;
+
+        gap: 24px;
+    }
+
+    .pd-gallery-small {
+        aspect-ratio: 531.3333 / 258.66;
+        min-height: 220px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 639px) {
+
+    .pd-gallery-section {
+        padding: 48px 0;
+    }
+
+    .pd-gallery-container {
+        padding: 0 20px;
+    }
+
+    .pd-gallery-heading {
+        gap: 10px;
+        margin-bottom: 28px;
+    }
+
+    .pd-gallery-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .pd-gallery-title {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.96px;
+    }
+
+    .pd-gallery-grid,
+    .pd-gallery-side {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .pd-gallery-large {
+        min-height: 320px;
+        aspect-ratio: 4 / 3;
+    }
+
+    .pd-gallery-small {
+        min-height: 220px;
+        aspect-ratio: 531.3333 / 258.66;
+    }
+
+    .pd-gallery-card {
+        border-radius: 12px;
+    }
+
+    .pd-gallery-caption,
+    .pd-gallery-small .pd-gallery-caption {
+        left: 12px;
+        right: 12px;
+        bottom: 12px;
+
+        min-height: 64px;
+
+        padding: 12px;
+        gap: 8px;
+
+        border-radius: 14px;
+    }
+
+    .pd-gallery-caption-label {
+        font-size: 9px;
+        line-height: 12px;
+        letter-spacing: 0.8px;
+    }
+
+    .pd-gallery-caption-title,
+    .pd-gallery-small .pd-gallery-caption-title {
+        font-size: 15px;
+        line-height: 22px;
+    }
+
+    .pd-gallery-caption-meta {
+        font-size: 9px;
+        line-height: 12px;
+        letter-spacing: 0.6px;
+    }
+
+}
+/* =========================================================
+   PROJECT DETAILS - NEXT DEVELOPMENT
+========================================================= */
+
+.pd-next-section {
+    width: 100%;
+    padding: 100px 0 120px;
+}
+
+
+/* CONTAINER */
+
+.pd-next-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 60px;
+    box-sizing: border-box;
+}
+
+
+/* NEXT DEVELOPMENT CARD */
+
+.pd-next-card {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    width: 100%;
+    min-height: 202px;
+
+    padding: 48px;
+    gap: 32px;
+
+    border-radius: 16px;
+
+    background: #0A2239CC;
+
+    backdrop-filter: blur(80px);
+    -webkit-backdrop-filter: blur(80px);
+
+    box-shadow:
+        0px 8px 10px -6px #0000001A,
+        0px 20px 25px -5px #0000001A;
+
+    box-sizing: border-box;
+
+    text-decoration: none;
+    cursor: pointer;
+
+    transition: background 0.3s ease;
+}
+
+
+/* CONTENT */
+
+.pd-next-content {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    min-width: 0;
+}
+
+
+/* LABEL */
+
+.pd-next-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* PROJECT TITLE */
+
+.pd-next-title {
+    margin: 0;
+
+    font-family: 'Outfit', sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 52px;
+    letter-spacing: -1.44px;
+
+    color: #F3F4F6;
+}
+
+
+/* DESCRIPTION */
+
+.pd-next-description {
+    margin: 0;
+
+    font-family: 'Inter', sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.08px;
+
+    color: #9CB3C9;
+}
+
+
+/* CIRCULAR ARROW BUTTON */
+
+.pd-next-arrow {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 56px;
+    height: 56px;
+
+    flex-shrink: 0;
+
+    border-radius: 9999px;
+
+    background: linear-gradient(
+        135deg,
+        #FF7A00 0%,
+        #E66000 100%
+    );
+
+    color: #FFFFFF;
+
+    box-shadow:
+        0px 10.27px 13.4px 0px #FF580038,
+        0px 1px 4px 2px #FFEDDB inset;
+
+    transition:
+        transform 0.3s ease,
+        background 0.3s ease;
+}
+
+
+.pd-next-arrow svg {
+    display: block;
+
+    width: 20px;
+    height: 20px;
+
+    flex-shrink: 0;
+}
+
+
+/* HOVER */
+
+.pd-next-card:hover {
+    background: #0A2239E6;
+}
+
+.pd-next-card:hover .pd-next-arrow {
+    transform: translateX(4px);
+    background: #FF6B00;
+}
+
+
+/* KEYBOARD ACCESSIBILITY */
+
+.pd-next-card:focus-visible {
+    outline: 2px solid #FF9B39;
+    outline-offset: 5px;
+}
+/* =========================================================
+   NEXT DEVELOPMENT - RESPONSIVE
+========================================================= */
+
+@media (max-width: 1023px) {
+
+    .pd-next-section {
+        padding: 80px 0 100px;
+    }
+
+    .pd-next-container {
+        padding: 0 32px;
+    }
+
+    .pd-next-card {
+        min-height: 180px;
+        padding: 32px;
+    }
+
+    .pd-next-title {
+        font-size: 40px;
+        line-height: 46px;
+    }
+
+}
+
+
+@media (max-width: 767px) {
+
+    .pd-next-section {
+        padding: 56px 0 72px;
+    }
+
+    .pd-next-container {
+        padding: 0 20px;
+    }
+
+    .pd-next-card {
+        min-height: 160px;
+        padding: 24px;
+        gap: 16px;
+    }
+
+    .pd-next-title {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.96px;
+    }
+
+    .pd-next-description {
+        font-size: 14px;
+        line-height: 22px;
+    }
+
+    .pd-next-arrow {
+        width: 48px;
+        height: 48px;
+    }
+
+    .pd-next-arrow svg {
+        width: 17px;
+        height: 17px;
+    }
+
+}
+
+
+@media (max-width: 479px) {
+
+    .pd-next-container {
+        padding: 0 16px;
+    }
+
+    .pd-next-card {
+        padding: 20px;
+        gap: 12px;
+    }
+
+    .pd-next-title {
+        font-size: 26px;
+        line-height: 32px;
+    }
+
+    .pd-next-label {
+        font-size: 10px;
+    }
+
+    .pd-next-arrow {
+        width: 44px;
+        height: 44px;
+    }
+
+}
+
+
+@media (prefers-reduced-motion: reduce) {
+
+    .pd-next-card,
+    .pd-next-arrow {
+        transition: none;
+    }
+
+    .pd-next-card:hover .pd-next-arrow {
+        transform: none;
+    }
+
+}

@@ -19,3 +19,12 @@ def why_homeland(request):
 
 def projects(request):
     return render(request,'projects.html')
+
+def project_details(request, slug):
+    return render(
+        request,
+        "project_details.html",
+        {
+            "project_slug": slug
+        }
+    )

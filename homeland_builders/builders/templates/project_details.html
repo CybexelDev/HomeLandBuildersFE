@@ -1,0 +1,511 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Project Details | Homeland Builders{% endblock %}
+
+{% block content %}
+
+<main
+    id="projectDetails"
+    data-project-slug="{{ project_slug }}"
+    data-static-root="{% static 'images/' %}"
+>
+
+    <!-- =========================================
+         PROJECT DETAILS HERO SECTION
+    ========================================== -->
+
+    <section class="pd-hero" id="pdHero" hidden>
+
+        <!-- BACKGROUND IMAGE -->
+
+        <img
+            id="pdHeroImage"
+            class="pd-hero-image"
+            alt=""
+            fetchpriority="high"
+        >
+
+        <!-- GRADIENT OVERLAY -->
+
+        <div class="pd-hero-overlay"
+             aria-hidden="true">
+        </div>
+
+        <!-- HERO CONTENT -->
+
+        <div class="pd-hero-container">
+
+            <div class="pd-hero-content">
+
+                <!-- CATEGORY AND LOCATION -->
+
+                <div class="pd-hero-badge">
+
+                    <span class="pd-badge-dot"></span>
+
+                    <span id="pdCategory"></span>
+
+                    <span>·</span>
+
+                    <span id="pdLocation"></span>
+
+                </div>
+
+                <!-- PROJECT TITLE -->
+
+                <h1
+                    class="pd-hero-title"
+                    id="pdTitle">
+                </h1>
+
+                <!-- PROJECT DESCRIPTION -->
+
+                <p
+                    class="pd-hero-description"
+                    id="pdDescription">
+                </p>
+
+            </div>
+
+            <!-- PROJECT SPECIFICATIONS -->
+
+            <div class="pd-specifications">
+
+                <!-- PLOT AREA -->
+
+                <div class="pd-spec-item">
+
+                    <h2 class="pd-spec-label">
+                        Plot Area
+                    </h2>
+
+                    <p class="pd-spec-value"
+                       id="pdPlotArea">
+                    </p>
+
+                </div>
+
+                <!-- BUILT-UP AREA -->
+
+                <div class="pd-spec-item">
+
+                    <h2 class="pd-spec-label">
+                        Built-up Area
+                    </h2>
+
+                    <p class="pd-spec-value"
+                       id="pdBuiltArea">
+                    </p>
+
+                </div>
+
+                <!-- STRUCTURAL SYSTEM -->
+
+                <div class="pd-spec-item">
+
+                    <h2 class="pd-spec-label">
+                        Structural System
+                    </h2>
+
+                    <p class="pd-spec-value pd-structure"
+                       id="pdStructure">
+                    </p>
+
+                </div>
+
+                <!-- PROJECT STATUS -->
+
+                <div class="pd-spec-item">
+
+                    <h2 class="pd-spec-label">
+                        Status
+                    </h2>
+
+                    <p class="pd-spec-value pd-status">
+
+                        <span class="pd-status-dot"></span>
+
+                        <span id="pdStatus"></span>
+
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- LOADING / ERROR MESSAGE -->
+
+    <div
+        id="pdMessage"
+        class="pd-message"
+        role="status"
+        aria-live="polite"
+    >
+        Loading project details...
+    </div>
+
+</main>
+
+<!-- =========================================
+     SECTION 02: ARCHITECTURAL NARRATIVE
+========================================== -->
+
+<section class="pd-narrative-section">
+
+    <div class="pd-narrative-container">
+
+        <!-- LEFT CONTENT -->
+
+        <div class="pd-narrative-content">
+
+            <span class="pd-narrative-label">
+                01 / ARCHITECTURAL NARRATIVE
+            </span>
+
+            <h2 class="pd-narrative-title"
+                id="projectNarrativeTitle">
+                Monolithic Calm Meets<br>
+                Tropical Precision
+            </h2>
+
+            <div class="pd-narrative-description"
+                 id="projectNarrativeDescription">
+
+                <p>
+                    Conceived as an inward-looking sanctuary within
+                    Coimbatore’s tranquil western corridor, Homeland
+                    Serenity dissolves the boundary between heavy
+                    structural mass and weightless tropical air.
+                    Two interlocking concrete volumes hover above
+                    a central reflecting court, shielding the private
+                    quarters from harsh afternoon glare.
+                </p>
+
+                <p>
+                    By utilizing long-span post-tensioned slabs,
+                    the primary living pavilion achieves an
+                    uninterrupted 14-meter column-free expanse.
+                    Deep cantilevered eaves cast crisp geometric
+                    shadows across the travertine plinth, naturally
+                    cooling the interior microclimate before air
+                    ever enters the glazing line.
+                </p>
+
+            </div>
+
+            <!-- PROJECT METRICS -->
+
+            <div class="pd-narrative-metrics">
+
+                <div class="pd-narrative-metric">
+
+                    <span class="pd-metric-value pd-metric-highlight"
+                          id="projectCantileverSpan">
+                        14.0m
+                    </span>
+
+                    <span class="pd-metric-label">
+                        Clear Cantilever Span
+                    </span>
+
+                </div>
+
+                <div class="pd-narrative-metric">
+
+                    <span class="pd-metric-value"
+                          id="projectCeilingHeight">
+                        4.2m
+                    </span>
+
+                    <span class="pd-metric-label">
+                        Pavilion Ceiling Height
+                    </span>
+
+                </div>
+
+                <div class="pd-narrative-metric">
+
+                    <span class="pd-metric-value"
+                          id="projectThermalDrop">
+                        -6.5°C
+                    </span>
+
+                    <span class="pd-metric-label">
+                        Passive Thermal Drop
+                    </span>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT STRUCTURAL CARD -->
+
+        <div class="pd-structural-card">
+
+            <!-- CARD HEADER -->
+
+            <div class="pd-structural-header">
+
+                <div>
+
+                    <span class="pd-structural-label">
+                        AXONOMETRIC ELEVATION // DWG-04
+                    </span>
+
+                    <h3 class="pd-structural-title"
+                        id="projectStructuralTitle">
+                        Structural Massing &amp; Solar Orientation
+                    </h3>
+
+                </div>
+
+                <img
+                    src="{% static 'images/compass-icon.png' %}"
+                    alt=""
+                    class="pd-structural-compass"
+                >
+
+            </div>
+
+
+            <!-- STRUCTURAL DIAGRAM -->
+
+            <div class="pd-structural-diagram">
+
+                <img
+                    src="{% static 'images/structural-massing.webp' %}"
+                    alt="Structural massing and solar orientation diagram"
+                    class="pd-structural-image"
+                    id="projectStructuralImage"
+                    loading="lazy"
+                >
+
+                <div class="pd-diagram-labels">
+
+                    <span id="projectStructuralAxis">
+                        NORTH-EAST AXIS: 18°
+                    </span>
+
+                    <span class="pd-diagram-highlight"
+                          id="projectCantileverZone">
+                        CANTILEVER ZONE B
+                    </span>
+
+                </div>
+
+            </div>
+
+
+            <!-- CARD FOOTER -->
+
+            <div class="pd-structural-footer">
+
+                <p id="projectStructuralDescription">
+                    Post-tensioned flat slab with upturned perimeter beams
+                </p>
+
+                <span id="projectStructuralScale">
+                    SCALE 1:200
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- =========================================
+     SECTION 03: MATERIALITY & ENGINEERING
+========================================== -->
+
+<section class="pd-material-section">
+
+    <div class="pd-material-container">
+
+        <!-- SECTION HEADER -->
+
+        <div class="pd-material-header">
+
+            <div class="pd-material-heading">
+
+                <span class="pd-material-label">
+                    02 / MATERIALITY &amp; ENGINEERING
+                </span>
+
+                <h2 class="pd-material-title"
+                    id="projectMaterialTitle">
+                    Tactile Permanence
+                </h2>
+
+            </div>
+
+            <p class="pd-material-intro"
+               id="projectMaterialIntro">
+                Every surface is selected to weather gracefully in
+                South India’s climate while delivering measurable
+                structural and thermal performance.
+            </p>
+
+        </div>
+
+
+        <!-- MATERIAL CARDS -->
+
+        <div class="pd-material-grid"
+             id="projectMaterialGrid">
+
+            <!-- CARD 01 -->
+
+            <article class="pd-material-card">
+
+                <div class="pd-material-card-header">
+
+                    <img
+                        src="{% static 'images/pillar-material.png' %}"
+                        alt=""
+                        class="pd-material-icon"
+                    >
+
+                    <span class="pd-material-number">
+                        01
+                    </span>
+
+                </div>
+
+                <h3 class="pd-material-card-title">
+                    Board-Formed<br>
+                    Concrete
+                </h3>
+
+                <p class="pd-material-card-description">
+                    Cast-in-situ architectural concrete
+                    imprinted with pine timber formwork,
+                    left raw and sealed with breathable
+                    matte silicate.
+                </p>
+
+            </article>
+
+
+            <!-- CARD 02 -->
+
+            <article class="pd-material-card">
+
+                <div class="pd-material-card-header">
+
+                    <img
+                        src="{% static 'images/material-teak.png' %}"
+                        alt=""
+                        class="pd-material-icon"
+                    >
+
+                    <span class="pd-material-number">
+                        02
+                    </span>
+
+                </div>
+
+                <h3 class="pd-material-card-title">
+                    Seasoned Burmese<br>
+                    Teak
+                </h3>
+
+                <p class="pd-material-card-description">
+                    Quarter-sawn reclaimed teak louvers,
+                    soffits, and custom joinery providing
+                    natural warmth against monolithic
+                    concrete planes.
+                </p>
+
+            </article>
+
+
+            <!-- CARD 03 -->
+
+            <article class="pd-material-card">
+
+                <div class="pd-material-card-header">
+
+                    <img
+                        src="{% static 'images/material-glazing.png' %}"
+                        alt=""
+                        class="pd-material-icon"
+                    >
+
+                    <span class="pd-material-number">
+                        03
+                    </span>
+
+                </div>
+
+                <h3 class="pd-material-card-title">
+                    Low-E Architectural<br>
+                    Glazing
+                </h3>
+
+                <p class="pd-material-card-description">
+                    Double-glazed, argon-filled
+                    floor-to-ceiling sliding systems
+                    blocking 72% of solar heat gain
+                    while preserving visual clarity.
+                </p>
+
+            </article>
+
+
+            <!-- CARD 04 -->
+
+            <article class="pd-material-card">
+
+                <div class="pd-material-card-header">
+
+                    <img
+                        src="{% static 'images/material-ventilation.png' %}"
+                        alt=""
+                        class="pd-material-icon"
+                    >
+
+                    <span class="pd-material-number">
+                        04
+                    </span>
+
+                </div>
+
+                <h3 class="pd-material-card-title">
+                    Passive Cross-<br>
+                    Ventilation
+                </h3>
+
+                <p class="pd-material-card-description">
+                    Aligned wind corridors, double-height
+                    stack-effect shafts, and evaporative
+                    courtyard water bodies for
+                    year-round comfort.
+                </p>
+
+            </article>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script
+    src="{% static 'js/project_details.js' %}"
+    defer>
+</script>
+
+{% endblock %}

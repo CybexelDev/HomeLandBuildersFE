@@ -6,5 +6,10 @@ urlpatterns = [
     path('about/',views.about,name='about'),
     path('contact/',views.contact,name='contact'),
     path('why_homeland/',views.why_homeland,name='why_homeland'),
-    path('projects/',views.projects,name='projects')
+    path('projects/',views.projects,name='projects'),
+    path(
+    "projects/<slug:slug>/",
+    views.project_details,
+    name="project_details"
+),
 ]

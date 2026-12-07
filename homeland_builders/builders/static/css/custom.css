@@ -13040,3 +13040,1252 @@ border: none;
         transition: none !important;
     }
 }
+
+/* ===========================================================================
+<------------------------------PROJECT_DETAILS---------------------------->
+=========================================================================== */
+
+/* =====================================================
+   PROJECT DETAILS PAGE
+===================================================== */
+
+.pd-hero {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-height: 840px;
+
+    display: flex;
+    align-items: flex-end;
+
+    overflow: hidden;
+
+    background: #071626;
+}
+
+.pd-hero[hidden],
+.pd-message[hidden] {
+    display: none;
+}
+
+
+/* =====================================================
+   HERO BACKGROUND IMAGE
+===================================================== */
+
+.pd-hero-image {
+    position: absolute;
+
+    top: -2.5%;
+    left: -2.2222%;
+
+    width: 104.4444%;
+    height: 105%;
+
+    max-width: none;
+
+    object-fit: cover;
+    object-position: center;
+
+    z-index: -2;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   HERO GRADIENT OVERLAY
+===================================================== */
+
+.pd-hero-overlay {
+    position: absolute;
+    inset: 0;
+
+    background: linear-gradient(
+        0deg,
+        #071626 0%,
+        rgba(7, 22, 38, 0.7) 50%,
+        rgba(10, 34, 57, 0.4) 100%
+    );
+
+    z-index: -1;
+
+    pointer-events: none;
+}
+
+
+/* =====================================================
+   HERO CONTAINER
+===================================================== */
+
+.pd-hero-container {
+    position: relative;
+
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+
+    padding: 180px 48px 56px;
+
+    box-sizing: border-box;
+}
+
+.pd-hero-content {
+    max-width: 896px;
+
+    margin-bottom: 40px;
+}
+
+
+/* =====================================================
+   CATEGORY BADGE
+===================================================== */
+
+.pd-hero-badge {
+    display: inline-flex;
+    align-items: center;
+
+    flex-wrap: wrap;
+
+    gap: 6px;
+
+    padding: 8px 12px;
+
+    margin-bottom: 16px;
+
+    border-radius: 9999px;
+
+    background: #0A223980;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.1px;
+
+    text-transform: uppercase;
+
+    color: #F3F4F6;
+}
+
+.pd-badge-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #E66000;
+}
+
+
+/* =====================================================
+   PROJECT TITLE
+===================================================== */
+
+.pd-hero-title {
+    max-width: 896px;
+
+    margin: 0 0 16px;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 64px;
+    font-weight: 600;
+    line-height: 68px;
+    letter-spacing: -1.92px;
+
+    text-transform: uppercase;
+
+    color: #F3F4F6;
+}
+
+
+/* =====================================================
+   PROJECT DESCRIPTION
+===================================================== */
+
+.pd-hero-description {
+    max-width: 638.61px;
+
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: -0.18px;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   PROJECT SPECIFICATIONS PANEL
+===================================================== */
+
+.pd-specifications {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+
+    align-items: start;
+
+    gap: 32px;
+
+    width: 100%;
+    min-height: 140px;
+
+    padding: 32px;
+
+    border-radius: 16px;
+
+    background: #0A2239BF;
+
+    backdrop-filter: blur(80px);
+    -webkit-backdrop-filter: blur(80px);
+
+    box-sizing: border-box;
+}
+
+.pd-spec-item {
+    min-width: 0;
+}
+
+
+/* SPECIFICATION LABEL */
+
+.pd-spec-label {
+    margin: 0 0 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+
+    color: #E66000;
+}
+
+
+/* SPECIFICATION VALUE */
+
+.pd-spec-value {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 22px;
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.44px;
+
+    color: #F3F4F6;
+
+    overflow-wrap: anywhere;
+}
+
+.pd-structure {
+    max-width: 220px;
+}
+
+
+/* PROJECT STATUS */
+
+.pd-status {
+    display: flex;
+    align-items: baseline;
+
+    gap: 8px;
+}
+
+.pd-status-dot {
+    width: 8px;
+    height: 8px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+
+    background: #E66000;
+}
+
+
+/* =====================================================
+   LOADING AND ERROR MESSAGE
+===================================================== */
+
+.pd-message {
+    min-height: 500px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    padding: 160px 24px 48px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+
+    text-align: center;
+
+    color: #9CB3C9;
+
+    background: #071626;
+}
+
+
+/* =====================================================
+   TABLET RESPONSIVE
+===================================================== */
+
+@media (max-width: 1023px) {
+
+    .pd-hero {
+        min-height: 760px;
+    }
+
+    .pd-hero-container {
+        padding: 150px 32px 40px;
+    }
+
+    .pd-hero-title {
+        font-size: 52px;
+        line-height: 58px;
+        letter-spacing: -1.56px;
+    }
+
+    .pd-specifications {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+
+        gap: 28px;
+        padding: 28px;
+    }
+
+    .pd-spec-value {
+        font-size: 20px;
+        line-height: 26px;
+    }
+}
+
+
+/* =====================================================
+   MOBILE RESPONSIVE
+===================================================== */
+
+@media (max-width: 767px) {
+
+    .pd-hero {
+        min-height: 740px;
+    }
+
+    .pd-hero-container {
+        padding: 140px 20px 32px;
+    }
+
+    .pd-hero-image {
+        object-position: 40% center;
+    }
+
+    .pd-hero-content {
+        margin-bottom: 28px;
+    }
+
+    .pd-hero-title {
+        font-size: 40px;
+        line-height: 44px;
+        letter-spacing: -1.2px;
+    }
+
+    .pd-hero-description {
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .pd-hero-badge {
+        font-size: 10px;
+        letter-spacing: 0.7px;
+    }
+
+    .pd-specifications {
+        gap: 24px 16px;
+
+        padding: 24px 20px;
+    }
+
+    .pd-spec-label {
+        font-size: 10px;
+        letter-spacing: 0.8px;
+    }
+
+    .pd-spec-value {
+        font-size: 17px;
+        line-height: 24px;
+    }
+}
+
+
+/* SMALL MOBILE */
+
+@media (max-width: 374px) {
+
+    .pd-hero-title {
+        font-size: 34px;
+        line-height: 40px;
+    }
+
+    .pd-specifications {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =====================================================
+   PROJECT DETAILS — ARCHITECTURAL NARRATIVE
+===================================================== */
+
+.pd-narrative-section {
+    width: 100%;
+    padding: 47px 0 96px;
+    background: #013064;
+}
+
+.pd-narrative-container {
+    width: 100%;
+    max-width: 1440px;
+    margin: 0 auto;
+    padding: 0 60px;
+
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 64px;
+    align-items: stretch;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   LEFT CONTENT
+===================================================== */
+
+.pd-narrative-content {
+    min-width: 0;
+    min-height: 620px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+}
+
+.pd-narrative-label {
+    display: block;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+    color: #E66000;
+}
+
+.pd-narrative-title {
+    margin: 0;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 52px;
+    letter-spacing: -1.44px;
+
+    color: #F3F4F6;
+}
+
+.pd-narrative-description {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+}
+
+.pd-narrative-description p {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 18px;
+    font-weight: 400;
+    line-height: 28px;
+    letter-spacing: -0.18px;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   PROJECT METRICS
+===================================================== */
+
+.pd-narrative-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 24px;
+
+    margin-top: auto;
+    padding-top: 16px;
+}
+
+.pd-narrative-metric {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.pd-metric-value {
+    font-family: "Inter", sans-serif;
+    font-size: 32px;
+    font-weight: 500;
+    line-height: 38px;
+    letter-spacing: -0.64px;
+
+    color: #F3F4F6;
+}
+
+.pd-metric-highlight {
+    color: #E66000;
+}
+
+.pd-metric-label {
+    font-family: "Inter", sans-serif;
+    font-size: 12px;
+    font-weight: 500;
+    line-height: 16px;
+    letter-spacing: 0.24px;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   RIGHT STRUCTURAL CARD
+===================================================== */
+
+.pd-structural-card {
+    width: 100%;
+    min-width: 0;
+    min-height: 620px;
+    padding: 32px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+
+    background: #0A2239CC;
+    backdrop-filter: blur(80px);
+    -webkit-backdrop-filter: blur(80px);
+
+    border-radius: 16px;
+    box-sizing: border-box;
+    overflow: hidden;
+
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =====================================================
+   STRUCTURAL CARD HEADER
+===================================================== */
+
+.pd-structural-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pd-structural-label {
+    display: block;
+    margin-bottom: 4px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+    color: #E66000;
+}
+
+.pd-structural-title {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #F3F4F6;
+}
+
+.pd-structural-compass {
+    display: block;
+    width: 11px;
+    height: 18px;
+
+    object-fit: contain;
+    flex-shrink: 0;
+}
+
+
+/* =====================================================
+   STRUCTURAL DIAGRAM
+===================================================== */
+
+.pd-structural-diagram {
+    position: relative;
+
+    width: 100%;
+    aspect-ratio: 564 / 423;
+    padding: 24px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 12px;
+    overflow: hidden;
+    box-sizing: border-box;
+
+    background:
+        linear-gradient(
+            0deg,
+            rgba(7, 22, 38, 0.9),
+            rgba(7, 22, 38, 0.9)
+        ),
+        linear-gradient(
+            180deg,
+            rgba(125, 185, 232, 0.06) 2.08%,
+            transparent 2.08%
+        ),
+        linear-gradient(
+            90deg,
+            rgba(125, 185, 232, 0.06) 2.08%,
+            transparent 2.08%
+        );
+
+    background-size:
+        100% 100%,
+        48px 48px,
+        48px 48px;
+
+}
+
+.pd-structural-image {
+    display: block;
+
+    width: 100%;
+    height: 100%;
+    max-width: 516px;
+
+    object-fit: contain;
+}
+
+
+/* =====================================================
+   DIAGRAM LABELS
+===================================================== */
+
+.pd-diagram-labels {
+    position: absolute;
+    bottom: 16px;
+    left: 16px;
+    right: 16px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    color: #9CB3C9;
+}
+
+.pd-diagram-highlight {
+    color: #E66000;
+    text-align: right;
+}
+
+
+/* =====================================================
+   STRUCTURAL CARD FOOTER
+===================================================== */
+
+.pd-structural-footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+}
+
+.pd-structural-footer p {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+
+.pd-structural-footer span {
+    flex-shrink: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    color: #9CB3C9;
+    white-space: nowrap;
+}
+
+
+/* =====================================================
+   RESPONSIVE — SMALL DESKTOP
+===================================================== */
+
+@media (max-width: 1279px) {
+
+    .pd-narrative-container {
+        padding: 0 40px;
+        gap: 40px;
+    }
+
+    .pd-narrative-title {
+        font-size: 42px;
+        line-height: 48px;
+    }
+
+    .pd-narrative-description p {
+        font-size: 16px;
+        line-height: 26px;
+    }
+
+    .pd-narrative-content,
+    .pd-structural-card {
+        min-height: auto;
+    }
+
+    .pd-structural-card {
+        padding: 24px;
+    }
+
+    .pd-metric-value {
+        font-size: 28px;
+        line-height: 34px;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 1023px) {
+
+    .pd-narrative-section {
+        padding: 48px 0 64px;
+    }
+
+    .pd-narrative-container {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 0 32px;
+        gap: 40px;
+    }
+
+    .pd-narrative-content {
+        gap: 24px;
+    }
+
+    .pd-narrative-metrics {
+        margin-top: 0;
+    }
+
+    .pd-structural-image {
+        max-width: none;
+    }
+}
+
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 639px) {
+
+    .pd-narrative-section {
+        padding: 36px 0 48px;
+    }
+
+    .pd-narrative-container {
+        padding: 0 20px;
+        gap: 32px;
+    }
+
+    .pd-narrative-title {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.96px;
+    }
+
+    .pd-narrative-title br {
+        display: none;
+    }
+
+    .pd-narrative-description {
+        gap: 20px;
+    }
+
+    .pd-narrative-description p {
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .pd-narrative-metrics {
+        gap: 12px;
+    }
+
+    .pd-metric-value {
+        font-size: 24px;
+        line-height: 30px;
+    }
+
+    .pd-metric-label {
+        font-size: 10px;
+        line-height: 15px;
+    }
+
+    .pd-structural-card {
+        padding: 16px;
+        gap: 20px;
+    }
+
+    .pd-structural-label {
+        font-size: 9px;
+        letter-spacing: 0.8px;
+    }
+
+    .pd-structural-title {
+        font-size: 16px;
+        line-height: 22px;
+    }
+
+    .pd-structural-diagram {
+        padding: 12px 12px 28px;
+    }
+
+    .pd-diagram-labels {
+        bottom: 10px;
+        left: 10px;
+        right: 10px;
+
+        font-size: 8px;
+        line-height: 12px;
+        letter-spacing: 0.5px;
+    }
+
+    .pd-structural-footer {
+        flex-wrap: wrap;
+        gap: 8px;
+    }
+
+    .pd-structural-footer p {
+        font-size: 11px;
+        line-height: 16px;
+    }
+
+    .pd-structural-footer span {
+        font-size: 9px;
+    }
+}
+
+/* =====================================================
+   PROJECT DETAILS — MATERIALITY & ENGINEERING
+===================================================== */
+
+.pd-material-section {
+    width: 100%;
+    min-height: 554px;
+
+    padding: 96px 0 84px;
+
+    background: #0A223966;
+    box-sizing: border-box;
+}
+
+.pd-material-container {
+    width: 100%;
+    max-width: 1440px;
+
+    margin: 0 auto;
+    padding: 0 60px;
+
+    box-sizing: border-box;
+}
+
+
+/* =====================================================
+   SECTION HEADER
+===================================================== */
+
+.pd-material-header {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+
+    gap: 48px;
+    margin-bottom: 56px;
+}
+
+.pd-material-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.pd-material-label {
+    display: block;
+
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    text-transform: uppercase;
+    color: #E66000;
+}
+
+.pd-material-title {
+    margin: 0;
+
+    font-family: "Outfit", sans-serif;
+    font-size: 48px;
+    font-weight: 500;
+    line-height: 52px;
+    letter-spacing: -1.44px;
+
+    color: #F3F4F6;
+}
+
+.pd-material-intro {
+    width: 100%;
+    max-width: 432.27px;
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 24px;
+    letter-spacing: -0.08px;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   MATERIAL CARDS GRID
+===================================================== */
+
+.pd-material-grid {
+    display: grid;
+
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 24px;
+
+    align-items: stretch;
+}
+
+
+/* =====================================================
+   MATERIAL CARD
+===================================================== */
+
+.pd-material-card {
+    position: relative;
+    isolation: isolate;
+
+    width: 100%;
+    min-width: 0;
+    min-height: 235px;
+
+    padding: 28px;
+
+    display: flex;
+    flex-direction: column;
+
+    background: #0A2239;
+
+    border-radius: 16px;
+
+    box-shadow:
+        0px 4px 6px -4px #0000001A,
+        0px 10px 15px -3px #0000001A;
+
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+/* Figma subtle white overlay */
+
+.pd-material-card::before {
+    content: "";
+
+    position: absolute;
+    inset: 0;
+
+    background: #FFFFFF01;
+
+    border-radius: inherit;
+
+    pointer-events: none;
+    z-index: -1;
+}
+
+
+/* =====================================================
+   CARD HEADER — ICON & NUMBER
+===================================================== */
+
+.pd-material-card-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 16px;
+    margin-bottom: 24px;
+}
+
+.pd-material-icon {
+    display: block;
+
+    width: 24px;
+    height: 20px;
+
+    object-fit: contain;
+    object-position: left center;
+
+    flex-shrink: 0;
+}
+
+.pd-material-number {
+    font-family: "Inter", sans-serif;
+    font-size: 11px;
+    font-weight: 600;
+    line-height: 14px;
+    letter-spacing: 1.32px;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   CARD TITLE
+===================================================== */
+
+.pd-material-card-title {
+    margin: 0 0 8px;
+
+    font-family: "Inter", sans-serif;
+    font-size: 20px;
+    font-weight: 500;
+    line-height: 28px;
+    letter-spacing: -0.3px;
+
+    color: #F3F4F6;
+}
+
+
+/* =====================================================
+   CARD DESCRIPTION
+===================================================== */
+
+.pd-material-card-description {
+    margin: 0;
+
+    font-family: "Inter", sans-serif;
+    font-size: 13px;
+    font-weight: 400;
+    line-height: 18px;
+    letter-spacing: 0.13px;
+
+    color: #9CB3C9;
+}
+
+
+/* =====================================================
+   RESPONSIVE — SMALL DESKTOP
+===================================================== */
+
+@media (max-width: 1279px) {
+
+    .pd-material-section {
+        min-height: auto;
+        padding: 80px 0;
+    }
+
+    .pd-material-container {
+        padding: 0 40px;
+    }
+
+    .pd-material-header {
+        gap: 32px;
+        margin-bottom: 48px;
+    }
+
+    .pd-material-title {
+        font-size: 42px;
+        line-height: 48px;
+    }
+
+    .pd-material-grid {
+        gap: 20px;
+    }
+
+    .pd-material-card {
+        padding: 24px;
+    }
+
+    .pd-material-card-title {
+        font-size: 18px;
+        line-height: 26px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE — TABLET
+===================================================== */
+
+@media (max-width: 1023px) {
+
+    .pd-material-section {
+        padding: 64px 0;
+    }
+
+    .pd-material-container {
+        padding: 0 32px;
+    }
+
+    .pd-material-header {
+        align-items: flex-start;
+        flex-direction: column;
+
+        gap: 20px;
+        margin-bottom: 36px;
+    }
+
+    .pd-material-intro {
+        max-width: 600px;
+    }
+
+    .pd-material-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+    }
+
+    .pd-material-card {
+        min-height: 235px;
+        padding: 28px;
+    }
+
+    .pd-material-card-title {
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+}
+
+
+/* =====================================================
+   RESPONSIVE — MOBILE
+===================================================== */
+
+@media (max-width: 639px) {
+
+    .pd-material-section {
+        padding: 48px 0;
+    }
+
+    .pd-material-container {
+        padding: 0 20px;
+    }
+
+    .pd-material-header {
+        gap: 16px;
+        margin-bottom: 32px;
+    }
+
+    .pd-material-heading {
+        gap: 12px;
+    }
+
+    .pd-material-label {
+        font-size: 10px;
+        letter-spacing: 1px;
+    }
+
+    .pd-material-title {
+        font-size: 32px;
+        line-height: 38px;
+        letter-spacing: -0.96px;
+    }
+
+    .pd-material-intro {
+        font-size: 15px;
+        line-height: 24px;
+    }
+
+    .pd-material-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .pd-material-card {
+        min-height: auto;
+        padding: 24px;
+    }
+
+    .pd-material-card-header {
+        margin-bottom: 20px;
+    }
+
+    .pd-material-card-title {
+        font-size: 20px;
+        line-height: 28px;
+    }
+
+    .pd-material-card-title br {
+        display: none;
+    }
+
+    .pd-material-card-description {
+        font-size: 13px;
+        line-height: 20px;
+    }
+
+}
+

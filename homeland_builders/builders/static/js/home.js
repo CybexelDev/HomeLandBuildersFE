@@ -439,3 +439,113 @@ document.addEventListener("DOMContentLoaded", () => {
     }
   });
 });
+
+// =============================================
+// PROJECT CATEGORY STATISTICS API
+// =============================================
+
+document.addEventListener("DOMContentLoaded", async () => {
+  const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
+
+  const cards = document.querySelectorAll(".home-showcase-card[data-category]");
+
+  if (!cards.length) return;
+
+  try {
+    const endpoint = `${API_BASE_URL}/api/project-category-statistics/`;
+
+    console.log("Project Statistics API:", endpoint);
+
+    const response = await fetch(endpoint, {
+      method: "GET",
+
+      headers: {
+        Accept: "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`HTTP Error: ${response.status}`);
+    }
+
+    const result = await response.json();
+
+    console.log("Project Statistics Response:", result);
+
+    if (!Array.isArray(result.category_statistics)) {
+      throw new Error("Invalid category statistics response.");
+    }
+
+    // =====================================
+    // UPDATE CATEGORY CARDS
+    // =====================================
+
+    cards.forEach((card, index) => {
+      const categoryName = card.dataset.category;
+
+      const category = result.category_statistics.find(
+        (item) => item.category_name === categoryName,
+      );
+
+      const label = card.querySelector(".showcase-card-label");
+
+      const description = card.querySelector(".showcase-card-description");
+
+      if (!category) {
+        if (description) {
+          description.textContent = "Statistics unavailable";
+        }
+
+        return;
+      }
+
+      // UPDATE SUBCATEGORY LABEL
+
+      if (label && category.most_used_subcategory) {
+        const number = String(index + 1).padStart(2, "0");
+
+        label.textContent = `${number} ${category.most_used_subcategory}`;
+      }
+
+      // UPDATE PROJECT COUNT
+
+      if (description) {
+        switch (categoryName) {
+          case "Urban Sanctuaries":
+            description.textContent = `${category.completed_projects} Completed`;
+
+            break;
+
+          case "Bespoke Estates":
+            description.textContent = `${category.total_projects} ${
+              category.total_projects === 1 ? "Bespoke Home" : "Bespoke Homes"
+            }`;
+
+            break;
+
+          case "Active Developments":
+            description.textContent = `${category.ongoing_projects} In Progress`;
+
+            break;
+
+          default:
+            description.textContent = `${category.total_projects} Projects`;
+        }
+      }
+    });
+
+    console.log("Project Category Statistics loaded successfully");
+
+    console.log("Overall Statistics:", result.overall_statistics);
+  } catch (error) {
+    console.error("Project Statistics Error:", error);
+
+    cards.forEach((card) => {
+      const description = card.querySelector(".showcase-card-description");
+
+      if (description) {
+        description.textContent = "Statistics unavailable";
+      }
+    });
+  }
+});

@@ -42,13 +42,32 @@ async function apiRequest(endpoint) {
 // ==========================================
 // GET ALL PROJECTS
 // ==========================================
+// ==========================================
+// GET ALL PROJECTS / FILTERED PROJECTS
+// ==========================================
 
-async function getProjects() {
+async function getProjects(category = "") {
 
-    const result = await apiRequest("/api/projects/");
+    let endpoint = "/api/projects/";
 
-    if (result.status !== true ||
-        !Array.isArray(result.data)) {
+    if (category && category !== "all") {
+
+        const params = new URLSearchParams({
+            selected_category: category
+        });
+
+        endpoint += `?${params.toString()}`;
+
+    }
+
+    console.log("Projects API:", `${API_BASE_URL}${endpoint}`);
+
+    const result = await apiRequest(endpoint);
+
+    if (
+        result.status !== true ||
+        !Array.isArray(result.data)
+    ) {
 
         throw new Error("Invalid projects response");
 
@@ -57,7 +76,6 @@ async function getProjects() {
     return result.data;
 
 }
-
 
 // ==========================================
 // TEST PROJECTS API
@@ -77,16 +95,35 @@ async function testAPIConnection() {
 
     } catch (error) {
 
-        console.error("API Connection Failed:", error);
+    if (requestId !== latestProjectsRequest) return;
+
+    console.error("Unable to load projects:", error);
+
+    grid.textContent =
+        "Unable to load projects. Please try again.";
+
+    count.textContent = "00 PROJECTS";
+
+} finally {
+
+    if (requestId === latestProjectsRequest) {
+
+        grid.removeAttribute("aria-busy");
 
     }
+
+}
 }
 
 // ==========================================
 // RENDER DYNAMIC PROJECT CARDS
 // ==========================================
 
-async function loadCuratedProjects() {
+let latestProjectsRequest = 0;
+
+async function loadCuratedProjects(category = "") {
+
+    const requestId = ++latestProjectsRequest;
 
     const grid = document.getElementById(
         "curatedProjectsGrid"
@@ -100,7 +137,16 @@ async function loadCuratedProjects() {
 
     try {
 
-        const projects = await getProjects();
+        grid.innerHTML =
+    '<p class="projects-loading">Loading projects...</p>';
+
+grid.setAttribute("aria-busy", "true");
+
+count.textContent = "— PROJECTS";
+
+const projects = await getProjects(category);
+
+if (requestId !== latestProjectsRequest) return;
 
         grid.replaceChildren();
 
@@ -250,10 +296,12 @@ async function loadCuratedProjects() {
 
             arrow.addEventListener("click", () => {
 
-                console.log("Selected Project ID:", project.id);
+    if (!project.id) return;
 
-            });
+    window.location.href =
+        `/projects/${encodeURIComponent(project.id)}/`;
 
+});
             grid.appendChild(card);
 
         });
@@ -273,22 +321,6 @@ async function loadCuratedProjects() {
 }
 
 
-// ==========================================
-// INITIALIZE PROJECTS PAGE
-// ==========================================
-
-if (document.readyState === "loading") {
-
-    document.addEventListener(
-        "DOMContentLoaded",
-        loadCuratedProjects
-    );
-
-} else {
-
-    loadCuratedProjects();
-
-}
 // ==========================================
 // GET FEATURED PROJECTS
 // ==========================================
@@ -576,106 +608,209 @@ if (document.readyState === "loading") {
     loadFeaturedProject();
 
 }
+
 // ==========================================
-// PROJECT CATEGORY FILTERING
+// GET PROJECT CATEGORIES
 // ==========================================
 
-function initializeProjectFilters() {
+async function getProjectCategories() {
 
-    const buttons = document.querySelectorAll(
-        ".projects-filter-btn"
+    const endpoint = "/api/project-categories/";
+
+    console.log(
+        "Project Categories API:",
+        `${API_BASE_URL}${endpoint}`
+    );
+
+    const result = await apiRequest(endpoint);
+
+    if (
+        result.status !== true ||
+        !Array.isArray(result.data)
+    ) {
+
+        throw new Error("Invalid project categories response");
+
+    }
+
+    return result.data;
+
+}
+
+
+// ==========================================
+// DYNAMIC CATEGORY FILTERS
+// ==========================================
+
+async function initializeProjectFilters() {
+
+    const container = document.getElementById(
+        "projectCategoryFilters"
+    );
+
+    const message = document.getElementById(
+        "projectCategoryMessage"
     );
 
     const grid = document.getElementById(
         "curatedProjectsGrid"
     );
 
-    const count = document.getElementById(
-        "curatedProjectCount"
+    if (!container || !grid) return;
+
+    const allButton = container.querySelector(
+        '[data-filter="all"]'
     );
 
-    if (!buttons.length || !grid || !count) return;
+    if (!allButton) return;
 
-    const categoryMap = {
-        all: "",
-        urban: "Urban Sanctuaries",
-        bespoke: "Bespoke Estates",
-        ongoing: "Active Developments"
-    };
 
-    function filterProjects(selectedFilter) {
+    // ======================================
+    // CATEGORY CLICK EVENT
+    // ======================================
 
-        const selectedCategory =
-            categoryMap[selectedFilter] || "";
+    container.addEventListener("click", event => {
 
-        const cards = grid.querySelectorAll(
-            ".curated-project-card"
+        const button = event.target.closest(
+            ".projects-filter-btn"
         );
 
-        let visibleCount = 0;
+        if (!button || !container.contains(button)) return;
 
-        cards.forEach(card => {
+        container.querySelectorAll(
+            ".projects-filter-btn"
+        ).forEach(item => {
 
-            const category = card.dataset.category || "";
+            item.classList.remove("active");
 
-            const isVisible =
-                selectedFilter === "all" ||
-                category.trim().toLowerCase() ===
-                selectedCategory.toLowerCase();
-
-            card.style.display = isVisible ? "" : "none";
-
-            if (isVisible) {
-                visibleCount++;
-            }
+            item.setAttribute("aria-pressed", "false");
 
         });
 
-        count.textContent =
-            `${String(visibleCount).padStart(2, "0")} PROJECTS`;
+        button.classList.add("active");
 
-        console.log("Selected Filter:", selectedFilter);
-        console.log("Visible Projects:", visibleCount);
+        button.setAttribute("aria-pressed", "true");
+
+        const category = button.dataset.filter;
+
+        console.log("Selected Category:", category);
+
+        loadCuratedProjects(
+            category === "all" ? "" : category
+        );
+
+    });
+
+
+    // ======================================
+    // LOAD CATEGORY BUTTONS
+    // ======================================
+
+    try {
+
+        const categories = await getProjectCategories();
+
+        container.replaceChildren(allButton);
+
+        categories.forEach(category => {
+
+            if (!category.name) return;
+
+            const button = document.createElement("button");
+
+            button.type = "button";
+
+            button.className = "projects-filter-btn";
+
+            button.dataset.filter = category.name;
+
+            button.textContent = category.name;
+
+            button.setAttribute("aria-pressed", "false");
+
+            container.appendChild(button);
+
+        });
+
+        if (message) {
+
+            message.hidden = true;
+
+        }
+
+        console.log(
+            "Project Categories loaded successfully"
+        );
+
+        console.log(
+            "Total Categories:",
+            categories.length
+        );
+
+    } catch (error) {
+
+        console.error(
+            "Unable to load project categories:",
+            error
+        );
+
+        if (message) {
+
+            message.textContent =
+                "Unable to load project categories.";
+
+            message.hidden = false;
+
+        }
 
     }
 
-    buttons.forEach(button => {
 
-        button.addEventListener("click", function () {
+    // ======================================
+    // INITIAL PROJECT LOAD
+    // ======================================
 
-            buttons.forEach(item => {
+    const requestedCategory = new URLSearchParams(
+        window.location.search
+    ).get("selected_category");
 
-                item.classList.remove("active");
+    const selectedButton = Array.from(
+        container.querySelectorAll(".projects-filter-btn")
+    ).find(button => {
 
-                item.setAttribute("aria-pressed", "false");
-
-            });
-
-            this.classList.add("active");
-
-            this.setAttribute("aria-pressed", "true");
-
-            filterProjects(this.dataset.filter);
-
-        });
+        return button.dataset.filter === requestedCategory;
 
     });
 
-    // Apply selected filter when API cards finish loading
-    const observer = new MutationObserver(() => {
+    if (selectedButton) {
 
-        const activeButton = document.querySelector(
-            ".projects-filter-btn.active"
-        );
+        selectedButton.click();
 
-        filterProjects(activeButton?.dataset.filter || "all");
+    } else {
 
-    });
+        allButton.click();
 
-    observer.observe(grid, { childList: true });
+    }
 
 }
 
+
+// ==========================================
+// INITIALIZE PROJECTS PAGE
+// ==========================================
+
+if (document.readyState === "loading") {
+
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeProjectFilters
+    );
+
+} else {
+
+    initializeProjectFilters();
+
+}
 
 // ==========================================
 // INITIALIZE CATEGORY FILTERS

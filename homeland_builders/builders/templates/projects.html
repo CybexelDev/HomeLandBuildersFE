@@ -33,44 +33,31 @@ Builders{% endblock %} {% block content %}
     </div>
 
     <!-- PROJECT CATEGORY FILTERS -->
+<!-- PROJECT CATEGORY FILTERS -->
 
-    <div class="projects-filter-list" aria-label="Project categories">
-      <button
+<div
+    class="projects-filter-list"
+    id="projectCategoryFilters"
+    aria-label="Project categories"
+>
+    <button
         type="button"
         class="projects-filter-btn active"
         data-filter="all"
         aria-pressed="true"
-      >
+    >
         All Works
-      </button>
+    </button>
+</div>
 
-      <button
-        type="button"
-        class="projects-filter-btn"
-        data-filter="urban"
-        aria-pressed="false"
-      >
-        Urban Sanctuaries
-      </button>
+<p
+    id="projectCategoryMessage"
+    role="status"
+    aria-live="polite"
+    hidden
+></p>
 
-      <button
-        type="button"
-        class="projects-filter-btn"
-        data-filter="bespoke"
-        aria-pressed="false"
-      >
-        Bespoke Estates
-      </button>
-
-      <button
-        type="button"
-        class="projects-filter-btn"
-        data-filter="ongoing"
-        aria-pressed="false"
-      >
-        Ongoing Developments
-      </button>
-    </div>
+   
   </div>
 </section>
 <!-- =====================================================

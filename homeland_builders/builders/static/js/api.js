@@ -56,33 +56,6 @@ async function getProjects(category = "") {
   return result.data;
 }
 
-// ==========================================
-// TEST PROJECTS API
-// ==========================================
-
-async function testAPIConnection() {
-  try {
-    const projects = await getProjects();
-
-    console.log("API Connected Successfully");
-
-    console.log("Total Projects:", projects.length);
-
-    console.log("Projects:", projects);
-  } catch (error) {
-    if (requestId !== latestProjectsRequest) return;
-
-    console.error("Unable to load projects:", error);
-
-    grid.textContent = "Unable to load projects. Please try again.";
-
-    count.textContent = "00 PROJECTS";
-  } finally {
-    if (requestId === latestProjectsRequest) {
-      grid.removeAttribute("aria-busy");
-    }
-  }
-}
 
 // ==========================================
 // RENDER DYNAMIC PROJECT CARDS
@@ -235,13 +208,24 @@ async function loadCuratedProjects(category = "") {
     });
 
     console.log("Project cards loaded successfully");
-  } catch (error) {
-    console.error("Unable to load projects:", error);
+    } catch (error) {
 
-    grid.textContent = "Unable to load projects. Please try again.";
+        if (requestId !== latestProjectsRequest) return;
 
-    count.textContent = "00 PROJECTS";
-  }
+        console.error("Unable to load projects:", error);
+
+        grid.textContent =
+            "Unable to load projects. Please try again.";
+
+        count.textContent = "00 PROJECTS";
+
+    } finally {
+
+        if (requestId === latestProjectsRequest) {
+            grid.removeAttribute("aria-busy");
+        }
+
+    }
 }
 
 // ==========================================
@@ -583,17 +567,10 @@ async function initializeProjectFilters() {
 // ==========================================
 
 if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeProjectFilters);
+    document.addEventListener(
+        "DOMContentLoaded",
+        initializeProjectFilters
+    );
 } else {
-  initializeProjectFilters();
-}
-
-// ==========================================
-// INITIALIZE CATEGORY FILTERS
-// ==========================================
-
-if (document.readyState === "loading") {
-  document.addEventListener("DOMContentLoaded", initializeProjectFilters);
-} else {
-  initializeProjectFilters();
+    initializeProjectFilters();
 }

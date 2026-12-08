@@ -15147,3 +15147,55 @@ a.contact-info-row:hover {
     overflow-wrap: anywhere;
   }
 }
+/* =========================================
+   PROJECTS PAGE - RESPONSIVE SAFETY
+========================================= */
+
+.projects-filter-btn {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.featured-project-title,
+.featured-project-description,
+.featured-spec-value,
+.featured-project-category > span,
+.curated-project-title,
+.curated-project-label,
+.curated-location-badge,
+.curated-status-badge {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.curated-location-badge,
+.curated-status-badge {
+  max-width: 100%;
+  white-space: normal;
+}
+
+.project-consultation-button {
+  max-width: 100%;
+}
+
+@media (max-width: 767px) {
+  .projects-filter-btn {
+    min-height: 44px;
+  }
+
+  .curated-section-header {
+    flex-wrap: wrap;
+  }
+
+  .curated-project-arrow {
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .featured-project-specifications {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

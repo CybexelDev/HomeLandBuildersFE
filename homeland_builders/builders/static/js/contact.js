@@ -310,7 +310,13 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
+
+      if (!result || typeof result !== "object") {
+        throw new Error(
+          "Unable to process the server response. Please try again.",
+        );
+      }
 
       if (!response.ok) {
         console.error(

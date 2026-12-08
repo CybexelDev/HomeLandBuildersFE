@@ -15282,3 +15282,78 @@ a.contact-info-row:hover {
 .pd-narrative-container:has(> .pd-structural-card[hidden]) {
   grid-template-columns: minmax(0, 1fr);
 }
+/* =====================================================
+   CONTACT PAGE - FINAL RESPONSIVE FIXES
+===================================================== */
+
+.contact-studios,
+.contact-inquiry-form,
+.contact-form-group,
+.contact-network-content,
+.contact-network-item {
+  min-width: 0;
+}
+
+.contact-project-option {
+  max-width: 100%;
+}
+
+.contact-project-option span {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  box-sizing: border-box;
+}
+
+.contact-correspondence-email,
+.contact-coordinates,
+.contact-network-description,
+.contact-network-value,
+#contactProjectMessage,
+#contactBudgetMessage {
+  overflow-wrap: anywhere;
+}
+
+.contact-submit-btn {
+  max-width: 100%;
+  white-space: normal;
+  box-sizing: border-box;
+}
+
+.contact-submit-btn span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.contact-send-icon {
+  flex-shrink: 0;
+}
+
+#contactProjectMessage[hidden],
+#contactBudgetMessage[hidden],
+#contactFormMessage[hidden] {
+  display: none;
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+  .contact-project-option span {
+    min-height: 44px;
+  }
+
+  .contact-submit-btn {
+    width: 100%;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact-form-card {
+    padding: 16px;
+  }
+
+  .contact-submit-btn {
+    font-size: 14px;
+    padding: 14px 12px;
+  }
+}

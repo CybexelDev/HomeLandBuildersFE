@@ -1,7 +1,7 @@
 {% extends 'base.html' %} {% load static %} {% block title %}Project Details |
 Homeland Builders{% endblock %} {% block content %}
 
-<main
+<div
   id="projectDetails"
   data-project-id="{{ project_id }}"
   data-static-root="{% static 'images/' %}"
@@ -91,7 +91,7 @@ Homeland Builders{% endblock %} {% block content %}
   <div id="pdMessage" class="pd-message" role="status" aria-live="polite">
     Loading project details...
   </div>
-</main>
+</div>
 
 <!-- =========================================
      SECTION 02: ARCHITECTURAL NARRATIVE

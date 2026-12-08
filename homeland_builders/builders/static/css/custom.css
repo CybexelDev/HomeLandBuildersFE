@@ -15199,3 +15199,86 @@ a.contact-info-row:hover {
     grid-template-columns: minmax(0, 1fr);
   }
 }
+/* =====================================================
+   PROJECT DETAILS - FINAL RESPONSIVE PROTECTION
+===================================================== */
+
+.pd-hero-title,
+.pd-hero-description,
+.pd-spec-value,
+.pd-narrative-title,
+.pd-narrative-description,
+.pd-metric-value,
+.pd-metric-label,
+.pd-structural-title,
+.pd-material-card-title,
+.pd-material-card-description,
+.pd-gallery-caption,
+.pd-next-title,
+.pd-next-description {
+  overflow-wrap: anywhere;
+  min-width: 0;
+}
+
+.pd-hero-badge {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.pd-narrative-metric,
+.pd-structural-header > div,
+.pd-next-content {
+  min-width: 0;
+}
+
+.pd-diagram-labels {
+  flex-wrap: wrap;
+  overflow-wrap: anywhere;
+}
+
+.pd-structural-compass,
+.pd-next-arrow {
+  flex-shrink: 0;
+}
+
+/* HIDE SECTIONS UNTIL DATA IS AVAILABLE */
+
+#pdHero[hidden],
+#pdMessage[hidden],
+#pdNarrativeSection[hidden],
+#pdMaterialSection[hidden],
+#pdGallerySection[hidden],
+#pdNextSection[hidden] {
+  display: none;
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .pd-narrative-metrics {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .pd-next-card {
+    gap: 12px;
+  }
+}
+/* =========================================
+   PROJECT DETAILS - DYNAMIC VISIBILITY
+========================================= */
+
+.pd-narrative-content[hidden],
+.pd-narrative-metrics[hidden],
+.pd-structural-card[hidden],
+.pd-structural-image[hidden],
+.pd-material-grid[hidden] {
+  display: none;
+}
+
+/* ADJUST LAYOUT WHEN ONE COLUMN IS EMPTY */
+
+.pd-narrative-container:has(> .pd-narrative-content[hidden]),
+.pd-narrative-container:has(> .pd-structural-card[hidden]) {
+  grid-template-columns: minmax(0, 1fr);
+}

@@ -101,7 +101,10 @@ document.addEventListener("DOMContentLoaded", async () => {
       const element = document.getElementById(id);
 
       if (element) {
-        element.textContent = value || "—";
+        element.textContent =
+          value === null || value === undefined || value === ""
+            ? "—"
+            : String(value);
       }
     };
 
@@ -244,7 +247,7 @@ document.addEventListener("DOMContentLoaded", async () => {
           value.classList.add("pd-metric-highlight");
         }
 
-        value.textContent = feature.value || "—";
+        value.textContent = feature.value ?? "—";
 
         const label = document.createElement("span");
 
@@ -715,7 +718,6 @@ document.addEventListener("DOMContentLoaded", async () => {
       console.error("Next Development Error:", error);
     }
   }
-
   // =========================================
   // INITIALIZE PAGE
   // =========================================
@@ -723,45 +725,55 @@ document.addEventListener("DOMContentLoaded", async () => {
   try {
     const project = await getProjectDetails(projectId);
 
-    // SECTION 01 — HERO
-
+    // HERO
     renderProject(project);
 
-    // SECTION 02 — ARCHITECTURAL NARRATIVE
-
+    // ARCHITECTURAL NARRATIVE
     renderArchitecturalNarrative(project);
 
     // STRUCTURAL DIAGRAM
-
     renderStructuralDiagram(project);
-    // SECTION 03 — MATERIALITY & ENGINEERING
 
-    renderMaterialityEngineering(project);
-
-    // SECTION 04 — SPATIAL GALLERY
-
-    renderSpatialGallery(project);
-    // SECTION 05 — NEXT DEVELOPMENT
-
-    await renderNextDevelopment(projectId);
+    // DISPLAY NARRATIVE SECTION
 
     const narrativeSection = document.getElementById("pdNarrativeSection");
 
     if (narrativeSection) {
-      const hasNarrative = project.structural_narrative?.length > 0;
+      const hasNarrative = Boolean(project.structural_narrative?.[0]);
 
-      const hasStructuralImage = project.structural_images?.length > 0;
+      const hasStructuralImage = Boolean(project.structural_images?.[0]);
 
       narrativeSection.hidden = !(hasNarrative || hasStructuralImage);
     }
 
+    // MATERIALITY & ENGINEERING
+    renderMaterialityEngineering(project);
+
+    // SPATIAL GALLERY
+    renderSpatialGallery(project);
+
+    // NEXT DEVELOPMENT
+    await renderNextDevelopment(projectId);
+
     console.log("Project Details loaded successfully");
   } catch (error) {
-    hero.hidden = true;
+    [
+      "pdHero",
+      "pdNarrativeSection",
+      "pdMaterialSection",
+      "pdGallerySection",
+      "pdNextSection",
+    ].forEach((id) => {
+      const section = document.getElementById(id);
+
+      if (section) {
+        section.hidden = true;
+      }
+    });
 
     message.hidden = false;
 
-    message.textContent = error.message || "Something went wrong.";
+    message.textContent = error.message || "Unable to load project details.";
 
     console.error("Project Details Error:", error);
   }

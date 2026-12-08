@@ -14697,3 +14697,106 @@ a.contact-info-row:hover {
     }
 
 }
+/* =========================================
+   FOOTER - FINAL RESPONSIVE FIXES
+========================================= */
+
+.hl-footer-grid,
+.hl-footer-columns,
+.hl-footer-brand,
+.hl-footer-review,
+.hl-footer-actions,
+.hl-footer-socials,
+.hl-footer-legal > * {
+    min-width: 0;
+}
+
+.hl-footer-links a,
+.hl-footer-heading,
+.hl-footer-studio,
+.hl-footer-archive,
+.hl-footer-legal-links a {
+    overflow-wrap: anywhere;
+}
+
+.hl-footer-right-bottom {
+    flex-wrap: wrap;
+}
+
+.hl-footer-primary-button,
+.hl-footer-download-button {
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+    overflow-wrap: anywhere;
+}
+
+.hl-footer-email-box input {
+    min-width: 0;
+}
+
+.homeland-footer .hl-footer-newsletter-message {
+    margin-top: 12px;
+}
+
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+
+    .hl-footer-email-box {
+        height: 52px;
+    }
+
+    .hl-footer-email-box input {
+        font-size: 16px;
+        padding: 0 10px;
+    }
+
+    .hl-footer-email-button {
+        width: 44px;
+        height: 44px;
+    }
+
+    .hl-footer-actions {
+        width: 100%;
+    }
+
+    .hl-footer-socials,
+    .hl-footer-legal-links {
+        max-width: 100%;
+        flex-wrap: wrap;
+    }
+
+}
+
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+
+    .hl-footer-left,
+    .hl-footer-right {
+        padding: 20px;
+    }
+
+    .hl-footer-legal {
+        padding: 16px;
+    }
+
+    .hl-footer-primary-button,
+    .hl-footer-download-button {
+        padding: 12px 10px;
+    }
+
+}
+/* CATEGORY IMAGE */
+
+.showcase-card-image[hidden] {
+    display: none;
+}
+
+.showcase-card-image {
+    object-fit: cover;
+    flex-shrink: 0;
+}

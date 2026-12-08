@@ -482,6 +482,9 @@ document.addEventListener("DOMContentLoaded", async () => {
 
     cards.forEach((card, index) => {
       const categoryName = card.dataset.category;
+      card.href = `/projects/?${new URLSearchParams({
+    selected_category: categoryName
+}).toString()}`;
 
       const category = result.category_statistics.find(
         (item) => item.category_name === categoryName,
@@ -490,6 +493,9 @@ document.addEventListener("DOMContentLoaded", async () => {
       const label = card.querySelector(".showcase-card-label");
 
       const description = card.querySelector(".showcase-card-description");
+      const image = card.querySelector(
+          ".showcase-card-image"
+      );
 
       if (!category) {
         if (description) {
@@ -498,6 +504,43 @@ document.addEventListener("DOMContentLoaded", async () => {
 
         return;
       }
+
+      // =====================================
+// UPDATE CATEGORY IMAGE
+// =====================================
+
+if (image) {
+
+    image.alt = category.category_name || "Project category";
+
+    image.onload = () => {
+        image.hidden = false;
+    };
+
+    image.onerror = () => {
+        image.hidden = true;
+
+        console.warn(
+            "Category image unavailable:",
+            category.category_name
+        );
+    };
+
+    if (
+        typeof category.category_image === "string" &&
+        category.category_image.trim()
+    ) {
+
+        image.src = category.category_image.trim();
+
+    } else {
+
+        image.removeAttribute("src");
+        image.hidden = true;
+
+    }
+
+}
 
       // UPDATE SUBCATEGORY LABEL
 

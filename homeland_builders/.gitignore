@@ -5,3 +5,22 @@ __pycache__/
 .env
 db.sqlite3
 node_modules/
+# Virtual environment
+venv/
+.venv/
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Database
+db.sqlite3
+
+# Environment variables
+.env
+
+# Collected static files
+staticfiles/
+
+# Node modules
+node_modules/

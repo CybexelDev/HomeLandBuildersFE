@@ -14659,3 +14659,41 @@ a.contact-info-row:hover {
     animation: none;
   }
 }
+/* =========================================
+   HEADER - FINAL RESPONSIVE FIXES
+========================================= */
+
+.header-mobile-menu summary {
+    flex-shrink: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.header-mobile-dropdown {
+    max-height: calc(100vh - 120px);
+    max-height: calc(100dvh - 120px);
+
+    overflow-y: auto;
+    overscroll-behavior: contain;
+
+    -webkit-backdrop-filter: blur(24px);
+}
+
+.header-mobile-menu:not([open])
+.header-mobile-dropdown {
+    display: none;
+}
+
+.header-mobile-dropdown a {
+    flex-shrink: 0;
+    overflow-wrap: anywhere;
+}
+
+@media (max-width: 480px) {
+
+    .header-mobile-menu summary {
+        width: 44px;
+        height: 44px;
+    }
+
+}

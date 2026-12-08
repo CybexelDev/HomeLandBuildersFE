@@ -113,3 +113,88 @@
     </details>
   </nav>
 </header>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+
+    const menu = document.querySelector(
+        ".header-mobile-menu"
+    );
+
+    if (!menu) return;
+
+    const summary = menu.querySelector("summary");
+
+
+    // Close menu when clicking outside
+
+    document.addEventListener("click", event => {
+
+        if (menu.open && !menu.contains(event.target)) {
+
+            menu.open = false;
+
+        }
+
+    });
+
+
+    // Close menu using Escape key
+
+    document.addEventListener("keydown", event => {
+
+        if (event.key === "Escape" && menu.open) {
+
+            menu.open = false;
+
+            summary?.focus();
+
+        }
+
+    });
+
+
+    // Close menu after selecting a link
+
+    menu.querySelectorAll("a").forEach(link => {
+
+        link.addEventListener("click", () => {
+
+            menu.open = false;
+
+        });
+
+    });
+
+
+    // Close mobile menu when switching to desktop
+
+    const desktopScreen = window.matchMedia(
+        "(min-width: 1024px)"
+    );
+
+    desktopScreen.addEventListener("change", event => {
+
+        if (event.matches) {
+
+            menu.open = false;
+
+        }
+
+    });
+
+
+    // Update menu accessibility label
+
+    menu.addEventListener("toggle", () => {
+
+        summary?.setAttribute(
+            "aria-label",
+            menu.open
+                ? "Close navigation menu"
+                : "Open navigation menu"
+        );
+
+    });
+
+});
+</script>

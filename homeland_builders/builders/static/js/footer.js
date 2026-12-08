@@ -81,11 +81,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const result = await response.json().catch(() => null);
 
-if (!result || typeof result !== "object") {
-    throw new Error(
-        "Unable to connect to the server. Please try again."
-    );
-}
+      if (!result || typeof result !== "object") {
+        throw new Error("Unable to connect to the server. Please try again.");
+      }
 
       console.log("Newsletter Response Status:", response.status);
 

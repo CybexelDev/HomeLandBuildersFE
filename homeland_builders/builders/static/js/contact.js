@@ -1,545 +1,362 @@
 document.addEventListener("DOMContentLoaded", async () => {
+  const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
 
-    const API_BASE_URL =
-        "https://homelandbuildersfe.onrender.com";
+  const form = document.getElementById("contactInquiryForm");
 
-    const form = document.getElementById(
-        "contactInquiryForm"
-    );
+  const projectOptions = document.getElementById("contactProjectOptions");
 
-    const projectOptions = document.getElementById(
-        "contactProjectOptions"
-    );
+  const projectMessage = document.getElementById("contactProjectMessage");
 
-    const projectMessage = document.getElementById(
-        "contactProjectMessage"
-    );
+  const budgetSelect = document.getElementById("budget");
 
-    const budgetSelect = document.getElementById(
-        "budget"
-    );
+  const budgetMessage = document.getElementById("contactBudgetMessage");
 
-    const budgetMessage = document.getElementById(
-        "contactBudgetMessage"
-    );
+  if (
+    !form ||
+    !projectOptions ||
+    !projectMessage ||
+    !budgetSelect ||
+    !budgetMessage
+  )
+    return;
 
-    if (
-        !form ||
-        !projectOptions ||
-        !projectMessage ||
-        !budgetSelect ||
-        !budgetMessage
-    ) return;
+  const submitButton = form.querySelector('button[type="submit"]');
 
-    const submitButton = form.querySelector(
-        'button[type="submit"]'
-    );
+  submitButton.disabled = true;
 
-    submitButton.disabled = true;
+  // =========================================
+  // COMMON GET API FUNCTION
+  // =========================================
 
-
-
-    // =========================================
-    // COMMON GET API FUNCTION
-    // =========================================
-
-async function getAPIData(path) {
-
+  async function getAPIData(path) {
     const endpoint = `${API_BASE_URL}${path}`;
 
     console.log("Contact API:", endpoint);
 
     const response = await fetch(endpoint, {
+      method: "GET",
 
-        method: "GET",
-
-        headers: {
-            "Accept": "application/json"
-        }
-
+      headers: {
+        Accept: "application/json",
+      },
     });
 
     if (!response.ok) {
-
-        throw new Error(
-            `HTTP Error: ${response.status}`
-        );
-
+      throw new Error(`HTTP Error: ${response.status}`);
     }
 
     const result = await response.json();
 
     console.log("Contact API Response:", result);
 
-    if (
-        result.status !== true ||
-        !Array.isArray(result.data)
-    ) {
-
-        throw new Error(
-            result.message || "Unable to load data."
-        );
-
+    if (result.status !== true || !Array.isArray(result.data)) {
+      throw new Error(result.message || "Unable to load data.");
     }
 
     return result.data;
+  }
 
-}
+  // =========================================
+  // PROJECT TYPES API
+  // =========================================
 
+  async function loadProjectTypes() {
+    try {
+      const projectTypes = await getAPIData("/api/contact/project-types/");
 
-    // =========================================
-    // PROJECT TYPES API
-    // =========================================
+      projectOptions.replaceChildren();
 
-    async function loadProjectTypes() {
+      const validTypes = projectTypes.filter(
+        (type) => type?.id != null && type?.name,
+      );
 
-        try {
+      if (!validTypes.length) {
+        throw new Error("No project types available.");
+      }
 
-            const projectTypes = await getAPIData(
-                "/api/contact/project-types/"
-            );
+      validTypes.forEach((projectType, index) => {
+        const label = document.createElement("label");
 
-            projectOptions.replaceChildren();
+        label.className = "contact-project-option";
 
-            const validTypes = projectTypes.filter(
-                type => type?.id != null && type?.name
-            );
+        const input = document.createElement("input");
 
-            if (!validTypes.length) {
+        input.type = "radio";
 
-                throw new Error(
-                    "No project types available."
-                );
+        input.name = "project_type";
 
-            }
+        input.value = projectType.id;
 
-            validTypes.forEach((projectType, index) => {
+        input.required = true;
 
-                const label = document.createElement(
-                    "label"
-                );
+        input.checked = index === 0;
 
-                label.className =
-                    "contact-project-option";
+        input.defaultChecked = index === 0;
 
+        const span = document.createElement("span");
 
-                const input = document.createElement(
-                    "input"
-                );
+        span.textContent = projectType.name;
 
-                input.type = "radio";
+        label.append(input, span);
 
-                input.name = "project_type";
+        projectOptions.appendChild(label);
+      });
 
-                input.value = projectType.id;
+      projectMessage.hidden = true;
 
-                input.required = true;
+      console.log("Contact Project Types loaded successfully");
 
-                input.checked = index === 0;
+      console.log("Total Project Types:", validTypes.length);
 
-                input.defaultChecked = index === 0;
+      return true;
+    } catch (error) {
+      projectMessage.hidden = false;
 
+      projectMessage.textContent =
+        error.message || "Unable to load project types.";
 
-                const span = document.createElement(
-                    "span"
-                );
+      console.error("Contact Project Types Error:", error);
 
-                span.textContent = projectType.name;
-
-
-                label.append(input, span);
-
-                projectOptions.appendChild(label);
-
-            });
-
-            projectMessage.hidden = true;
-
-            console.log(
-                "Contact Project Types loaded successfully"
-            );
-
-            console.log(
-                "Total Project Types:",
-                validTypes.length
-            );
-
-            return true;
-
-        } catch (error) {
-
-            projectMessage.hidden = false;
-
-            projectMessage.textContent =
-                error.message ||
-                "Unable to load project types.";
-
-            console.error(
-                "Contact Project Types Error:",
-                error
-            );
-
-            return false;
-
-        }
-
+      return false;
     }
+  }
 
+  // =========================================
+  // BUDGET CHOICES API
+  // =========================================
 
-    // =========================================
-    // BUDGET CHOICES API
-    // =========================================
+  async function loadBudgetChoices() {
+    try {
+      const budgetChoices = await getAPIData("/api/contact/budget-choices/");
 
-    async function loadBudgetChoices() {
+      budgetSelect.replaceChildren();
 
-        try {
+      const validChoices = budgetChoices.filter(
+        (choice) => choice?.value && choice?.label,
+      );
 
-            const budgetChoices = await getAPIData(
-                "/api/contact/budget-choices/"
-            );
+      if (!validChoices.length) {
+        throw new Error("No budget choices available.");
+      }
 
-            budgetSelect.replaceChildren();
+      // DEFAULT PLACEHOLDER
 
-            const validChoices = budgetChoices.filter(
-                choice => choice?.value && choice?.label
-            );
+      const placeholder = document.createElement("option");
 
-            if (!validChoices.length) {
+      placeholder.value = "";
 
-                throw new Error(
-                    "No budget choices available."
-                );
+      placeholder.textContent = "Select Estimated Budget";
 
-            }
+      placeholder.disabled = true;
 
+      placeholder.selected = true;
 
-            // DEFAULT PLACEHOLDER
+      placeholder.defaultSelected = true;
 
-            const placeholder = document.createElement(
-                "option"
-            );
+      budgetSelect.appendChild(placeholder);
 
-            placeholder.value = "";
+      // DYNAMIC BUDGET OPTIONS
 
-            placeholder.textContent =
-                "Select Estimated Budget";
+      validChoices.forEach((choice) => {
+        const option = document.createElement("option");
 
-            placeholder.disabled = true;
+        option.value = choice.value;
 
-            placeholder.selected = true;
+        option.textContent = choice.label;
 
-            placeholder.defaultSelected = true;
+        budgetSelect.appendChild(option);
+      });
 
-            budgetSelect.appendChild(placeholder);
+      budgetSelect.disabled = false;
 
+      budgetMessage.hidden = true;
 
-            // DYNAMIC BUDGET OPTIONS
+      console.log("Contact Budget Choices loaded successfully");
 
-            validChoices.forEach(choice => {
+      console.log("Total Budget Choices:", validChoices.length);
 
-                const option = document.createElement(
-                    "option"
-                );
+      return true;
+    } catch (error) {
+      budgetSelect.disabled = true;
 
-                option.value = choice.value;
+      budgetSelect.replaceChildren(new Option("Budget ranges unavailable", ""));
 
-                option.textContent = choice.label;
+      budgetMessage.hidden = false;
 
-                budgetSelect.appendChild(option);
+      budgetMessage.textContent =
+        error.message || "Unable to load budget choices.";
 
-            });
+      console.error("Contact Budget Choices Error:", error);
 
-            budgetSelect.disabled = false;
-
-            budgetMessage.hidden = true;
-
-            console.log(
-                "Contact Budget Choices loaded successfully"
-            );
-
-            console.log(
-                "Total Budget Choices:",
-                validChoices.length
-            );
-
-            return true;
-
-        } catch (error) {
-
-            budgetSelect.disabled = true;
-
-            budgetSelect.replaceChildren(
-                new Option("Budget ranges unavailable", "")
-            );
-
-            budgetMessage.hidden = false;
-
-            budgetMessage.textContent =
-                error.message ||
-                "Unable to load budget choices.";
-
-            console.error(
-                "Contact Budget Choices Error:",
-                error
-            );
-
-            return false;
-
-        }
-
+      return false;
     }
+  }
 
+  // =========================================
+  // INITIALIZE CONTACT PAGE
+  // =========================================
 
-    // =========================================
-    // INITIALIZE CONTACT PAGE
-    // =========================================
+  const [projectTypesLoaded, budgetChoicesLoaded] = await Promise.all([
+    loadProjectTypes(),
 
-    const [projectTypesLoaded, budgetChoicesLoaded] =
-        await Promise.all([
+    loadBudgetChoices(),
+  ]);
 
-            loadProjectTypes(),
-
-            loadBudgetChoices()
-
-        ]);
-
-if (projectTypesLoaded && budgetChoicesLoaded) {
-
+  if (projectTypesLoaded && budgetChoicesLoaded) {
     submitButton.disabled = false;
 
-    console.log(
-        "Contact Form Options loaded successfully"
-    );
-
-}
-
+    console.log("Contact Form Options loaded successfully");
+  }
 });
 // =============================================
 // CONTACT FORM - POST API INTEGRATION
 // =============================================
 
 document.addEventListener("DOMContentLoaded", () => {
+  const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
 
-    const API_BASE_URL =
-        "https://homelandbuildersfe.onrender.com";
+  const form = document.getElementById("contactInquiryForm");
 
-    const form = document.getElementById(
-        "contactInquiryForm"
-    );
+  const message = document.getElementById("contactFormMessage");
 
-    const message = document.getElementById(
-        "contactFormMessage"
-    );
+  if (!form || !message) return;
 
-    if (!form || !message) return;
+  const submitButton = form.querySelector('button[type="submit"]');
 
-    const submitButton = form.querySelector(
-        'button[type="submit"]'
-    );
+  const buttonText = submitButton.querySelector("span");
 
-    const buttonText = submitButton.querySelector("span");
+  const originalText = buttonText.textContent;
 
-    const originalText = buttonText.textContent;
+  // =========================================
+  // SUCCESS / ERROR MESSAGE
+  // =========================================
 
+  function showMessage(text, type) {
+    message.textContent = text;
 
-    // =========================================
-    // SUCCESS / ERROR MESSAGE
-    // =========================================
+    message.className = `contact-form-message ${type}`;
 
-    function showMessage(text, type) {
+    message.hidden = false;
+  }
 
-        message.textContent = text;
+  // =========================================
+  // CONTACT FORM SUBMISSION
+  // =========================================
 
-        message.className =
-            `contact-form-message ${type}`;
+  form.addEventListener("submit", async (event) => {
+    event.preventDefault();
 
-        message.hidden = false;
+    if (submitButton.disabled) return;
 
+    message.hidden = true;
+
+    const formData = new FormData(form);
+
+    // PREPARE API PAYLOAD
+
+    const payload = {
+      full_name: String(formData.get("full_name") || "").trim(),
+
+      email: String(formData.get("email") || "").trim(),
+
+      project_type: Number(formData.get("project_type")),
+
+      project_location: String(formData.get("project_location") || "").trim(),
+
+      estimated_budget: String(formData.get("estimated_budget") || ""),
+
+      project_brief: String(formData.get("project_brief") || "").trim(),
+    };
+
+    // =====================================
+    // VALIDATION
+    // =====================================
+
+    if (
+      !payload.full_name ||
+      !payload.email ||
+      !Number.isInteger(payload.project_type) ||
+      payload.project_type <= 0 ||
+      !payload.project_location ||
+      !payload.estimated_budget ||
+      !payload.project_brief
+    ) {
+      showMessage("Please complete all required fields.", "error");
+
+      return;
     }
 
+    // =====================================
+    // LOADING STATE
+    // =====================================
 
-    // =========================================
-    // CONTACT FORM SUBMISSION
-    // =========================================
+    submitButton.disabled = true;
 
-    form.addEventListener("submit", async (event) => {
+    buttonText.textContent = "Submitting...";
 
-        event.preventDefault();
+    try {
+      const endpoint = `${API_BASE_URL}/api/contact/create/`;
 
-        if (submitButton.disabled) return;
+      console.log("Contact Submission API:", endpoint);
 
-        message.hidden = true;
-
-        const formData = new FormData(form);
-
-
-        // PREPARE API PAYLOAD
-
-        const payload = {
-
-            full_name: String(
-                formData.get("full_name") || ""
-            ).trim(),
-
-            email: String(
-                formData.get("email") || ""
-            ).trim(),
-
-            project_type: Number(
-                formData.get("project_type")
-            ),
-
-            project_location: String(
-                formData.get("project_location") || ""
-            ).trim(),
-
-            estimated_budget: String(
-                formData.get("estimated_budget") || ""
-            ),
-
-            project_brief: String(
-                formData.get("project_brief") || ""
-            ).trim()
-
-        };
-
-
-        // =====================================
-        // VALIDATION
-        // =====================================
-
-        if (
-            !payload.full_name ||
-            !payload.email ||
-            !Number.isInteger(payload.project_type) ||
-            payload.project_type <= 0 ||
-            !payload.project_location ||
-            !payload.estimated_budget ||
-            !payload.project_brief
-        ) {
-
-            showMessage(
-                "Please complete all required fields.",
-                "error"
-            );
-
-            return;
-
-        }
-
-
-        // =====================================
-        // LOADING STATE
-        // =====================================
-
-        submitButton.disabled = true;
-
-        buttonText.textContent = "Submitting...";
-
-
-try {
-
-    const endpoint =
-        `${API_BASE_URL}/api/contact/create/`;
-
-    console.log(
-        "Contact Submission API:",
-        endpoint
-    );
-
-
-
-    const response = await fetch(endpoint, {
-
+      const response = await fetch(endpoint, {
         method: "POST",
 
         headers: {
-            "Accept": "application/json",
-            "Content-Type": "application/json"
+          Accept: "application/json",
+          "Content-Type": "application/json",
         },
 
-        body: JSON.stringify(payload)
+        body: JSON.stringify(payload),
+      });
 
-    });
+      const result = await response.json();
 
-    const result = await response.json();
-
-
-    if (!response.ok) {
+      if (!response.ok) {
         console.error(
-            "Backend Validation Errors:",
-            JSON.stringify(result, null, 2)
+          "Backend Validation Errors:",
+          JSON.stringify(result, null, 2),
         );
+      }
+
+      console.log("Contact Response Status:", response.status);
+
+      // HANDLE API ERROR
+
+      if (!response.ok || result.status !== true) {
+        throw new Error(
+          typeof result.message === "string"
+            ? result.message
+            : "Unable to submit contact enquiry.",
+        );
+      }
+
+      // =================================
+      // SUCCESS
+      // =================================
+
+      showMessage(
+        result.message ||
+          "Your contact enquiry has been submitted successfully.",
+
+        "success",
+      );
+
+      form.reset();
+
+      console.log("Contact enquiry submitted successfully");
+    } catch (error) {
+      showMessage(
+        error.message || "Something went wrong. Please try again.",
+
+        "error",
+      );
+
+      console.error("Contact Submission Error:", error);
+    } finally {
+      submitButton.disabled = false;
+
+      buttonText.textContent = originalText;
     }
-
-    console.log(
-        "Contact Response Status:",
-        response.status
-    );
-
-
-            // HANDLE API ERROR
-
-            if (!response.ok || result.status !== true) {
-
-                throw new Error(
-
-                    typeof result.message === "string"
-
-                        ? result.message
-
-                        : "Unable to submit contact enquiry."
-
-                );
-
-            }
-
-
-            // =================================
-            // SUCCESS
-            // =================================
-
-            showMessage(
-
-                result.message ||
-                "Your contact enquiry has been submitted successfully.",
-
-                "success"
-
-            );
-
-            form.reset();
-
-            console.log(
-                "Contact enquiry submitted successfully"
-            );
-
-
-        } catch (error) {
-
-            showMessage(
-
-                error.message ||
-                "Something went wrong. Please try again.",
-
-                "error"
-
-            );
-
-            console.error(
-                "Contact Submission Error:",
-                error
-            );
-
-
-        } finally {
-
-            submitButton.disabled = false;
-
-            buttonText.textContent = originalText;
-
-        }
-
-    });
-
+  });
 });

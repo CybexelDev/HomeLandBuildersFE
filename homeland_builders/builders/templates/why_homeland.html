@@ -1,359 +1,241 @@
-{% extends 'base.html' %}
-{% load static %}
-
-{% block title %}Why Homeland | Homeland Builders{% endblock %}
-
-{% block content %}
+{% extends 'base.html' %} {% load static %} {% block title %}Why Homeland |
+Homeland Builders{% endblock %} {% block content %}
 
 <!-- =========================================
      01. WHY HOMELAND HERO SECTION
 ========================================== -->
 
 <section class="why-hero-section" id="why-overview">
+  <div class="why-hero-container">
+    <!-- LEFT CONTENT -->
 
-    <div class="why-hero-container">
+    <div class="why-hero-content">
+      <!-- SECTION LABEL -->
 
-        <!-- LEFT CONTENT -->
+      <div class="why-hero-eyebrow">
+        <span class="why-hero-dot"></span>
 
-        <div class="why-hero-content">
+        <span>04 / WHY HOMELAND</span>
+      </div>
 
-            <!-- SECTION LABEL -->
+      <!-- MAIN HEADING -->
 
-            <div class="why-hero-eyebrow">
+      <h1 class="why-hero-title">
+        Engineered for<br class="why-desktop-break" />
 
-                <span class="why-hero-dot"></span>
+        Permanence.
+        <span>
+          Built Without<br class="why-desktop-break" />
+          Compromise.
+        </span>
+      </h1>
 
-                <span>04 / WHY HOMELAND</span>
+      <!-- DESCRIPTION -->
 
-            </div>
+      <p class="why-hero-description">
+        Homeland Builders unifies architectural vision, structural engineering,
+        and master-grade execution under a single accountable roof. Every
+        residence is calibrated to millimeter tolerances, governed by
+        transparent open-book economics, and constructed to endure for
+        generations.
+      </p>
 
+      <!-- ACTION BUTTONS -->
 
-            <!-- MAIN HEADING -->
+      <div class="why-hero-actions">
+        <a href="#why-pillars" class="why-hero-primary-btn">
+          Explore Our 4 Pillars
 
-            <h1 class="why-hero-title">
+          <svg
+            class="why-pillars-icon"
+            viewBox="0 0 24 24"
+            fill="currentColor"
+            aria-hidden="true"
+          >
+            <circle cx="12" cy="2.5" r="1.5" />
 
-                Engineered for<br class="why-desktop-break">
+            <circle cx="12" cy="8" r="3" />
 
-                Permanence.
-                <span>
-                    Built Without<br class="why-desktop-break">
-                    Compromise.
-                </span>
-
-            </h1>
-
-
-            <!-- DESCRIPTION -->
-
-            <p class="why-hero-description">
-
-                Homeland Builders unifies architectural vision,
-                structural engineering, and master-grade execution
-                under a single accountable roof. Every residence is
-                calibrated to millimeter tolerances, governed by
-                transparent open-book economics, and constructed
-                to endure for generations.
-
-            </p>
-
-
-            <!-- ACTION BUTTONS -->
-
-            <div class="why-hero-actions">
-
-                <a href="#why-pillars"
-                   class="why-hero-primary-btn">
-
-                    Explore Our 4 Pillars
-
-                   <svg
-    class="why-pillars-icon"
-    viewBox="0 0 24 24"
-    fill="currentColor"
-    aria-hidden="true"
->
-    <circle cx="12" cy="2.5" r="1.5"/>
-
-    <circle cx="12" cy="8" r="3"/>
-
-    <path d="M3.5 6H6.5
+            <path
+              d="M3.5 6H6.5
              A5.5 5.5 0 0 0 17.5 6
              H20.5
              Q22.5 6 21.5 8
              L13.5 22
              Q12 24 10.5 22
              L2.5 8
-             Q1.5 6 3.5 6Z"/>
-</svg>
+             Q1.5 6 3.5 6Z"
+            />
+          </svg>
+        </a>
 
-                </a>
-
-                <a href="#why-delivery"
-                   class="why-hero-secondary-btn">
-
-                    Delivery Workflow
-
-                </a>
-
-            </div>
-
-        </div>
-
-
-        <!-- RIGHT TECHNICAL BLUEPRINT CARD -->
-
-        <div class="why-hero-blueprint-card">
-
-            <!-- CARD HEADER -->
-
-            <div class="why-blueprint-header">
-
-                <span class="why-blueprint-label">
-
-                    Structural Calibration
-
-                </span>
-
-                <span class="why-blueprint-standard">
-
-                    ISO-9001 // BIM-5D
-
-                </span>
-
-            </div>
-
-
-            <!-- ARCHITECTURAL IMAGE -->
-
-            <div class="why-blueprint-visual">
-
-                <img
-                    src="{% static 'images/structural-blueprint.webp' %}"
-                    alt="Architectural structural elevation blueprint"
-                    width="325"
-                    height="160"
-                >
-
-            </div>
-
-
-            <!-- CARD FOOTER -->
-
-            <div class="why-blueprint-footer">
-
-                <div class="why-blueprint-stat">
-
-                    <span class="why-blueprint-stat-label">
-
-                        Laser-Scanned
-
-                    </span>
-
-                    <span class="why-blueprint-stat-value">
-
-                        ±0.5mm
-
-                    </span>
-
-                </div>
-
-
-                <div class="why-blueprint-stat why-blueprint-warranty">
-
-                    <span class="why-blueprint-stat-label">
-
-                        Warranty
-
-                    </span>
-
-                    <span class="why-blueprint-stat-value">
-
-                        50 YRS
-
-                    </span>
-
-                </div>
-
-            </div>
-
-        </div>
-
+        <a href="#why-delivery" class="why-hero-secondary-btn">
+          Delivery Workflow
+        </a>
+      </div>
     </div>
 
+    <!-- RIGHT TECHNICAL BLUEPRINT CARD -->
+
+    <div class="why-hero-blueprint-card">
+      <!-- CARD HEADER -->
+
+      <div class="why-blueprint-header">
+        <span class="why-blueprint-label"> Structural Calibration </span>
+
+        <span class="why-blueprint-standard"> ISO-9001 // BIM-5D </span>
+      </div>
+
+      <!-- ARCHITECTURAL IMAGE -->
+
+      <div class="why-blueprint-visual">
+        <img
+          src="{% static 'images/structural-blueprint.webp' %}"
+          alt="Architectural structural elevation blueprint"
+          width="325"
+          height="160"
+        />
+      </div>
+
+      <!-- CARD FOOTER -->
+
+      <div class="why-blueprint-footer">
+        <div class="why-blueprint-stat">
+          <span class="why-blueprint-stat-label"> Laser-Scanned </span>
+
+          <span class="why-blueprint-stat-value"> ±0.5mm </span>
+        </div>
+
+        <div class="why-blueprint-stat why-blueprint-warranty">
+          <span class="why-blueprint-stat-label"> Warranty </span>
+
+          <span class="why-blueprint-stat-value"> 50 YRS </span>
+        </div>
+      </div>
+    </div>
+  </div>
 </section>
 <!-- =====================================================
      02. THE 4 PILLARS OF DISTINCTION
 ====================================================== -->
 
 <section class="why-pillars-section" id="why-pillars">
+  <div class="why-pillars-container">
+    <!-- SECTION HEADER -->
 
-    <div class="why-pillars-container">
+    <div class="why-pillars-header">
+      <div class="why-pillars-heading">
+        <span class="why-pillars-eyebrow"> CORE DIFFERENTIATION </span>
 
-        <!-- SECTION HEADER -->
+        <h2 class="why-pillars-title">The 4 Pillars of Distinction</h2>
+      </div>
 
-        <div class="why-pillars-header">
-
-            <div class="why-pillars-heading">
-
-                <span class="why-pillars-eyebrow">
-                    CORE DIFFERENTIATION
-                </span>
-
-                <h2 class="why-pillars-title">
-                    The 4 Pillars of Distinction
-                </h2>
-
-            </div>
-
-            <p class="why-pillars-description">
-                Every project is governed by four non-negotiable
-                engineering and financial standards.
-            </p>
-
-        </div>
-
-
-        <!-- PILLARS GRID -->
-
-        <div class="why-pillars-grid">
-
-
-            <!-- 01 / PRECISION -->
-
-            <article class="why-pillar-card">
-
-                <span class="why-pillar-accent"></span>
-
-                <div class="why-pillar-card-header">
-
-                    <span class="why-pillar-label">
-                        01 / PRECISION
-                    </span>
-
-                    <img
-                        src="{% static 'images/precision.png' %}"
-                        alt=""
-                        class="why-pillar-icon"
-                    >
-
-                </div>
-
-                <h3 class="why-pillar-title">
-                    ±0.5mm Structural Tolerance
-                </h3>
-
-                <p class="why-pillar-description">
-                    We deploy robotic total-station surveying and 3D LiDAR
-                    point-cloud verification at every structural pour and
-                    steel erection milestone, eliminating cumulative site drift.
-                </p>
-
-            </article>
-
-
-            <!-- 02 / TRANSPARENCY -->
-
-            <article class="why-pillar-card">
-
-                <span class="why-pillar-accent"></span>
-
-                <div class="why-pillar-card-header">
-
-                    <span class="why-pillar-label">
-                        02 / TRANSPARENCY
-                    </span>
-
-                    <img
-                        src="{% static 'images/transparency.png' %}"
-                        alt=""
-                        class="why-pillar-icon"
-                    >
-
-                </div>
-
-                <h3 class="why-pillar-title">
-                    Open-Book Governance
-                </h3>
-
-                <p class="why-pillar-description">
-                    Full financial clarity from day one. Clients receive
-                    real-time access to trade tenders, material procurement
-                    invoices, and live cost-to-complete dashboards with
-                    zero hidden markups.
-                </p>
-
-            </article>
-
-
-            <!-- 03 / OWNERSHIP -->
-
-            <article class="why-pillar-card">
-
-                <span class="why-pillar-accent"></span>
-
-                <div class="why-pillar-card-header">
-
-                    <span class="why-pillar-label">
-                        03 / OWNERSHIP
-                    </span>
-
-                    <img
-                        src="{% static 'images/ownership.webp' %}"
-                        alt=""
-                        class="why-pillar-icon"
-                    >
-
-                </div>
-
-                <h3 class="why-pillar-title">
-                    Single-Point Accountability
-                </h3>
-
-                <p class="why-pillar-description">
-                    No finger-pointing between architects, engineers,
-                    and contractors. One dedicated Principal Director
-                    leads your project from feasibility through key handover.
-                </p>
-
-            </article>
-
-
-            <!-- 04 / LONGEVITY -->
-
-            <article class="why-pillar-card">
-
-                <span class="why-pillar-accent"></span>
-
-                <div class="why-pillar-card-header">
-
-                    <span class="why-pillar-label">
-                        04 / LONGEVITY
-                    </span>
-
-                    <img
-                        src="{% static 'images/longevity.webp' %}"
-                        alt=""
-                        class="why-pillar-icon"
-                    >
-
-                </div>
-
-                <h3 class="why-pillar-title">
-                    Generational Materiality
-                </h3>
-
-                <p class="why-pillar-description">
-                    We specify marine-grade 316L stainless fasteners,
-                    architectural board-formed concrete, and triple-glazed
-                    low-E curtain walls engineered to age with dignity.
-                </p>
-
-            </article>
-
-        </div>
-
+      <p class="why-pillars-description">
+        Every project is governed by four non-negotiable engineering and
+        financial standards.
+      </p>
     </div>
 
+    <!-- PILLARS GRID -->
+
+    <div class="why-pillars-grid">
+      <!-- 01 / PRECISION -->
+
+      <article class="why-pillar-card">
+        <span class="why-pillar-accent"></span>
+
+        <div class="why-pillar-card-header">
+          <span class="why-pillar-label"> 01 / PRECISION </span>
+
+          <img
+            src="{% static 'images/precision.png' %}"
+            alt=""
+            class="why-pillar-icon"
+          />
+        </div>
+
+        <h3 class="why-pillar-title">±0.5mm Structural Tolerance</h3>
+
+        <p class="why-pillar-description">
+          We deploy robotic total-station surveying and 3D LiDAR point-cloud
+          verification at every structural pour and steel erection milestone,
+          eliminating cumulative site drift.
+        </p>
+      </article>
+
+      <!-- 02 / TRANSPARENCY -->
+
+      <article class="why-pillar-card">
+        <span class="why-pillar-accent"></span>
+
+        <div class="why-pillar-card-header">
+          <span class="why-pillar-label"> 02 / TRANSPARENCY </span>
+
+          <img
+            src="{% static 'images/transparency.png' %}"
+            alt=""
+            class="why-pillar-icon"
+          />
+        </div>
+
+        <h3 class="why-pillar-title">Open-Book Governance</h3>
+
+        <p class="why-pillar-description">
+          Full financial clarity from day one. Clients receive real-time access
+          to trade tenders, material procurement invoices, and live
+          cost-to-complete dashboards with zero hidden markups.
+        </p>
+      </article>
+
+      <!-- 03 / OWNERSHIP -->
+
+      <article class="why-pillar-card">
+        <span class="why-pillar-accent"></span>
+
+        <div class="why-pillar-card-header">
+          <span class="why-pillar-label"> 03 / OWNERSHIP </span>
+
+          <img
+            src="{% static 'images/ownership.webp' %}"
+            alt=""
+            class="why-pillar-icon"
+          />
+        </div>
+
+        <h3 class="why-pillar-title">Single-Point Accountability</h3>
+
+        <p class="why-pillar-description">
+          No finger-pointing between architects, engineers, and contractors. One
+          dedicated Principal Director leads your project from feasibility
+          through key handover.
+        </p>
+      </article>
+
+      <!-- 04 / LONGEVITY -->
+
+      <article class="why-pillar-card">
+        <span class="why-pillar-accent"></span>
+
+        <div class="why-pillar-card-header">
+          <span class="why-pillar-label"> 04 / LONGEVITY </span>
+
+          <img
+            src="{% static 'images/longevity.webp' %}"
+            alt=""
+            class="why-pillar-icon"
+          />
+        </div>
+
+        <h3 class="why-pillar-title">Generational Materiality</h3>
+
+        <p class="why-pillar-description">
+          We specify marine-grade 316L stainless fasteners, architectural
+          board-formed concrete, and triple-glazed low-E curtain walls
+          engineered to age with dignity.
+        </p>
+      </article>
+    </div>
+  </div>
 </section>
 
 <!-- =====================================================
@@ -361,340 +243,232 @@
 ====================================================== -->
 
 <section class="why-delivery-section" id="why-delivery">
+  <div class="why-delivery-container">
+    <!-- SECTION HEADER -->
 
-    <div class="why-delivery-container">
+    <div class="why-delivery-header">
+      <span class="why-delivery-eyebrow"> METHODOLOGY </span>
 
-        <!-- SECTION HEADER -->
-
-        <div class="why-delivery-header">
-
-            <span class="why-delivery-eyebrow">
-                METHODOLOGY
-            </span>
-
-            <h2 class="why-delivery-title">
-                Integrated Delivery Process
-            </h2>
-
-        </div>
-
-
-        <!-- DELIVERY PROCESS GRID -->
-
-        <div class="why-delivery-grid">
-
-
-            <!-- 01. SITE & FEASIBILITY -->
-
-            <article class="why-delivery-card">
-
-                <div class="why-delivery-card-header">
-
-                    <span class="why-delivery-number">
-                        01
-                    </span>
-
-                    <img
-                        src="{% static 'images/delivery-site.png' %}"
-                        alt=""
-                        class="why-delivery-icon"
-                    >
-
-                </div>
-
-
-                <div class="why-delivery-card-content">
-
-                    <h3 class="why-delivery-card-title">
-                        Site &amp; Feasibility
-                    </h3>
-
-                    <p class="why-delivery-card-description">
-                        Geotechnical core sampling, solar-path modeling,
-                        zoning envelope analysis, and baseline budget
-                        engineering.
-                    </p>
-
-                </div>
-
-
-                <div class="why-delivery-duration">
-
-                    <span>WEEKS 01–04</span>
-
-                    <svg
-                        class="why-delivery-arrow"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M1 6H11M6 1L11 6L6 11"
-                            stroke="currentColor"
-                            stroke-width="1.2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
-
-                </div>
-
-            </article>
-
-
-            <!-- 02. ARCHITECTURAL & STRUCTURAL ENGINEERING -->
-
-            <article class="why-delivery-card">
-
-                <div class="why-delivery-card-header">
-
-                    <span class="why-delivery-number">
-                        02
-                    </span>
-
-                    <img
-                        src="{% static 'images/delivery-engineering.webp' %}"
-                        alt=""
-                        class="why-delivery-icon"
-                    >
-
-                </div>
-
-
-                <div class="why-delivery-card-content">
-
-                    <h3 class="why-delivery-card-title">
-                        Architectural &amp;<br>
-                        Structural Engineering
-                    </h3>
-
-                    <p class="why-delivery-card-description">
-                        Full BIM-5D digital twin creation, clash detection,
-                        MEP integration, and bespoke material specification.
-                    </p>
-
-                </div>
-
-
-                <div class="why-delivery-duration">
-
-                    <span>WEEKS 05–14</span>
-
-                    <svg
-                        class="why-delivery-arrow"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M1 6H11M6 1L11 6L6 11"
-                            stroke="currentColor"
-                            stroke-width="1.2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
-
-                </div>
-
-            </article>
-
-
-            <!-- 03. PRECISION EXECUTION -->
-
-            <article class="why-delivery-card">
-
-                <div class="why-delivery-card-header">
-
-                    <span class="why-delivery-number">
-                        03
-                    </span>
-
-                    <img
-                        src="{% static 'images/delivery-execution.webp' %}"
-                        alt=""
-                        class="why-delivery-icon"
-                    >
-
-                </div>
-
-
-                <div class="why-delivery-card-content">
-
-                    <h3 class="why-delivery-card-title">
-                        Precision Execution
-                    </h3>
-
-                    <p class="why-delivery-card-description">
-                        Laser-guided structural framing, weekly drone
-                        &amp; LiDAR audits, and artisan-level interior millwork.
-                    </p>
-
-                </div>
-
-
-                <div class="why-delivery-duration">
-
-                    <span>MONTHS 04–16</span>
-
-                    <svg
-                        class="why-delivery-arrow"
-                        viewBox="0 0 12 12"
-                        fill="none"
-                        aria-hidden="true"
-                    >
-                        <path
-                            d="M1 6H11M6 1L11 6L6 11"
-                            stroke="currentColor"
-                            stroke-width="1.2"
-                            stroke-linecap="round"
-                            stroke-linejoin="round"
-                        />
-                    </svg>
-
-                </div>
-
-            </article>
-
-
-            <!-- 04. HANDOVER & STEWARDSHIP -->
-
-            <article class="why-delivery-card">
-
-                <div class="why-delivery-card-header">
-
-                    <span class="why-delivery-number">
-                        04
-                    </span>
-
-                    <img
-                        src="{% static 'images/delivery-handover.webp' %}"
-                        alt=""
-                        class="why-delivery-icon"
-                    >
-
-                </div>
-
-
-                <div class="why-delivery-card-content">
-
-                    <h3 class="why-delivery-card-title">
-                        Handover &amp; Stewardship
-                    </h3>
-
-                    <p class="why-delivery-card-description">
-                        Comprehensive systems commissioning, digital as-built
-                        manual delivery, and 50-year structural stewardship.
-                    </p>
-
-                </div>
-
-
-                <div class="why-delivery-duration">
-
-                    <span>LIFETIME</span>
-
-                       <img
-        src="{% static 'images/delivery-lifetime.png' %}"
-        alt=""
-        class="why-delivery-lifetime-icon"
-    >
-
-                </div>
-
-            </article>
-
-        </div>
-
+      <h2 class="why-delivery-title">Integrated Delivery Process</h2>
     </div>
 
+    <!-- DELIVERY PROCESS GRID -->
+
+    <div class="why-delivery-grid">
+      <!-- 01. SITE & FEASIBILITY -->
+
+      <article class="why-delivery-card">
+        <div class="why-delivery-card-header">
+          <span class="why-delivery-number"> 01 </span>
+
+          <img
+            src="{% static 'images/delivery-site.png' %}"
+            alt=""
+            class="why-delivery-icon"
+          />
+        </div>
+
+        <div class="why-delivery-card-content">
+          <h3 class="why-delivery-card-title">Site &amp; Feasibility</h3>
+
+          <p class="why-delivery-card-description">
+            Geotechnical core sampling, solar-path modeling, zoning envelope
+            analysis, and baseline budget engineering.
+          </p>
+        </div>
+
+        <div class="why-delivery-duration">
+          <span>WEEKS 01–04</span>
+
+          <svg
+            class="why-delivery-arrow"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 6H11M6 1L11 6L6 11"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </article>
+
+      <!-- 02. ARCHITECTURAL & STRUCTURAL ENGINEERING -->
+
+      <article class="why-delivery-card">
+        <div class="why-delivery-card-header">
+          <span class="why-delivery-number"> 02 </span>
+
+          <img
+            src="{% static 'images/delivery-engineering.webp' %}"
+            alt=""
+            class="why-delivery-icon"
+          />
+        </div>
+
+        <div class="why-delivery-card-content">
+          <h3 class="why-delivery-card-title">
+            Architectural &amp;<br />
+            Structural Engineering
+          </h3>
+
+          <p class="why-delivery-card-description">
+            Full BIM-5D digital twin creation, clash detection, MEP integration,
+            and bespoke material specification.
+          </p>
+        </div>
+
+        <div class="why-delivery-duration">
+          <span>WEEKS 05–14</span>
+
+          <svg
+            class="why-delivery-arrow"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 6H11M6 1L11 6L6 11"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </article>
+
+      <!-- 03. PRECISION EXECUTION -->
+
+      <article class="why-delivery-card">
+        <div class="why-delivery-card-header">
+          <span class="why-delivery-number"> 03 </span>
+
+          <img
+            src="{% static 'images/delivery-execution.webp' %}"
+            alt=""
+            class="why-delivery-icon"
+          />
+        </div>
+
+        <div class="why-delivery-card-content">
+          <h3 class="why-delivery-card-title">Precision Execution</h3>
+
+          <p class="why-delivery-card-description">
+            Laser-guided structural framing, weekly drone &amp; LiDAR audits,
+            and artisan-level interior millwork.
+          </p>
+        </div>
+
+        <div class="why-delivery-duration">
+          <span>MONTHS 04–16</span>
+
+          <svg
+            class="why-delivery-arrow"
+            viewBox="0 0 12 12"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 6H11M6 1L11 6L6 11"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+            />
+          </svg>
+        </div>
+      </article>
+
+      <!-- 04. HANDOVER & STEWARDSHIP -->
+
+      <article class="why-delivery-card">
+        <div class="why-delivery-card-header">
+          <span class="why-delivery-number"> 04 </span>
+
+          <img
+            src="{% static 'images/delivery-handover.webp' %}"
+            alt=""
+            class="why-delivery-icon"
+          />
+        </div>
+
+        <div class="why-delivery-card-content">
+          <h3 class="why-delivery-card-title">Handover &amp; Stewardship</h3>
+
+          <p class="why-delivery-card-description">
+            Comprehensive systems commissioning, digital as-built manual
+            delivery, and 50-year structural stewardship.
+          </p>
+        </div>
+
+        <div class="why-delivery-duration">
+          <span>LIFETIME</span>
+
+          <img
+            src="{% static 'images/delivery-lifetime.png' %}"
+            alt=""
+            class="why-delivery-lifetime-icon"
+          />
+        </div>
+      </article>
+    </div>
+  </div>
 </section>
 <!-- =====================================================
      04. WHY HOMELAND STATISTICS SECTION
 ====================================================== -->
 
 <section class="why-stats-section" id="why-statistics">
+  <div class="why-stats-container">
+    <div class="why-stats-grid">
+      <!-- 01. PARTNERSHIP -->
 
-    <div class="why-stats-container">
+      <article class="why-stat-card">
+        <span class="why-stat-label"> PARTNERSHIP </span>
 
-        <div class="why-stats-grid">
+        <div class="why-stat-value">98%</div>
 
+        <h3 class="why-stat-title">Client Retention</h3>
 
-            <!-- 01. PARTNERSHIP -->
+        <p class="why-stat-description">
+          Repeat commissions and multi-generational family estates.
+        </p>
+      </article>
 
-            <article class="why-stat-card">
+      <!-- 02. RELIABILITY -->
 
-                <span class="why-stat-label">
-                    PARTNERSHIP
-                </span>
+      <article class="why-stat-card">
+        <span class="why-stat-label"> RELIABILITY </span>
 
-                <div class="why-stat-value">
-                    98%
-                </div>
+        <div class="why-stat-value">100%</div>
 
-                <h3 class="why-stat-title">
-                    Client Retention
-                </h3>
+        <h3 class="why-stat-title">On-Schedule Handover</h3>
 
-                <p class="why-stat-description">
-                    Repeat commissions and multi-generational
-                    family estates.
-                </p>
+        <p class="why-stat-description">
+          Critical-path scheduling backed by contractual milestone guarantees.
+        </p>
+      </article>
 
-            </article>
+      <!-- 03. ASSURANCE -->
 
+      <article class="why-stat-card">
+        <span class="why-stat-label"> ASSURANCE </span>
 
-            <!-- 02. RELIABILITY -->
+        <div class="why-stat-value why-stat-value-orange">50-Yr</div>
 
-            <article class="why-stat-card">
+        <h3 class="why-stat-title">Structural Warranty</h3>
 
-                <span class="why-stat-label">
-                    RELIABILITY
-                </span>
-
-                <div class="why-stat-value">
-                    100%
-                </div>
-
-                <h3 class="why-stat-title">
-                    On-Schedule Handover
-                </h3>
-
-                <p class="why-stat-description">
-                    Critical-path scheduling backed by
-                    contractual milestone guarantees.
-                </p>
-
-            </article>
-
-
-            <!-- 03. ASSURANCE -->
-
-            <article class="why-stat-card">
-
-                <span class="why-stat-label">
-                    ASSURANCE
-                </span>
-
-                <div class="why-stat-value why-stat-value-orange">
-                    50-Yr
-                </div>
-
-                <h3 class="why-stat-title">
-                    Structural Warranty
-                </h3>
-
-                <p class="why-stat-description">
-                    Transferable structural integrity coverage
-                    on every residence.
-                </p>
-
-            </article>
-
-        </div>
-
+        <p class="why-stat-description">
+          Transferable structural integrity coverage on every residence.
+        </p>
+      </article>
     </div>
-
+  </div>
 </section>
 
 <!-- =====================================================
@@ -702,66 +476,50 @@
 ====================================================== -->
 
 <section class="why-cta-section">
+  <div class="why-cta-container">
+    <div class="why-cta-card">
+      <!-- ORANGE OVERLAY -->
 
-    <div class="why-cta-container">
+      <img
+        src="{% static 'images/cta-overlay.webp' %}"
+        class="why-cta-overlay"
+        alt=""
+        aria-hidden="true"
+      />
 
-        <div class="why-cta-card">
+      <!-- CTA CONTENT -->
 
-            <!-- ORANGE OVERLAY -->
+      <div class="why-cta-content">
+        <!-- SECTION LABEL -->
 
-          <img
-    src="{% static 'images/cta-overlay.webp' %}"
-    class="why-cta-overlay"
-    alt=""
-    aria-hidden="true"
->
+        <span class="why-cta-label"> NEXT STEP </span>
 
+        <!-- MAIN HEADING -->
 
-            <!-- CTA CONTENT -->
+        <h2 class="why-cta-title">Experience the Homeland Standard</h2>
 
-            <div class="why-cta-content">
+        <!-- DESCRIPTION -->
 
-                <!-- SECTION LABEL -->
+        <p class="why-cta-description">
+          Schedule a private technical briefing with our Principal Engineers to
+          review your site, structural ambitions, and project timeline.
+        </p>
 
-                <span class="why-cta-label">
-                    NEXT STEP
-                </span>
+        <!-- CONSULTATION BUTTON -->
 
+        <a href="/contact/" class="why-cta-button">
+          <span> Request a Technical Consultation </span>
 
-                <!-- MAIN HEADING -->
-
-                <h2 class="why-cta-title">
-                    Experience the Homeland Standard
-                </h2>
-
-
-                <!-- DESCRIPTION -->
-
-                <p class="why-cta-description">
-                    Schedule a private technical briefing with our
-                    Principal Engineers to review your site, structural
-                    ambitions, and project timeline.
-                </p>
-
-
-                <!-- CONSULTATION BUTTON -->
-
-                <a href="/contact/" class="why-cta-button">
-
-                    <span>
-                        Request a Technical Consultation
-                    </span>
-
-                    <svg
-    class="why-cta-arrow"
-    width="24"
-    height="24"
-    viewBox="20 50 410 355"
-    fill="none"
-    aria-hidden="true"
->
-    <path
-        d="M118 80
+          <svg
+            class="why-cta-arrow"
+            width="24"
+            height="24"
+            viewBox="20 50 410 355"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M118 80
            Q118 55 143 55
            Q150 55 158 60
            L411 207
@@ -773,32 +531,17 @@
            A77 74 0 0 0 151 157
            Q118 157 118 130
            Z"
-        fill="currentColor"
-    />
+              fill="currentColor"
+            />
 
-    <circle
-        cx="155"
-        cy="228"
-        r="49"
-        fill="currentColor"
-    />
+            <circle cx="155" cy="228" r="49" fill="currentColor" />
 
-    <circle
-        cx="56"
-        cy="227"
-        r="24"
-        fill="currentColor"
-    />
-</svg>
-
-                </a>
-
-            </div>
-
-        </div>
-
+            <circle cx="56" cy="227" r="24" fill="currentColor" />
+          </svg>
+        </a>
+      </div>
     </div>
-
+  </div>
 </section>
 
 <!-- EXPERIENCE THE HOMELAND STANDARD END -->

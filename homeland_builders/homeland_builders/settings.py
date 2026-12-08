@@ -130,7 +130,6 @@
 import os
 from pathlib import Path
 
-
 BASE_DIR = Path(__file__).resolve().parent.parent
 
 
@@ -143,10 +142,7 @@ IS_RENDER = "RENDER" in os.environ
 if IS_RENDER:
     SECRET_KEY = os.environ["SECRET_KEY"]
 else:
-    SECRET_KEY = os.environ.get(
-        "SECRET_KEY",
-        "django-insecure-local-development-only"
-    )
+    SECRET_KEY = os.environ.get("SECRET_KEY", "django-insecure-local-development-only")
 
 DEBUG = not IS_RENDER
 
@@ -157,16 +153,12 @@ ALLOWED_HOSTS = [
 
 CSRF_TRUSTED_ORIGINS = []
 
-RENDER_EXTERNAL_HOSTNAME = os.environ.get(
-    "RENDER_EXTERNAL_HOSTNAME"
-)
+RENDER_EXTERNAL_HOSTNAME = os.environ.get("RENDER_EXTERNAL_HOSTNAME")
 
 if RENDER_EXTERNAL_HOSTNAME:
     ALLOWED_HOSTS.append(RENDER_EXTERNAL_HOSTNAME)
 
-    CSRF_TRUSTED_ORIGINS.append(
-        f"https://{RENDER_EXTERNAL_HOSTNAME}"
-    )
+    CSRF_TRUSTED_ORIGINS.append(f"https://{RENDER_EXTERNAL_HOSTNAME}")
 
 
 # =====================================================
@@ -174,10 +166,7 @@ if RENDER_EXTERNAL_HOSTNAME:
 # =====================================================
 
 if IS_RENDER:
-    SECURE_PROXY_SSL_HEADER = (
-        "HTTP_X_FORWARDED_PROTO",
-        "https"
-    )
+    SECURE_PROXY_SSL_HEADER = ("HTTP_X_FORWARDED_PROTO", "https")
 
     SESSION_COOKIE_SECURE = True
     CSRF_COOKIE_SECURE = True

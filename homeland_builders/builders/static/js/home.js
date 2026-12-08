@@ -313,14 +313,14 @@ document.addEventListener("DOMContentLoaded", () => {
   const API_BASE_URL = "https://homelandbuildersfe.onrender.com";
 
   const form = document.getElementById("journey-form");
-
   const message = document.getElementById("journeyFormMessage");
 
   if (!form || !message) return;
 
   const submitButton = form.querySelector('button[type="submit"]');
+  const buttonText = submitButton?.querySelector("span");
 
-  const buttonText = submitButton.querySelector("span");
+  if (!submitButton || !buttonText) return;
 
   const originalText = buttonText.textContent;
 
@@ -330,9 +330,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   function showMessage(text, type) {
     message.textContent = text;
-
     message.className = `journey-form-message ${type}`;
-
     message.hidden = false;
   }
 
@@ -370,24 +368,17 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const payload = {
       full_name: fullName,
-
       email: email,
-
       project_type: projectType,
     };
 
     // LOADING STATE
 
     submitButton.disabled = true;
-
     buttonText.textContent = "Submitting...";
 
     try {
-      const endpoint = `${API_BASE_URL}/api/enquiry/create/`;
-
-      console.log("Enquiry API:", endpoint);
-
-      const response = await fetch(endpoint, {
+      const response = await fetch(`${API_BASE_URL}/api/enquiry/create/`, {
         method: "POST",
 
         headers: {
@@ -398,50 +389,29 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json().catch(() => null);
+      const result = await response.json();
 
-      if (!result || typeof result !== "object") {
-        throw new Error(
-          "Unable to process the server response. Please try again.",
-        );
+      if (!response.ok || result.status === false) {
+        throw new Error(result.message || "Unable to submit enquiry.");
       }
-
-      console.log("Enquiry Response Status:", response.status);
-
-      if (!response.ok || result.status !== true) {
-        throw new Error(
-          typeof result.message === "string"
-            ? result.message
-            : "Unable to submit enquiry.",
-        );
-      }
-
-      // SUCCESS
 
       showMessage(
-        result.message || "Your enquiry has been submitted successfully.",
+        result.message || "Enquiry submitted successfully.",
         "success",
       );
 
       form.reset();
 
-      const firstOption = form.querySelector('input[name="project_type"]');
-
-      if (firstOption) {
-        firstOption.checked = true;
-      }
-
-      console.log("Enquiry submitted successfully");
+      console.log("Enquiry submitted:", result);
     } catch (error) {
       showMessage(
         error.message || "Something went wrong. Please try again.",
         "error",
       );
 
-      console.error("Enquiry Error:", error);
+      console.error("Enquiry Submission Error:", error);
     } finally {
       submitButton.disabled = false;
-
       buttonText.textContent = originalText;
     }
   });

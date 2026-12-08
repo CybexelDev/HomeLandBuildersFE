@@ -223,7 +223,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const submitButton = form.querySelector('button[type="submit"]');
 
-  const buttonText = submitButton.querySelector("span");
+  const buttonText = submitButton?.querySelector("span");
+
+  if (!submitButton || !buttonText) return;
 
   const originalText = buttonText.textContent;
 
@@ -252,7 +254,9 @@ document.addEventListener("DOMContentLoaded", () => {
 
     const formData = new FormData(form);
 
+    // =====================================
     // PREPARE API PAYLOAD
+    // =====================================
 
     const payload = {
       full_name: String(formData.get("full_name") || "").trim(),
@@ -294,12 +298,12 @@ document.addEventListener("DOMContentLoaded", () => {
 
     buttonText.textContent = "Submitting...";
 
+    // =====================================
+    // POST API REQUEST
+    // =====================================
+
     try {
-      const endpoint = `${API_BASE_URL}/api/contact/create/`;
-
-      console.log("Contact Submission API:", endpoint);
-
-      const response = await fetch(endpoint, {
+      const response = await fetch(`${API_BASE_URL}/api/contact/create/`, {
         method: "POST",
 
         headers: {
@@ -310,51 +314,27 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json().catch(() => null);
+      const result = await response.json();
 
-      if (!result || typeof result !== "object") {
-        throw new Error(
-          "Unable to process the server response. Please try again.",
-        );
+      if (!response.ok || result.status === false) {
+        throw new Error(result.message || "Unable to submit contact enquiry.");
       }
 
-      if (!response.ok) {
-        console.error(
-          "Backend Validation Errors:",
-          JSON.stringify(result, null, 2),
-        );
-      }
-
-      console.log("Contact Response Status:", response.status);
-
-      // HANDLE API ERROR
-
-      if (!response.ok || result.status !== true) {
-        throw new Error(
-          typeof result.message === "string"
-            ? result.message
-            : "Unable to submit contact enquiry.",
-        );
-      }
-
-      // =================================
-      // SUCCESS
-      // =================================
+      // SUCCESS MESSAGE
 
       showMessage(
-        result.message ||
-          "Your contact enquiry has been submitted successfully.",
-
+        result.message || "Your enquiry has been submitted successfully.",
         "success",
       );
 
+      // RESET FORM
+
       form.reset();
 
-      console.log("Contact enquiry submitted successfully");
+      console.log("Contact enquiry submitted:", result);
     } catch (error) {
       showMessage(
         error.message || "Something went wrong. Please try again.",
-
         "error",
       );
 

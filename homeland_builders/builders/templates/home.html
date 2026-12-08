@@ -174,11 +174,7 @@ Builders{% endblock %} {% block content %}
       data-category="Urban Sanctuaries"
       class="home-showcase-card flex items-center gap-4 rounded-[18px] p-4"
     >
-       <img
-        alt="Active Developments"
-        class="showcase-card-image"
-        hidden
-    />
+      <img alt="Active Developments" class="showcase-card-image" hidden />
 
       <div class="flex-1 min-w-0">
         <p class="showcase-card-label">01 RESIDENTIAL</p>
@@ -220,11 +216,7 @@ Builders{% endblock %} {% block content %}
       data-category="Bespoke Estates"
       class="home-showcase-card flex items-center gap-4 rounded-[18px] p-4"
     >
-       <img
-        alt="Bespoke Estates"
-        class="showcase-card-image"
-        hidden
-    />
+      <img alt="Bespoke Estates" class="showcase-card-image" hidden />
 
       <div class="flex-1 min-w-0">
         <p class="showcase-card-label">02 PREMIUM VILLAS</p>
@@ -266,11 +258,7 @@ Builders{% endblock %} {% block content %}
       data-category="Active Developments"
       class="home-showcase-card flex items-center gap-4 rounded-[18px] p-4"
     >
-      <img
-        alt="Active Developments"
-        class="showcase-card-image"
-        hidden
-    />
+      <img alt="Active Developments" class="showcase-card-image" hidden />
 
       <div class="flex-1 min-w-0">
         <p class="showcase-card-label">03 ONGOING</p>
@@ -318,8 +306,6 @@ Builders{% endblock %} {% block content %}
   <div
     class="philosophy-panel grid grid-cols-1 lg:grid-cols-[1.7fr_1fr] rounded-[16px]"
   >
-    <!-- LEFT CONTENT -->
-
     <!-- LEFT CONTENT -->
 
     <div class="philosophy-left">
@@ -852,12 +838,7 @@ Builders{% endblock %} {% block content %}
       <div class="journey-content-card">
         <!-- Orange glowing image -->
 
-        <img
-          src="{% static 'images/journey-glow.webp' %}"
-          alt=""
-          class="journey-glow-image"
-          aria-hidden="true"
-        />
+        <span class="journey-glow-bar" aria-hidden="true"></span>
 
         <div class="journey-content-inner">
           <!-- Small label -->
@@ -967,7 +948,7 @@ Builders{% endblock %} {% block content %}
 
           <!-- Submit Button -->
 
-          <button type="submit" class="journey-submit-btn">
+          <button type="submit" class="journey-submit-btn" disabled>
             <span>Submit Commission Inquiry</span>
 
             <svg class="journey-btn-icon" aria-hidden="true">

@@ -267,6 +267,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       input.required = true;
 
       input.checked = index === 0;
+      input.defaultChecked = index === 0;
 
       const text = document.createElement("span");
 
@@ -397,11 +398,17 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
+
+      if (!result || typeof result !== "object") {
+        throw new Error(
+          "Unable to process the server response. Please try again.",
+        );
+      }
 
       console.log("Enquiry Response Status:", response.status);
 
-      if (!response.ok || result.status === false) {
+      if (!response.ok || result.status !== true) {
         throw new Error(
           typeof result.message === "string"
             ? result.message
@@ -483,8 +490,8 @@ document.addEventListener("DOMContentLoaded", async () => {
     cards.forEach((card, index) => {
       const categoryName = card.dataset.category;
       card.href = `/projects/?${new URLSearchParams({
-    selected_category: categoryName
-}).toString()}`;
+        selected_category: categoryName,
+      }).toString()}`;
 
       const category = result.category_statistics.find(
         (item) => item.category_name === categoryName,
@@ -493,9 +500,7 @@ document.addEventListener("DOMContentLoaded", async () => {
       const label = card.querySelector(".showcase-card-label");
 
       const description = card.querySelector(".showcase-card-description");
-      const image = card.querySelector(
-          ".showcase-card-image"
-      );
+      const image = card.querySelector(".showcase-card-image");
 
       if (!category) {
         if (description) {
@@ -506,41 +511,32 @@ document.addEventListener("DOMContentLoaded", async () => {
       }
 
       // =====================================
-// UPDATE CATEGORY IMAGE
-// =====================================
+      // UPDATE CATEGORY IMAGE
+      // =====================================
 
-if (image) {
+      if (image) {
+        image.alt = category.category_name || "Project category";
 
-    image.alt = category.category_name || "Project category";
+        image.onload = () => {
+          image.hidden = false;
+        };
 
-    image.onload = () => {
-        image.hidden = false;
-    };
+        image.onerror = () => {
+          image.hidden = true;
 
-    image.onerror = () => {
-        image.hidden = true;
+          console.warn("Category image unavailable:", category.category_name);
+        };
 
-        console.warn(
-            "Category image unavailable:",
-            category.category_name
-        );
-    };
-
-    if (
-        typeof category.category_image === "string" &&
-        category.category_image.trim()
-    ) {
-
-        image.src = category.category_image.trim();
-
-    } else {
-
-        image.removeAttribute("src");
-        image.hidden = true;
-
-    }
-
-}
+        if (
+          typeof category.category_image === "string" &&
+          category.category_image.trim()
+        ) {
+          image.src = category.category_image.trim();
+        } else {
+          image.removeAttribute("src");
+          image.hidden = true;
+        }
+      }
 
       // UPDATE SUBCATEGORY LABEL
 

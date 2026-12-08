@@ -546,9 +546,7 @@ button {
 
 .home-hero {
   background: #013064;
-
-  border: 1px solid #ffffff1a;
-
+  border: none;
   box-shadow: none;
 }
 
@@ -14664,38 +14662,35 @@ a.contact-info-row:hover {
 ========================================= */
 
 .header-mobile-menu summary {
-    flex-shrink: 0;
-    box-sizing: border-box;
-    -webkit-tap-highlight-color: transparent;
+  flex-shrink: 0;
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
 }
 
 .header-mobile-dropdown {
-    max-height: calc(100vh - 120px);
-    max-height: calc(100dvh - 120px);
+  max-height: calc(100vh - 120px);
+  max-height: calc(100dvh - 120px);
 
-    overflow-y: auto;
-    overscroll-behavior: contain;
+  overflow-y: auto;
+  overscroll-behavior: contain;
 
-    -webkit-backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
 }
 
-.header-mobile-menu:not([open])
-.header-mobile-dropdown {
-    display: none;
+.header-mobile-menu:not([open]) .header-mobile-dropdown {
+  display: none;
 }
 
 .header-mobile-dropdown a {
-    flex-shrink: 0;
-    overflow-wrap: anywhere;
+  flex-shrink: 0;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 480px) {
-
-    .header-mobile-menu summary {
-        width: 44px;
-        height: 44px;
-    }
-
+  .header-mobile-menu summary {
+    width: 44px;
+    height: 44px;
+  }
 }
 /* =========================================
    FOOTER - FINAL RESPONSIVE FIXES
@@ -14708,7 +14703,7 @@ a.contact-info-row:hover {
 .hl-footer-actions,
 .hl-footer-socials,
 .hl-footer-legal > * {
-    min-width: 0;
+  min-width: 0;
 }
 
 .hl-footer-links a,
@@ -14716,87 +14711,421 @@ a.contact-info-row:hover {
 .hl-footer-studio,
 .hl-footer-archive,
 .hl-footer-legal-links a {
-    overflow-wrap: anywhere;
+  overflow-wrap: anywhere;
 }
 
 .hl-footer-right-bottom {
-    flex-wrap: wrap;
+  flex-wrap: wrap;
 }
 
 .hl-footer-primary-button,
 .hl-footer-download-button {
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
-    overflow-wrap: anywhere;
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+  overflow-wrap: anywhere;
 }
 
 .hl-footer-email-box input {
-    min-width: 0;
+  min-width: 0;
 }
 
 .homeland-footer .hl-footer-newsletter-message {
-    margin-top: 12px;
+  margin-top: 12px;
 }
-
 
 /* MOBILE RESPONSIVE */
 
 @media (max-width: 767px) {
+  .hl-footer-email-box {
+    height: 52px;
+  }
 
-    .hl-footer-email-box {
-        height: 52px;
-    }
+  .hl-footer-email-box input {
+    font-size: 16px;
+    padding: 0 10px;
+  }
 
-    .hl-footer-email-box input {
-        font-size: 16px;
-        padding: 0 10px;
-    }
+  .hl-footer-email-button {
+    width: 44px;
+    height: 44px;
+  }
 
-    .hl-footer-email-button {
-        width: 44px;
-        height: 44px;
-    }
+  .hl-footer-actions {
+    width: 100%;
+  }
 
-    .hl-footer-actions {
-        width: 100%;
-    }
-
-    .hl-footer-socials,
-    .hl-footer-legal-links {
-        max-width: 100%;
-        flex-wrap: wrap;
-    }
-
+  .hl-footer-socials,
+  .hl-footer-legal-links {
+    max-width: 100%;
+    flex-wrap: wrap;
+  }
 }
-
 
 /* EXTRA SMALL MOBILE */
 
 @media (max-width: 360px) {
+  .hl-footer-left,
+  .hl-footer-right {
+    padding: 20px;
+  }
 
-    .hl-footer-left,
-    .hl-footer-right {
-        padding: 20px;
-    }
+  .hl-footer-legal {
+    padding: 16px;
+  }
 
-    .hl-footer-legal {
-        padding: 16px;
-    }
-
-    .hl-footer-primary-button,
-    .hl-footer-download-button {
-        padding: 12px 10px;
-    }
-
+  .hl-footer-primary-button,
+  .hl-footer-download-button {
+    padding: 12px 10px;
+  }
 }
 /* CATEGORY IMAGE */
 
 .showcase-card-image[hidden] {
-    display: none;
+  display: none;
 }
 
 .showcase-card-image {
-    object-fit: cover;
-    flex-shrink: 0;
+  object-fit: cover;
+  flex-shrink: 0;
+}
+/* =====================================================
+   HOME PAGE - FINAL RESPONSIVE FIXES
+===================================================== */
+
+/* DYNAMIC CONTENT OVERFLOW PREVENTION */
+
+.home-showcase-card,
+.portfolio-card-content,
+.portfolio-card-info,
+.journey-form,
+.journey-content-inner,
+.journey-type-option {
+  min-width: 0;
+}
+
+.showcase-card-label,
+.showcase-card-title,
+.showcase-card-description,
+.portfolio-card-title,
+.portfolio-category,
+.portfolio-location,
+.journey-form-message {
+  overflow-wrap: anywhere;
+}
+
+.showcase-card-label::before {
+  flex-shrink: 0;
+}
+
+.showcase-card-image[hidden],
+#selectedProjectsGrid[hidden],
+#selectedProjectsMessage[hidden],
+#journeyProjectMessage[hidden],
+#journeyFormMessage[hidden] {
+  display: none;
+}
+
+/* ENQUIRY FORM */
+
+.journey-type-option {
+  max-width: 100%;
+}
+
+.journey-type-option span {
+  max-width: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+
+.journey-submit-btn,
+.journey-primary-btn,
+.journey-secondary-btn {
+  max-width: 100%;
+  white-space: normal;
+  text-align: center;
+}
+
+.journey-submit-btn span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* TABLET RESPONSIVE */
+
+@media (max-width: 1023px) {
+  .home-showcase-card {
+    min-height: 104px;
+  }
+
+  .showcase-card-image {
+    width: 72px;
+    height: 72px;
+  }
+
+  .journey-form-card {
+    min-width: 0;
+  }
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 767px) {
+  .home-hero {
+    min-height: auto;
+  }
+
+  .hero-content {
+    min-height: 620px;
+    padding-top: 140px;
+    padding-bottom: 64px;
+  }
+
+  .hero-label {
+    max-width: 100%;
+  }
+
+  .hero-label span:last-child {
+    overflow-wrap: anywhere;
+  }
+
+  .hero-overlay {
+    background: linear-gradient(90deg, #071626e5 0%, #07162699 100%);
+  }
+
+  .home-showcase-card {
+    gap: 12px;
+  }
+
+  .showcase-card-image {
+    width: 64px;
+    height: 64px;
+  }
+
+  .journey-type-option span {
+    min-height: 44px;
+  }
+
+  .journey-actions {
+    flex-wrap: wrap;
+  }
+
+  .journey-submit-btn {
+    width: 100%;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 480px) {
+  .hero-content {
+    min-height: auto;
+    padding-top: 130px;
+    padding-bottom: 64px;
+  }
+
+  .home-showcase-card {
+    padding: 12px;
+    gap: 10px;
+  }
+
+  .showcase-card-image {
+    width: 54px;
+    height: 54px;
+  }
+
+  .showcase-card-arrow {
+    width: 36px;
+    height: 36px;
+  }
+
+  .showcase-card-title {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .showcase-card-label {
+    font-size: 9px;
+    letter-spacing: 0.6px;
+  }
+
+  .portfolio-card-wide .portfolio-card-info {
+    flex-wrap: wrap;
+  }
+
+  .journey-primary-btn,
+  .journey-secondary-btn {
+    width: 100%;
+  }
+}
+
+/* EXTRA SMALL MOBILE */
+
+@media (max-width: 360px) {
+  .hero-heading {
+    font-size: 30px;
+    line-height: 36px;
+  }
+
+  .journey-container {
+    padding-inline: 16px;
+  }
+
+  .journey-content-card,
+  .journey-form-card {
+    padding: 24px 18px;
+  }
+
+  .journey-heading {
+    font-size: 28px;
+    line-height: 32px;
+  }
+
+  .journey-content-inner {
+    padding-right: 10px;
+  }
+
+  .journey-label {
+    white-space: normal;
+  }
+}
+
+/* =========================================
+   JOURNEY GLOW BAR - FIGMA DESIGN
+   Rectangle 574058184
+========================================= */
+/* =========================================
+   JOURNEY GLOW BAR - CSS + GLITTER TEXTURE
+========================================= */
+
+.journey-glow-bar {
+  position: absolute;
+
+  top: 15px;
+  bottom: 15px;
+  right: 18px;
+
+  width: 23px;
+
+  border-radius: 12px;
+  border: 1px solid #ffffff;
+
+  background: #f1e7e0;
+
+  box-shadow:
+    0 0 0 4px #f1e7e0,
+    0 0 0 5px #ffffff,
+    0 3.71px 4.85px #ff580027,
+    0 10.27px 13.4px #ff580038,
+    0 24.72px 32.26px #ff580030,
+    0 42px 107px #ff580057;
+
+  overflow: hidden;
+  isolation: isolate;
+  box-sizing: border-box;
+
+  pointer-events: none;
+  z-index: 1;
+}
+
+/* =========================================
+   ORANGE GLOWING CORE - PURE CSS
+========================================= */
+
+.journey-glow-bar::before {
+  content: "";
+
+  position: absolute;
+  inset: 0;
+
+  border-radius: inherit;
+  border: 1px solid transparent;
+
+  background:
+    linear-gradient(180deg, #ff5700 0%, #ef5200 100%) padding-box,
+    linear-gradient(
+        180deg,
+        rgba(247, 85, 1, 0.2) 0%,
+        rgba(255, 167, 80, 0.2) 100%
+      )
+      border-box,
+    radial-gradient(
+        63.87% 50% at 52.08% 100%,
+        #ffffff 0%,
+        rgba(255, 255, 255, 0) 100%
+      )
+      border-box;
+
+  box-shadow:
+    0px 1px 4px 2px #ffeddb inset,
+    0px 1px 18px 2px #ffeddb99 inset;
+
+  z-index: 1;
+}
+
+/* =========================================
+   ORIGINAL GLITTER IMAGE OVERLAY
+========================================= */
+
+.journey-glow-bar::after {
+  content: "";
+
+  position: absolute;
+  inset: 2px;
+
+  border-radius: inherit;
+
+  background-image: url("../images/journey-glitter.webp");
+
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+
+  opacity: 0.75;
+  mix-blend-mode: screen;
+
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =========================================
+   RESPONSIVE - TABLET
+========================================= */
+
+@media (max-width: 1023px) {
+  .journey-glow-bar {
+    width: 23px;
+    right: 16px;
+  }
+}
+
+/* =========================================
+   RESPONSIVE - MOBILE
+========================================= */
+
+@media (max-width: 639px) {
+  .journey-glow-bar {
+    width: 14px;
+    right: 10px;
+  }
+
+  .journey-glow-bar::after {
+    inset: 1px;
+  }
+}
+
+/* SMALL MOBILE */
+
+@media (max-width: 380px) {
+  .journey-glow-bar {
+    width: 10px;
+    right: 9px;
+  }
+}
+/* HOME HERO - REMOVE OUTER EDGE LINE */
+
+.home-hero {
+  border: 0 !important;
+  outline: none !important;
+  box-shadow: none !important;
 }

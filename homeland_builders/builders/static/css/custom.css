@@ -4730,7 +4730,7 @@ main {
   line-height: 18px;
   letter-spacing: 0.13px;
 
-  color: #c1d4e5;
+  color: #ffffffe5;
 }
 /* =========================================================
    ABOUT METRICS GRID
@@ -5005,7 +5005,7 @@ main {
 
   text-transform: uppercase;
 
-  color: #e87a19;
+  color: #e66000;
 }
 
 .about-architect-role > span {
@@ -15128,4 +15128,22 @@ a.contact-info-row:hover {
   border: 0 !important;
   outline: none !important;
   box-shadow: none !important;
+}
+/* =========================================
+   ABOUT PAGE - FINAL RESPONSIVE FIX
+========================================= */
+
+.about-metric-card h3 {
+  overflow-wrap: anywhere;
+}
+
+@media (min-width: 1024px) and (max-width: 1350px) {
+  .about-metric-card h3 {
+    font-size: clamp(19px, 1.9vw, 26px);
+    line-height: 1.2;
+  }
+
+  .about-metric-card > span {
+    overflow-wrap: anywhere;
+  }
 }

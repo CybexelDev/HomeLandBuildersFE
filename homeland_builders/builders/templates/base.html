@@ -37,5 +37,20 @@
     </script>
     <!-- API Configuration -->
     <script src="{% static 'js/api.js' %}"></script>
+    <!-- COMMON WHATSAPP INTEGRATION -->
+
+    <script>
+      window.sendWhatsAppMessage = function (message) {
+        const whatsappNumber = "919544663666";
+
+        const whatsappURL =
+          "https://wa.me/" +
+          whatsappNumber +
+          "?text=" +
+          encodeURIComponent(message);
+
+        window.open(whatsappURL, "_blank", "noopener,noreferrer");
+      };
+    </script>
   </body>
 </html>

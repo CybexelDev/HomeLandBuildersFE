@@ -314,32 +314,82 @@ document.addEventListener("DOMContentLoaded", () => {
         body: JSON.stringify(payload),
       });
 
-      const result = await response.json();
+      const result = await response.json().catch(() => null);
 
-      if (!response.ok || result.status === false) {
-        throw new Error(result.message || "Unable to submit contact enquiry.");
+      // =====================================
+      // RESPONSE VALIDATION
+      // =====================================
+
+      if (!response.ok || result?.status !== true) {
+        throw new Error(result?.message || "Unable to submit contact enquiry.");
       }
 
+      // =====================================
       // SUCCESS MESSAGE
+      // =====================================
 
       showMessage(
         result.message || "Your enquiry has been submitted successfully.",
         "success",
       );
 
+      // =====================================
+      // WHATSAPP MESSAGE
+      // =====================================
+
+      const projectTypeName =
+        form
+          .querySelector('input[name="project_type"]:checked')
+          ?.closest("label")
+          ?.textContent.trim() || payload.project_type;
+
+      const budgetName =
+        form.querySelector("#budget")?.selectedOptions[0]?.textContent.trim() ||
+        payload.estimated_budget;
+
+      const whatsappMessage = `*New Contact Enquiry*
+
+*Full Name:* ${payload.full_name}
+*Email:* ${payload.email}
+*Project Type:* ${projectTypeName}
+*Project Location:* ${payload.project_location}
+*Estimated Budget:* ${budgetName}
+
+*Project Brief:*
+${payload.project_brief}
+
+*Submitted On:* ${new Date().toLocaleString("en-IN", {
+        timeZone: "Asia/Kolkata",
+      })}
+
+Source: Homeland Builders - Contact Page`;
+
       // RESET FORM
 
       form.reset();
 
-      console.log("Contact enquiry submitted:", result);
+      console.log("Contact enquiry submitted successfully");
+// DIRECT WHATSAPP REDIRECT
+
+if (typeof window.sendWhatsAppMessage === "function") {
+  window.sendWhatsAppMessage(whatsappMessage);
+}
     } catch (error) {
+      // =====================================
+      // ERROR MESSAGE
+      // =====================================
+
+      console.error("Contact Form Submission Error:", error);
+
       showMessage(
         error.message || "Something went wrong. Please try again.",
         "error",
       );
-
-      console.error("Contact Submission Error:", error);
     } finally {
+      // =====================================
+      // RESET BUTTON STATE
+      // =====================================
+
       submitButton.disabled = false;
 
       buttonText.textContent = originalText;

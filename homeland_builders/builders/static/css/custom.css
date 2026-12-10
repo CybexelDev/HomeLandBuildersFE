@@ -16098,3 +16098,25 @@ a.contact-info-row:hover {
     font-size: 14px;
   }
 }
+.hl-footer-bank-link {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 20px;
+
+  font-family: "Inter", sans-serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: #e66000;
+}
+
+.hl-footer-bank-link svg {
+  width: 16px;
+  height: 16px;
+  flex-shrink: 0;
+}
+
+.hl-footer-bank-link:hover {
+  color: #ff9b39;
+}

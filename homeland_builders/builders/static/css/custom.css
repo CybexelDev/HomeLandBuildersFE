@@ -15380,3 +15380,235 @@ a.contact-info-row:hover {
     padding: 14px 12px;
   }
 }
+/* =========================================
+   HOME PAGE - FINAL RESPONSIVE FIX
+========================================= */
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 1023px) {
+
+  .home-hero {
+    min-height: 680px;
+  }
+
+  /* Blueprint background */
+
+  .home-hero .hero-blueprint {
+    background-image: none;
+  }
+
+  .home-hero .hero-blueprint-img {
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    max-width: none;
+
+    transform: none;
+
+    object-fit: cover;
+    object-position: 65% center;
+  }
+
+  /* Architecture image */
+
+  .home-hero .hero-showcase {
+    top: 0;
+    right: 0;
+    left: auto;
+    bottom: 0;
+
+    width: 52%;
+    height: 100%;
+
+    transform: none;
+    opacity: 1;
+  }
+
+  .home-hero .hero-showcase img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Background overlay */
+
+  .home-hero .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 22, 38, 0.94) 0%,
+      rgba(7, 22, 38, 0.82) 40%,
+      rgba(7, 22, 38, 0.30) 75%,
+      rgba(7, 22, 38, 0.18) 100%
+    );
+  }
+
+  /* Hero content */
+
+  .home-hero .hero-content {
+    min-height: 680px;
+
+    padding-top: 140px;
+    padding-bottom: 70px;
+  }
+
+  /* Showcase cards */
+
+  .home-showcase-section > .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 16px;
+  }
+
+  .home-showcase-card {
+    min-height: 110px;
+    padding: 16px;
+    gap: 16px;
+  }
+
+  .showcase-card-label,
+  .showcase-card-title,
+  .showcase-card-description {
+    word-break: normal;
+    overflow-wrap: break-word;
+  }
+
+  .showcase-card-image {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .home-hero {
+    min-height: auto;
+  }
+
+  .home-hero .hero-content {
+    min-height: 620px;
+
+    padding-top: 130px;
+    padding-bottom: 65px;
+
+    padding-left: 24px;
+    padding-right: 24px;
+  }
+
+  /* Mobile architecture image */
+
+  .home-hero .hero-showcase {
+    top: 0;
+    right: 0;
+    left: auto;
+
+    width: 85%;
+    height: 100%;
+
+    transform: none;
+    opacity: 0.85;
+  }
+
+  .home-hero .hero-showcase img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  /* Keep text readable */
+
+  .home-hero .hero-overlay {
+    background: linear-gradient(
+      90deg,
+      rgba(7, 22, 38, 0.92) 0%,
+      rgba(7, 22, 38, 0.72) 50%,
+      rgba(7, 22, 38, 0.38) 100%
+    );
+  }
+
+  .home-hero .hero-blueprint-img {
+    object-position: 65% center;
+  }
+
+  .home-showcase-section > .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .home-showcase-card {
+    min-height: 100px;
+    padding: 14px;
+    gap: 12px;
+  }
+
+  .showcase-card-image {
+    width: 64px;
+    height: 64px;
+  }
+
+  .showcase-card-arrow {
+    width: 40px;
+    height: 40px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .home-hero .hero-content {
+    min-height: 600px;
+
+    padding-top: 125px;
+    padding-bottom: 60px;
+
+    padding-left: 20px;
+    padding-right: 20px;
+  }
+
+  .home-hero .hero-showcase {
+    width: 90%;
+  }
+
+  .hero-heading {
+    font-size: clamp(30px, 8vw, 34px);
+    line-height: 1.15;
+  }
+
+  .hero-description {
+    font-size: 15px;
+    line-height: 24px;
+  }
+
+  .showcase-card-image {
+    width: 54px;
+    height: 54px;
+  }
+
+  .showcase-card-title {
+    font-size: 15px;
+    line-height: 21px;
+  }
+
+  .showcase-card-label {
+    font-size: 10px;
+    letter-spacing: 0.6px;
+  }
+
+  .showcase-card-arrow {
+    width: 36px;
+    height: 36px;
+  }
+}

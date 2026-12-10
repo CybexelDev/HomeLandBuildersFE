@@ -15612,3 +15612,185 @@ a.contact-info-row:hover {
     height: 36px;
   }
 }
+/* =========================================
+   FOOTER - FINAL RESPONSIVE FIX
+========================================= */
+
+/* TABLET */
+
+@media (max-width: 1023px) {
+
+  .homeland-footer .hl-footer-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .homeland-footer .hl-footer-bottom {
+    min-height: auto;
+    padding-top: 24px;
+    padding-bottom: 12px;
+  }
+
+  /* Watermark image */
+
+  .homeland-footer .hl-footer-watermark {
+    position: relative;
+
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    height: auto;
+
+    display: block;
+    object-fit: contain;
+
+    margin: 0 auto 10px;
+  }
+
+  /* Legal card */
+
+  .homeland-footer .hl-footer-legal {
+    display: grid;
+
+    grid-template-columns: minmax(0, 1fr) auto;
+
+    align-items: center;
+
+    width: 100%;
+    min-height: auto;
+
+    padding: 24px;
+    gap: 16px;
+
+    box-sizing: border-box;
+  }
+
+  .hl-footer-copyright,
+  .hl-footer-tagline {
+    grid-column: 1 / -1;
+    margin: 0;
+
+    white-space: normal;
+  }
+
+  .hl-footer-legal-links {
+    min-width: 0;
+    flex-wrap: wrap;
+    gap: 8px 12px;
+  }
+
+  .homeland-footer .hl-footer-top-button {
+    margin: 0;
+    justify-self: end;
+  }
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 767px) {
+
+  .homeland-footer .hl-footer-container {
+    padding: 20px 16px;
+  }
+
+  .homeland-footer .hl-footer-left,
+  .homeland-footer .hl-footer-right {
+    min-height: auto;
+    padding: 26px 22px;
+  }
+
+  .homeland-footer .hl-footer-bottom {
+    padding-top: 22px;
+    padding-bottom: 0;
+  }
+
+  .homeland-footer .hl-footer-watermark {
+    width: 100%;
+    height: auto;
+
+    margin-bottom: 10px;
+  }
+
+  .homeland-footer .hl-footer-legal {
+    grid-template-columns: minmax(0, 1fr);
+
+    padding: 22px 20px;
+    gap: 16px;
+
+    border-radius: 20px;
+  }
+
+  .homeland-footer .hl-footer-copyright {
+    font-size: 11px;
+    line-height: 18px;
+  }
+
+  .homeland-footer .hl-footer-tagline {
+    font-size: 10px;
+    line-height: 17px;
+  }
+
+  .homeland-footer .hl-footer-legal-links {
+    display: flex;
+    flex-wrap: wrap;
+
+    gap: 8px 10px;
+
+    font-size: 11px;
+    line-height: 18px;
+  }
+
+  .hl-footer-legal-links a {
+    white-space: nowrap;
+  }
+
+  .homeland-footer .hl-footer-top-button {
+    justify-self: end;
+
+    min-width: 64px;
+    min-height: 36px;
+  }
+}
+
+
+/* =========================================
+   SMALL MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 480px) {
+
+  .homeland-footer .hl-footer-container {
+    padding: 16px 12px;
+  }
+
+  .homeland-footer .hl-footer-columns {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 28px;
+  }
+
+  .homeland-footer .hl-footer-left,
+  .homeland-footer .hl-footer-right {
+    padding: 24px 20px;
+  }
+
+  .homeland-footer .hl-footer-legal {
+    padding: 20px 16px;
+  }
+
+  .homeland-footer .hl-footer-actions {
+    width: 100%;
+  }
+
+  .hl-footer-primary-button,
+  .hl-footer-download-button {
+    width: 100%;
+    box-sizing: border-box;
+  }
+
+  .hl-footer-direct a {
+    overflow-wrap: anywhere;
+  }
+}

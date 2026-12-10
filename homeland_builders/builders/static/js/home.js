@@ -412,18 +412,47 @@ document.addEventListener("DOMContentLoaded", () => {
           ?.closest("label")
           ?.textContent.trim() || payload.project_type;
 
-      const whatsappMessage = `*New Website Enquiry*
+      const submittedAt = new Date();
 
-*Full Name:* ${payload.full_name}
+      const submittedDate = submittedAt.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Kolkata",
+      });
+
+      const submittedTime = submittedAt.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+      });
+
+      const whatsappMessage = `*HOMELAND BUILDERS*
+
+*New Website Enquiry*
+
+A new project enquiry has been received through our website.
+
+━━━━━━━━━━━━━━━━━
+
+*Customer Details*
+
+*Name:* ${payload.full_name}
 *Email:* ${payload.email}
 *Project Type:* ${projectTypeName}
 
-*Submitted On:* ${new Date().toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
-      })}
+━━━━━━━━━━━━━━━━━
 
-Source: Homeland Builders - Home Page`;
+*Submission Details*
 
+*Date:* ${submittedDate}
+*Time:* ${submittedTime}
+*Source:* Website – Home Page
+
+━━━━━━━━━━━━━━━━━
+
+_Homeland Builders | Website Enquiries_`;
       // RESET FORM
 
       form.reset();
@@ -431,11 +460,11 @@ Source: Homeland Builders - Home Page`;
       console.log("Enquiry submitted successfully");
 
       // WHATSAPP SHARE OPTION
-// DIRECT WHATSAPP REDIRECT
+      // DIRECT WHATSAPP REDIRECT
 
-if (typeof window.sendWhatsAppMessage === "function") {
-  window.sendWhatsAppMessage(whatsappMessage);
-}
+      if (typeof window.sendWhatsAppMessage === "function") {
+        window.sendWhatsAppMessage(whatsappMessage);
+      }
     } catch (error) {
       showMessage(
         error.message || "Something went wrong. Please try again.",

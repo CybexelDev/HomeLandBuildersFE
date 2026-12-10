@@ -347,10 +347,39 @@ document.addEventListener("DOMContentLoaded", () => {
         form.querySelector("#budget")?.selectedOptions[0]?.textContent.trim() ||
         payload.estimated_budget;
 
-      const whatsappMessage = `*New Contact Enquiry*
+      const submittedAt = new Date();
 
-*Full Name:* ${payload.full_name}
+      const submittedDate = submittedAt.toLocaleDateString("en-GB", {
+        day: "2-digit",
+        month: "long",
+        year: "numeric",
+        timeZone: "Asia/Kolkata",
+      });
+
+      const submittedTime = submittedAt.toLocaleTimeString("en-US", {
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true,
+        timeZone: "Asia/Kolkata",
+      });
+
+      const whatsappMessage = `*HOMELAND BUILDERS*
+
+*New Contact Enquiry*
+
+A new project enquiry has been received through our website.
+
+━━━━━━━━━━━━━━━━━
+
+*Customer Details*
+
+*Name:* ${payload.full_name}
 *Email:* ${payload.email}
+
+━━━━━━━━━━━━━━━━━
+
+*Project Details*
+
 *Project Type:* ${projectTypeName}
 *Project Location:* ${payload.project_location}
 *Estimated Budget:* ${budgetName}
@@ -358,22 +387,27 @@ document.addEventListener("DOMContentLoaded", () => {
 *Project Brief:*
 ${payload.project_brief}
 
-*Submitted On:* ${new Date().toLocaleString("en-IN", {
-        timeZone: "Asia/Kolkata",
-      })}
+━━━━━━━━━━━━━━━━━
 
-Source: Homeland Builders - Contact Page`;
+*Submission Details*
 
+*Date:* ${submittedDate}
+*Time:* ${submittedTime}
+*Source:* Website – Contact Page
+
+━━━━━━━━━━━━━━━━━
+
+_Homeland Builders | Website Enquiries_`;
       // RESET FORM
 
       form.reset();
 
       console.log("Contact enquiry submitted successfully");
-// DIRECT WHATSAPP REDIRECT
+      // DIRECT WHATSAPP REDIRECT
 
-if (typeof window.sendWhatsAppMessage === "function") {
-  window.sendWhatsAppMessage(whatsappMessage);
-}
+      if (typeof window.sendWhatsAppMessage === "function") {
+        window.sendWhatsAppMessage(whatsappMessage);
+      }
     } catch (error) {
       // =====================================
       // ERROR MESSAGE

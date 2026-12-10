@@ -310,6 +310,168 @@ Builders{% endblock %} {% block content %}
   </div>
 </section>
 
+<!-- =====================================================
+     BANKING & PAYMENT INFORMATION
+====================================================== -->
+
+<section class="contact-bank-section" id="bank-details"
+         aria-labelledby="contactBankHeading">
+  <div class="contact-bank-container">
+    <div class="contact-bank-header">
+      <div class="contact-bank-label">BANKING &amp; PAYMENT INFORMATION</div>
+      <h2 id="contactBankHeading">Bank &amp; Payment Details</h2>
+      <p>Bank transfer and UPI payment information for project-related payments.</p>
+    </div>
+
+    <div class="contact-bank-grid">
+      <article class="contact-bank-card">
+        <h3 class="contact-bank-card-title">
+          <i data-lucide="landmark" aria-hidden="true"></i>
+          Bank Transfer
+        </h3>
+
+        <p id="contactBankDemoNotice" class="contact-bank-copy-status">
+          Sample details only. Do not use for payment.
+        </p>
+
+        <dl class="contact-bank-details">
+          <div class="contact-bank-row">
+            <dt>Account Holder</dt>
+            <dd id="contactBankHolder">Mehreena</dd>
+          </div>
+
+          <div class="contact-bank-row">
+            <dt>Bank Name</dt>
+            <dd id="contactBankName">SBI BANK</dd>
+          </div>
+
+          <div class="contact-bank-row">
+            <dt>Account Number</dt>
+            <dd class="contact-bank-copy-row">
+              <span id="contactBankAccount">123456789012</span>
+              <button type="button" class="contact-bank-copy"
+                      data-bank-copy="contactBankAccount"
+                      aria-label="Copy account number">Copy</button>
+            </dd>
+          </div>
+
+          <div class="contact-bank-row">
+            <dt>IFSC Code</dt>
+            <dd class="contact-bank-copy-row">
+              <span id="contactBankIfsc">9876542</span>
+              <button type="button" class="contact-bank-copy"
+                      data-bank-copy="contactBankIfsc"
+                      aria-label="Copy IFSC code">Copy</button>
+            </dd>
+          </div>
+        </dl>
+        <p class="contact-bank-copy-status" id="contactBankCopyStatus"
+           role="status" aria-live="polite"></p>
+      </article>
+
+      <article class="contact-bank-card contact-bank-qr-card">
+        <h3 class="contact-bank-card-title">
+          <i data-lucide="qr-code" aria-hidden="true"></i>
+          Scan to Pay
+        </h3>
+
+        <!-- Save the company-approved QR image at this static path. -->
+        <div class="contact-bank-qr-frame" id="contactBankQrFrame" style="display: none;">
+          <img id="contactBankQrImage"
+               src="{% static 'images/payment-qr.png' %}"
+               alt="Homeland Builders payment QR code" width="220" height="220">
+        </div>
+        <div class="contact-bank-qr-placeholder" id="contactBankQrFallback">
+          <i data-lucide="qr-code" aria-hidden="true"></i>
+          <span>Payment QR not available</span>
+        </div>
+
+        <p class="contact-bank-qr-note">UPI Payment</p>
+        <p class="contact-bank-qr-description">
+          Confirm the recipient name in your payment app before proceeding.
+        </p>
+      </article>
+    </div>
+
+    <div class="contact-bank-notice">
+      <i data-lucide="shield-check" aria-hidden="true"></i>
+      <p>Please verify the beneficiary details and payment amount with our
+         team against your invoice before making any payment.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const section = document.getElementById("bank-details");
+    if (!section) return;
+
+    const status = document.getElementById("contactBankCopyStatus");
+
+    const account = document.getElementById("contactBankAccount");
+    const ifsc = document.getElementById("contactBankIfsc");
+    const holder = document.getElementById("contactBankHolder");
+    const bank = document.getElementById("contactBankName");
+    const demoNotice = document.getElementById("contactBankDemoNotice");
+    const isDemo = !account.textContent.trim() || /^0+$/.test(account.textContent.trim())
+      || !ifsc.textContent.trim() || ifsc.textContent.trim() === "DEMO0000000"
+      || !holder.textContent.trim() || holder.textContent.trim() === "ACCOUNT HOLDER NAME"
+      || !bank.textContent.trim() || bank.textContent.trim() === "BANK NAME";
+    demoNotice.hidden = !isDemo;
+
+    const qrImage = document.getElementById("contactBankQrImage");
+    const qrFrame = document.getElementById("contactBankQrFrame");
+    const qrFallback = document.getElementById("contactBankQrFallback");
+    function updateQr() {
+      const ready = !isDemo && qrImage.complete && qrImage.naturalWidth > 0;
+      qrFrame.style.display = ready ? "block" : "none";
+      qrFallback.style.display = ready ? "none" : "flex";
+    }
+    qrImage.addEventListener("load", updateQr);
+    qrImage.addEventListener("error", updateQr);
+    updateQr();
+
+    section.querySelectorAll("[data-bank-copy]").forEach((button) => {
+      const target = document.getElementById(button.dataset.bankCopy);
+      if (!target) return;
+
+      const value = target.textContent.trim();
+      button.disabled = !value;
+      if (!value) return;
+
+      let resetTimer;
+
+      button.addEventListener("click", async () => {
+        try {
+          if (!navigator.clipboard || !window.isSecureContext) {
+            throw new Error("Clipboard unavailable");
+          }
+
+          await navigator.clipboard.writeText(value);
+          button.textContent = "Copied!";
+          status.textContent = target.id === "contactBankAccount"
+            ? (isDemo ? "Sample account number copied." : "Account number copied.")
+            : (isDemo ? "Sample IFSC code copied." : "IFSC code copied.");
+
+          clearTimeout(resetTimer);
+          resetTimer = setTimeout(() => {
+            button.textContent = "Copy";
+          }, 1800);
+        } catch {
+          const range = document.createRange();
+          range.selectNodeContents(target);
+          const selection = window.getSelection();
+          if (selection) {
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+          status.textContent = "Please copy the selected text manually.";
+        }
+      });
+    });
+  });
+</script>
+
 <script src="{% static 'js/contact.js' %}" defer></script>
 
 {% endblock %}

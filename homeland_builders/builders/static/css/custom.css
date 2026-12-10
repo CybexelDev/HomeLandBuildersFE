@@ -15794,3 +15794,307 @@ a.contact-info-row:hover {
     overflow-wrap: anywhere;
   }
 }
+
+/* =========================================================
+   CONTACT PAGE - BANKING & PAYMENT INFORMATION
+========================================================= */
+
+.contact-bank-section {
+  width: 100%;
+  padding: 0 60px 80px;
+  box-sizing: border-box;
+  background: #013064;
+  color: #f3f4f6;
+  font-family: "Inter", sans-serif;
+  scroll-margin-top: 24px;
+}
+
+.contact-bank-section * {
+  box-sizing: border-box;
+}
+
+.contact-bank-container {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.contact-bank-header {
+  margin-bottom: 28px;
+}
+
+.contact-bank-label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+  font-weight: 600;
+  line-height: 16px;
+  letter-spacing: 1.32px;
+  color: #ff7a00;
+}
+
+.contact-bank-label::before {
+  content: "";
+  width: 4px;
+  height: 14px;
+  flex-shrink: 0;
+  background: #e66000;
+  border-radius: 2px;
+}
+
+.contact-bank-header h2 {
+  margin: 12px 0 0;
+  font-family: "Outfit", sans-serif;
+  font-size: clamp(28px, 4vw, 48px);
+  font-weight: 500;
+  line-height: 1.15;
+  letter-spacing: -0.5px;
+}
+
+.contact-bank-header p {
+  margin: 12px 0 0;
+  font-size: 15px;
+  line-height: 24px;
+  color: #c3d4e4;
+}
+
+.contact-bank-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.45fr) minmax(0, 1fr);
+  align-items: stretch;
+  gap: 24px;
+}
+
+.contact-bank-card {
+  min-width: 0;
+  padding: clamp(20px, 3vw, 36px);
+  border: 1px solid #ffffff26;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #ffffff0f, #ffffff08);
+  box-shadow: 0 8px 10px -6px #0000001a,
+              0 20px 25px -5px #0000001a;
+}
+
+.contact-bank-card-title {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin: 0 0 24px;
+  font-family: "Outfit", sans-serif;
+  font-size: 24px;
+  font-weight: 500;
+  line-height: 30px;
+}
+
+.contact-bank-card-title svg,
+.contact-bank-notice svg {
+  width: 20px;
+  height: 20px;
+  color: #ff7a00;
+  flex-shrink: 0;
+}
+
+.contact-bank-details {
+  display: grid;
+  gap: 0;
+  margin: 0;
+}
+
+.contact-bank-row {
+  min-width: 0;
+  padding: 14px 0;
+  border-top: 1px solid #ffffff1a;
+}
+
+.contact-bank-row dt {
+  color: #c3d4e4;
+  font-size: 11px;
+  line-height: 16px;
+  font-weight: 500;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+}
+
+.contact-bank-row dd {
+  margin: 6px 0 0;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 24px;
+  overflow-wrap: anywhere;
+}
+
+.contact-bank-copy-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.contact-bank-copy-row span {
+  min-width: 0;
+  font-variant-numeric: tabular-nums;
+  user-select: text;
+}
+
+.contact-bank-copy {
+  flex-shrink: 0;
+  min-height: 36px;
+  min-width: 68px;
+  padding: 6px 12px;
+  border: 1px solid #ffffff26;
+  border-radius: 100px;
+  background: #ffffff12;
+  color: #ffffff;
+  font: 500 12px/18px "Inter", sans-serif;
+  cursor: pointer;
+}
+
+.contact-bank-copy:hover:not(:disabled) {
+  background: #ffffff26;
+}
+
+.contact-bank-copy:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.contact-bank-copy-status {
+  margin: 8px 0 0;
+  min-height: 18px;
+  font-size: 12px;
+  line-height: 18px;
+  color: #c3d4e4;
+}
+
+.contact-bank-qr-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.contact-bank-qr-frame,
+.contact-bank-qr-placeholder {
+  width: 100%;
+  max-width: 244px;
+  border-radius: 12px;
+}
+
+.contact-bank-qr-frame {
+  padding: 12px;
+  background: #ffffff;
+}
+
+.contact-bank-qr-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.contact-bank-qr-placeholder {
+  min-height: 200px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  border: 1px dashed #ffffff40;
+  color: #c3d4e4;
+  font-size: 13px;
+  line-height: 20px;
+}
+
+.contact-bank-qr-placeholder svg {
+  width: 44px;
+  height: 44px;
+  color: #9cb3c9;
+}
+
+.contact-bank-qr-note {
+  margin: 18px 0 0;
+  font-size: 14px;
+  font-weight: 500;
+}
+
+.contact-bank-qr-description {
+  max-width: 310px;
+  margin: 8px 0 0;
+  color: #c3d4e4;
+  font-size: 13px;
+  line-height: 21px;
+}
+
+.contact-bank-notice {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 20px;
+  padding: 18px 20px;
+  border: 1px solid #ffffff1a;
+  border-radius: 12px;
+  background: #ffffff08;
+}
+
+.contact-bank-notice p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 21px;
+  color: #c3d4e4;
+}
+
+@media (max-width: 1279px) {
+  .contact-bank-section {
+    padding: 0 40px 56px;
+  }
+}
+
+@media (max-width: 1023px) {
+  .contact-bank-section {
+    padding: 0 24px 48px;
+  }
+
+  .contact-bank-grid {
+    gap: 18px;
+  }
+}
+
+@media (max-width: 767px) {
+  .contact-bank-section {
+    padding: 0 20px 40px;
+  }
+
+  .contact-bank-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contact-bank-card {
+    padding: 24px 20px;
+  }
+
+  .contact-bank-card-title {
+    font-size: 22px;
+  }
+
+  .contact-bank-copy {
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .contact-bank-section {
+    padding-inline: 16px;
+  }
+
+  .contact-bank-card {
+    padding: 20px 16px;
+  }
+
+  .contact-bank-row dd {
+    font-size: 14px;
+  }
+}
